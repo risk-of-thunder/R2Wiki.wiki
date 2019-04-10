@@ -13,6 +13,10 @@ This page contains categorical lists of relevant tools for Risk of Rain 2 moddin
 
 * [JustAssembly](https://www.telerik.com/justassembly) - find the differences between two DLLs
 
+# Asset Tools
+* [UtinyRipper](https://github.com/mafaca/UtinyRipper)
+* [UABE](https://github.com/DerPopo/UABE)
+
 # Libraries
 
 * [MonoMod](https://github.com/0x0ade/MonoMod) - A general purpose .NET assembly modding framework
