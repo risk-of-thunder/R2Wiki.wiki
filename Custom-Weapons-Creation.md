@@ -1,0 +1,1 @@
+This page contains working knowledge of how to add new weapons to the game.
