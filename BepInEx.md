@@ -18,5 +18,5 @@ Inside the archive, find the files:
 
 Drag all **these** files to the **root**/**base** of the Risk of Rain 2 game directory:
 
-![](https://raw.githubusercontent.com/risk-of-thunder/R2Wiki/master/media/bepinex/drag_to_install.PNG)
+![](https://raw.githubusercontent.com/risk-of-thunder/R2Wiki/master/media/bepinex/drag_to_install.png)
 
