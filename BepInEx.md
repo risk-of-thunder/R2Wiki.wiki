@@ -20,3 +20,15 @@ Drag all **these** files to the **root**/**base** of the Risk of Rain 2 game dir
 
 ![](https://raw.githubusercontent.com/risk-of-thunder/R2Wiki/master/media/bepinex/drag_to_install.png)
 
+That's it.
+
+## Getting the boilerplate
+
+Download the template project [from here](https://github.com/risk-of-thunder/R2Boilerplate/archive/master.zip).
+
+Extract it somewhere you keep your Risk of Rain 2 modding projects as `R2Boilerplate/`.
+
+Open the `.sln` solution file with Visual Studio. Now build the solution:
+
+![](https://raw.githubusercontent.com/risk-of-thunder/R2Wiki/master/media/bepinex/build_solution.png)
+
