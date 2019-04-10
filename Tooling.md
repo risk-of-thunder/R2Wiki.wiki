@@ -1,5 +1,8 @@
 This page contains categorical lists of relevant tools for Risk of Rain 2 modding.
 
+# Injectors/Patchers
+* [BepInEx](https://github.com/BepInEx/BepInEx)
+
 # Decompilers
 
 * [dnSpy](https://github.com/0xd4d/dnSpy)
