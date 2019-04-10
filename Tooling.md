@@ -19,4 +19,6 @@ This page contains categorical lists of relevant tools for Risk of Rain 2 moddin
 
 # Libraries
 
+* [R2API](https://github.com/risk-of-thunder/R2API)
 * [MonoMod](https://github.com/0x0ade/MonoMod) - A general purpose .NET assembly modding framework
+* [BepInEx.MonoMod.Loader](https://github.com/BepInEx/BepInEx.MonoMod.Loader) - 
