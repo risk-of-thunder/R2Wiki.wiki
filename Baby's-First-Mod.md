@@ -13,3 +13,5 @@ Download BepInEx from [this link](https://thunderstore.io/package/bbepis/BepInEx
 
 Inside the archive, find the files:
 
+![](https://raw.githubusercontent.com/risk-of-thunder/R2Wiki/master/media/babys_first_mod/bepinex_archive_files.PNG)
+
