@@ -1,0 +1,1 @@
+This page contains current knowledge on how custom characters can be added to the game, including assets and code.
