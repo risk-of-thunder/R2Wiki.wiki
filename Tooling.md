@@ -11,3 +11,7 @@ This page contains categorical lists of relevant tools for Risk of Rain 2 moddin
 # Assembly Tools
 
 * [JustAssembly](https://www.telerik.com/justassembly) - find the differences between two DLLs
+
+# Libraries
+
+* [MonoMod](https://github.com/0x0ade/MonoMod) - A general purpose .NET assembly modding framework
