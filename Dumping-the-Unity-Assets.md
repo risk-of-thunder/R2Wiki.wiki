@@ -6,7 +6,6 @@ Once downloaded and installed somewhere go ahead and run it:
 
 Simply drag your whole Risk of Rain 2 game folder onto uTiny and it will start to discover all of the asset package files:
 
-
 ![](https://raw.githubusercontent.com/risk-of-thunder/R2Wiki/master/media/dumping_the_unity_assets/loading_files.png)
 
 After a while it will complete. Click the export button to choose an export location:
