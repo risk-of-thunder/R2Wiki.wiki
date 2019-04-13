@@ -14,4 +14,5 @@ Afterwards:
 3. Select `Libraries` tab
 4. Open the 
     `New override for library` drop, select `winhttp`, click `Add`, `Apply`, and finally click `Ok`
+   
     ![](https://i.imgur.com/T7maGOE.png)
