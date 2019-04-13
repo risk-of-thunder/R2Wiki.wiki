@@ -1,3 +1,8 @@
+Run this [script](https://gist.github.com/Airradda/328c1e831e2c438c691ab0ae252a1b18) provided by [OPL](https://discordapp.com/channels/562704639141740588/562706100894302210/565585024964100096) in the [`Risk of Rain 2 Mod Developers`](https://discord.gg/hMdjd9y) Discord
+
+
+## Legacy:
+
 You will need [Protontricks](https://github.com/Matoking/protontricks) or know how to access the Proton WineCFG for a specific Steam game.
 
 ProtonTricks Instructions:
