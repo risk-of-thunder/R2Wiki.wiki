@@ -1,1 +1,0 @@
-How to use custom assetbundles which can depends on scripts on your Bepis plugin.
