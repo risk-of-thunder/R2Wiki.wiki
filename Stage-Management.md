@@ -14,7 +14,10 @@
     * RuleBook ruleBook
   * Methods
     * Start()
-      * This likely shouldn't need to be changed.  The Run behaviour Start method includes code to pick a scene from startingScenes for the first stage of a run.  startingScenes is passed to PickNextStageScene which returns 1 SceneField from starting Scenes and passes this to NetworkManager.singleton.ServerChangeScene
+      * This likely shouldn't need to be changed. 
+      * The Run behaviour Start method includes code to pick a scene from startingScenes for the first stage of a run.  
+      * startingScenes is passed to PickNextStageScene which is assigned to Run.nextStageScene
+      * finally executes NetworkManager.singleton.ServerChangeScene(nextStageScene)
     * PickNextStageScene(SceneField[] choices)
       * Picks a stage from the choices based upon the value of ruleBook.stageOrder
       * the choice made is stored in nextStageScene
