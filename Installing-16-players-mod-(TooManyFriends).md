@@ -2,7 +2,7 @@
 you can also follow [the BepInEx page instructions](https://github.com/risk-of-thunder/R2Wiki/wiki/BepInEx)
 
 1. close risk of rain
-1. download the newest BepInEx zip file from [thunderstore](https://thunderstore.io/package/bbepis/BepInExPack/)
+1. download the newest BepInEx zip file from [BepInExPack on thunderstore](https://thunderstore.io/package/bbepis/BepInExPack/)
 2. go in your steam
 3. right click on RoR2 -> click on properties
 4. got to `local files` tab and click on `browse local files`.
@@ -16,7 +16,7 @@ you can also follow [the BepInEx page instructions](https://github.com/risk-of-t
 # installing TooManyFriends (16 players mod)
 
 1. open the risk of rain 2 local files
-2. download the newest zip file from [thunderstore](https://thunderstore.io/package/wildbook/TooManyFriends/)
+2. download the newest zip file from [TooManyFriends on thunderstore](https://thunderstore.io/package/wildbook/TooManyFriends/)
 2. drop the .dll file from that zip into `Risk of Rain 2 -> BepInEx -> plugins` 
 ![](https://i.imgur.com/f6uXJpN.gif)
 3. (re)start risk of rain
