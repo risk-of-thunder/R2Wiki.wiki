@@ -8,7 +8,7 @@ you can also follow [the BepInEx page instructions](https://github.com/risk-of-t
 4. got to `local files` tab and click on `browse local files`.
 5. open the downloaded zip file
 5. double click `BepInExPack`
-6. drag and drop the *contents* of `BepInExPack` into the local files (folder with `Risk of Rain 2.exe`), so that `winhttp.dll` is next to the `Risk of Rain 2.exe`
+6. drag and drop the **contents** of `BepInExPack` into the local files (folder with `Risk of Rain 2.exe`), so that `winhttp.dll` is next to the `Risk of Rain 2.exe`
 ![](https://i.imgur.com/BVGhlXj.png)
 6. _**MAKE SURE YOU DRAGGED THE `BepInEx` FOLDER AND OTHER FILES AND NOT `BepInExPack`**_
 6. follow the mod install instructions
