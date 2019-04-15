@@ -93,7 +93,7 @@ However, as of 15th April 2019, BepInEx includes two new configuration options: 
 
 First [install debug version of mono](#turning-the-game-into-a-debug-build) and [download dnSpy](https://github.com/0xd4d/dnSpy/releases) if you haven't done so yet.
 
-Next, download and install the latest BepInExPack with dnSpy support included. As of 15th April 2019, you can only get it from [BepisBuilds](http://bepisbuilds.dyn.mk/bepinex_ror2_pack), as there is no official release of it yet.
+Next, download and install the latest BepInExPack with dnSpy support included. As of 15th April 2019, you can only get it from [BepisBuilds](http://bepisbuilds.dyn.mk/bepinex_ror2_pack) (build #22 or newer), as there is no official release of it yet.
 
 Run the game once in order for BepInEx to generate its full configuration file.  
 Then, open to `BepInEx/config/BepInEx.cfg` and edit the the two configuration options to have the following values:
