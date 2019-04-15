@@ -49,7 +49,7 @@ In each folder, select every item, then click "Add"
 
 Once you've navigated through each item, Navigate to C:\Program Files (x86)\Steam\steamapps\common\Risk of Rain 2\Risk Of Rain 2_Data\Managed
 
-In here, select 'UnityEngine', 'UnityEngine.Networking', 'UnityEngine.Core' and 'Assembly-CSharp', click "Add"
+In here, select 'UnityEngine', 'UnityEngine.Networking', 'UnityEngine.CoreModule' and 'Assembly-CSharp', click "Add"
 
 Finally, click "OK", this will apply your references (May take quite a while, be patient.)
 
