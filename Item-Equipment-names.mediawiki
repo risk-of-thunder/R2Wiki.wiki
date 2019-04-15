@@ -1,0 +1,396 @@
+{| class="wikitable"
+|+ Equipment
+! Index
+! Code Name
+! Real Name
+|-
+
+| 00 
+| CommandMissile            
+| Disposable Missile Launcher
+|-
+| 01 
+| Saw                       
+| Saw
+|-
+| 02 
+| Fruit                     
+| Foreign Fruit
+|-
+| 03 
+| Meteor                    
+| Glowing Meteorite
+|-
+| 04 
+| SoulJar                   
+| Jar of Souls
+|-
+| 05 
+| AffixRed                  
+| Ifrit's Distinction
+|-
+| 06 
+| AffixBlue                 
+| Silence Between Two Strikes
+|-
+| 07 
+| AffixYellow               
+| 
+|-
+| 08 
+| AffixGold                 
+| Coven of Gold
+|-
+| 09 
+| AffixWhite                
+| Her Biting Embrace
+|-
+| 10 
+| AffixGreen                
+| EQUIPMENT_AFFIXGREEN_NAME
+|-
+| 11 
+| Blackhole                 
+| Primordial Cube
+|-
+| 12 
+| GhostGun                  
+| Reaper's Remorse
+|-
+| 13 
+| CritOnUse                 
+| Ocular HUD
+|-
+| 14 
+| DroneBackup               
+| The Back-up
+|-
+| 15 
+| OrbitalLaser              
+| EQUIPMENT_ORBITALLASER_NAME
+|-
+| 16 
+| BFG                       
+| Preon Accumulator
+|-
+| 17 
+| Enigma                    
+| EQUIPMENT_ENIGMA_NAME
+|-
+| 18 
+| Jetpack                   
+| Milky Chrysalis
+|-
+| 19 
+| Lightning                 
+| Royal Capacitor
+|-
+| 20 
+| GoldGat                   
+| The Crowdfunder
+|-
+| 21 
+| PassiveHealing            
+| Gnarled Woodsprite
+|-
+| 22 
+| LunarPotion               
+| EQUIPMENT_LUNARPOTION_NAME
+|-
+| 23 
+| BurnNearby                
+| Helfire Tincture
+|-
+| 24 
+| SoulCorruptor             
+| EQUIPMENT_SOULCORRUPTOR_NAME
+|-
+| 25 
+| Scanner                   
+| Radar Scanner
+|-
+| 26 
+| CrippleWard               
+| Effigy of Grief
+|-
+|}
+{| class="wikitable"
+|+ Items
+! Index
+! Code Name
+! Real Name
+|-
+
+
+| 10 
+| AACannon                  
+| AA Cannon
+|-
+| 11 
+| ChainLightning            
+| Ukulele
+|-
+| 12 
+| PlasmaCore                
+| Plasma Core
+|-
+| 13 
+| Seed                      
+| Leeching Seed
+|-
+| 14 
+| Icicle                    
+| Frost Relic
+|-
+| 15 
+| GhostOnKill               
+| Happiest Mask
+|-
+| 16 
+| Mushroom                  
+| Bustling Fungus
+|-
+| 17 
+| Crowbar                   
+| Crowbar
+|-
+| 18 
+| LevelBonus                
+| ITEM_LEVELBONUS_NAME
+|-
+| 19 
+| AttackSpeedOnCrit         
+| Predatory Instincts
+|-
+| 20 
+| BleedOnHit                
+| Tri-Tip Dagger
+|-
+| 21 
+| SprintOutOfCombat         
+| Red Whip
+|-
+| 22 
+| FallBoots                 
+| H3AD-5T v2
+|-
+| 23 
+| CooldownOnCrit            
+| Wicked Ring
+|-
+| 24 
+| WardOnLevel               
+| Warbanner
+|-
+| 25 
+| Phasing                   
+| Old War Stealthkit
+|-
+| 26 
+| HealOnCrit                
+| Harvester's Scythe
+|-
+| 27 
+| HealWhileSafe             
+| Cautious Slug
+|-
+| 28 
+| TempestOnKill             
+| ITEM_TEMPESTONKILL_NAME
+|-
+| 29 
+| PersonalShield            
+| Personal Shield Generator
+|-
+| 30 
+| EquipmentMagazine         
+| Fuel Cell
+|-
+| 31 
+| NovaOnHeal                
+| N'kuhana's Opinion
+|-
+| 32 
+| ShockNearby               
+| Unstable Tesla Coil
+|-
+| 33 
+| Infusion                  
+| Infusion
+|-
+| 34 
+| WarCryOnCombat            
+| Berzerker's Pauldron
+|-
+| 35 
+| Clover                    
+| 57 Leaf Clover
+|-
+| 36 
+| Medkit                    
+| Medkit
+|-
+| 37 
+| Bandolier                 
+| Bandolier
+|-
+| 38 
+| BounceNearby              
+| Sentient Meat Hook
+|-
+| 39 
+| IgniteOnKill              
+| Gasoline
+|-
+| 40 
+| PlantOnHit                
+| ITEM_PLANTONHIT_NAME
+|-
+| 41 
+| StunChanceOnHit           
+| Stun Grenade
+|-
+| 42 
+| Firework                  
+| Bundle of Fireworks
+|-
+| 43 
+| LunarDagger               
+| Shaped Glass
+|-
+| 44 
+| GoldOnHit                 
+| Brittle Crown
+|-
+| 45 
+| MageAttunement            
+| ITEM_MAGEATTUNEMENT_NAME
+|-
+| 46 
+| WarCryOnMultiKill         
+| Berzerker's Pauldron
+|-
+| 47 
+| BoostHp                   
+| ITEM_BOOSTHP_NAME
+|-
+| 48 
+| BoostDamage               
+| ITEM_BOOSTDAMAGE_NAME
+|-
+| 49 
+| ShieldOnly                
+| Transcendence
+|-
+| 50 
+| AlienHead                 
+| Alien Head
+|-
+| 51 
+| Talisman                  
+| Soulbound Catalyst
+|-
+| 52 
+| Knurl                     
+| Titanic Knurl
+|-
+| 53 
+| BeetleGland               
+| Queen's Gland
+|-
+| 54 
+| BurnNearby                
+| ITEM_BURNNEARBY_NAME
+|-
+| 55 
+| CritHeal                  
+| ITEM_CRITHEAL_NAME
+|-
+| 56 
+| CrippleWardOnLevel        
+| ITEM_CRIPPLEWARDONLEVEL_NAME
+|-
+| 57 
+| SprintBonus               
+| Energy Drink
+|-
+| 58 
+| SecondarySkillMagazine    
+| Backup Magazine
+|-
+| 59 
+| StickyBomb                
+| Sticky Bomb
+|-
+| 60 
+| TreasureCache             
+| Rusted Key
+|-
+| 61 
+| BossDamageBonus           
+| Armor-Piercing Rounds
+|-
+| 62 
+| SprintArmor               
+| Rose Buckler
+|-
+| 63 
+| IceRing                   
+| Runald's Band
+|-
+| 64 
+| FireRing                  
+| Kjaro's Band
+|-
+| 65 
+| SlowOnHit                 
+| Chronobauble
+|-
+| 66 
+| ExtraLife                 
+| Dio's Best Friend
+|-
+| 67 
+| ExtraLifeConsumed         
+| Dio's Best Friend (Consumed)
+|-
+| 68 
+| UtilitySkillMagazine      
+| Hardlight Afterburner
+|-
+| 69 
+| HeadHunter                
+| Wake of Vultures
+|-
+| 70 
+| KillEliteFrenzy           
+| Brainstalks
+|-
+| 71 
+| RepeatHeal                
+| Corpsebloom
+|-
+| 72 
+| Ghost                     
+| ITEM_GHOST_NAME
+|-
+| 73 
+| HealthDecay               
+| ITEM_HEALTHDECAY_NAME
+|-
+| 74 
+| AutoCastEquipment         
+| Gesture of the Drowned
+|-
+| 75 
+| IncreaseHealing           
+| Rejuvenation Rack
+|-
+| 76 
+| JumpBoost                 
+| Wax Quail
+|-
+| 77 
+| DrizzlePlayerHelper       
+| ITEM_DRIZZLEPLAYERHELPER_NAME
+|}
