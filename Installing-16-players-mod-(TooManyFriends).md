@@ -19,5 +19,5 @@ you can also follow [the BepInEx page instructions](https://github.com/risk-of-t
 2. download the newest zip file from [thunderstore](https://thunderstore.io/package/wildbook/TooManyFriends/)
 2. drop the .dll file from that zip into `Risk of Rain 2 -> BepInEx -> plugins` 
 ![](https://i.imgur.com/f6uXJpN.gif)
-3. restart risk of rain
-4. play normally
+3. (re)start risk of rain
+4. join multiplayer with id
