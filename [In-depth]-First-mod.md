@@ -111,6 +111,7 @@ So, Our code will be
             On.EntityStates.Huntress.ArrowRain.OnEnter += (orig, self) =>
             {
             [The code we want to run]
+            orig(self);
             };
         }
 
