@@ -1,9 +1,7 @@
-There are currently **two** methods for creating AssetBundles that utilize MonoBehaviours.
+_(WIP)_
 
-Depending on your usage of assetbundles, both methods have their place.
-### Current Methods
-1. **[Loading Assembly References directly into Unity](#method1)**
-1. **[Modifying AssetBundle using UABE](#method2)**
+Tutorial on how to use custom scripts in AssetBundles.
+
 ## Before you start
 * ### [Baby's First Mod](https://github.com/risk-of-thunder/R2Wiki/wiki/Baby's-First-Mod)
 
@@ -11,9 +9,7 @@ Read up on how to create a BepInEx plugin as we will be utilizing one.
 
 ## Tools
 * **Unity**
-* **UABE**
-
-You can find **UABE** in **[Tooling](https://github.com/risk-of-thunder/R2Wiki/wiki/Tooling#asset-tools)**
+* **AssetBundle Browser** - Built in unity package
 
 ## Building the ExamplePlugin
 Example classes of the plugin we will be using ==>
@@ -38,15 +34,17 @@ namespace ExamplePlugin
 
         public void Awake()
         {
-            //asset bundle file location
-            
-            string assetBundle = $"{GetType().Assembly.Location}/customelevator";
+            //get location of the plugin
+            string pluginfolder = System.IO.Path.GetDirectoryName(GetType().Assembly.Location);
+
+            //asset bundle to load
+            string assetBundle = "myelevator";
 
             //prefab location inside asset bundle
-            string prefab = "assets/MyElevator.prefab";
+            string prefab = "assets/prefabs/MyElevator.prefab";
 
             //load assetbundle then load the prefab
-            _elevatorprefab = AssetBundle.LoadFromFile(assetBundle).LoadAsset<GameObject>(prefab);
+            _elevatorprefab = AssetBundle.LoadFromFile($"{pluginfolder}/{assetBundle}").LoadAsset<GameObject>(prefab);
 
             //start listening for onPlayerAdded
             PlayerCharacterMasterController.onPlayerAdded += OnPlayerAdded;
@@ -190,11 +188,29 @@ namespace ExamplePlugin
 }
 ```
 ### !!! Build these files into a BepInEx Plugin !!!
-We will be needing the plugin file for both methods.
 
 <a name="method1"></a>
-# (Method 1) - Loading Assembly References directly into Unity
+# Steps
+* Start up a project in unity to be the base of your asset bundle.
 
-<a name="method2"></a>
-# (Method 2) - Modifying AssetBundle using UABE
+* Create a Folder called Scripts
 
+* Create a Assembly Definition
+
+* In the Assembly Definition that you just created change the 'Name' to your plugin Assembly, In this example it is "TutorialExample" 
+
+* Drag the scripts you want to use in the AssetBundle over to this Folder
+
+* Click on one of your scripts and you will see that it will be referring to your assembly file.
+
+* Create a prefab , in this case I created a parent GameObject with a child called Platform.
+
+* In the prefab I placed my Monobehaviour as a component in the Platform.
+
+* Open up AssetBundle Browser and Drag your prefab into a new bundle
+
+* Build your bundle and copy it over to your plugin folder.
+
+* Run your plugin and see if it works...
+
+* Congrats! you learned how to create asset bundles with scripts, go make something crazy.
