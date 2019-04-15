@@ -1,5 +1,5 @@
 # installing modloader
-you can also follow ![the BepInEx page instructions](https://github.com/risk-of-thunder/R2Wiki/wiki/BepInEx)
+you can also follow [the BepInEx page instructions](https://github.com/risk-of-thunder/R2Wiki/wiki/BepInEx)
 
 1. close risk of rain
 1. download the newest BepInEx zip file from [thunderstore](https://thunderstore.io/package/bbepis/BepInExPack/)
