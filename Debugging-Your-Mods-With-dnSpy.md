@@ -19,7 +19,7 @@ Here's a list of known limitations:
 **BepInEx** (as of 5.0.0.121)
 
 * If you are using the patcherless entrypoint (via `winhttp.dll`), *any patched assemblies will not be debuggable!* That means no debugging of `Assembly-CSharp.dll` or `UnityEngine.CoreModule.dll`.
-    - To debug all possible assemblies, you will to [disable preloader patching](#debugging-without-preloader-patching-enabled).
+    - To debug all possible assemblies, you will to [enable dnSpy support in BepInEx](#debugging-patched-assemblies).
 
 
 ## Turning the game into a debug build
@@ -84,6 +84,40 @@ From there, you can do same things like in the normal debugger:
 
 Note that when you step in dnSpy, it steps one IL instruction at a time (in which case one single expression can take multiple steps to move over).
 
-## Debugging without preloader patching enabled
+## Debugging patched assemblies
 
-*TODO*
+In some cases it is useful to be able to also debug assemblies that have been patched via BepInEx's preloader.  
+However, this is very difficult, as the preloader patches and loads assemblies directly in memory, which makes debugging with dnSpy impossible without additional tinkering.
+
+However, as of 15th April 2019, BepInEx includes two new configuration options: `LoadDumpedAssemblies` and `BreakBeforeLoadAssemblies`. With these, it is possible to debug assemblies loaded via the preloader (i.e. Assembly-CSharp).
+
+First [install debug version of mono](#turning-the-game-into-a-debug-build) and [download dnSpy](https://github.com/0xd4d/dnSpy/releases) if you haven't done so yet.
+
+Next, download and install the latest BepInExPack with dnSpy support included. As of 15th April 2019, you can only get it from [BepisBuilds](http://bepisbuilds.dyn.mk/bepinex_ror2_pack), as there is no official release of it yet.
+
+Run the game once in order for BepInEx to generate its full configuration file.  
+Then, open to `BepInEx/config/BepInEx.cfg` and edit the the two configuration options to have the following values:
+
+```ini
+LoadDumpedAssemblies = true
+
+BreakBeforeLoadAssemblies = true
+```
+
+After that [run the game via dnSpy](#running-the-game-via-dnspy). **Do not open any assemblies that are going to be patched (like `Assembly-CSharp`)!**
+
+If everything worked, BepInEx will launch, patch assemblies and automatically break the execution and display a message in console:
+
+![dnSpy stopped at a breakpoint set by BepInEx](https://i.imgur.com/aD7Enon.png)
+
+Now go to `BepInEx/DumpedAssemblies` (as specified in the console), open patched assemblies you want to debug and set breakpoints.
+When you're done, click `Continue` in the top bar to continue execution.
+
+BepInEx will continue loading the patched assemblies. If everything worked, you will eventually hit a breakpoint in the patched assembly:
+
+![Debugging patched assemblies works with dnSpy](https://i.imgur.com/nSnxVpS.png)
+
+### Important notes
+
+* **The assemblies in `DumpedAssemblies` must not be opened before debugging!** This is because otherwise BepInEx will not be able to write to the folder!
+* There is a possibility of bugs if the assembly needs to know its location via `Assembly.Location` (pretty rare though, should not be an issue in case or RoR2).
