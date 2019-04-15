@@ -25,6 +25,6 @@ you can also follow [the BepInEx page instructions](https://github.com/risk-of-t
 # editing amount of players
 1. go to `Risk of Rain 2/BepInEx/config`
 2. right click `dev.wildbook.toomanyfriends.cfg` and *open with* any text editor (notepad)
-3. change `LobbySize = 16` and adjust the 16 to whatever you want (max 32)
+3. change `LobbySize = 16` and adjust the 16 to whatever you want
 4. save the file
 5. (re)start Risk of Rain 2
