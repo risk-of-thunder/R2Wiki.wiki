@@ -122,9 +122,49 @@
 |-
 
 
-| 10 
+| 00 
+| Syringe                 
+| Soldier's Syringe
+|-
+| 01
+| Bear                  
+| Tougher Times
+|-
+| 02
+| Behemoth                
+| Brilliant Behemoth
+|-
+| 03 
+| Missile                  
+| ATG Missile Mk. 1
+|-
+| 04
+| ExplodeOnDeath                  
+| Will-o'-the-wisp 
+|-
+| 05
+| Dagger                  
+| Ceremonial Dagger
+|-
+| 06
+| Tooth                  
+| Monster Tooth
+|-
+| 07
+| CritGlasses                 
+| Lens-Maker's Glasses
+|-
+| 08 
+| Hoof                  
+| Paul's Goat Hoof
+|-
+| 09
 | AACannon                  
 | AA Cannon
+|-
+| 10 
+| Feather                
+| Hopoo Feather
 |-
 | 11 
 | ChainLightning            
