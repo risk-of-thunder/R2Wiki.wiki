@@ -7,7 +7,7 @@ Example code snippet from Bepis
         {
             IL.RoR2.CombatDirector.AttemptSpawnOnTarget += il =>
             {
-                var cursor = il.At(0);
+                var cursor = new ILCursor(il);
 
                 cursor.GotoNext(x => x.MatchStloc(8));
 
