@@ -9,3 +9,6 @@ you could write something that goes over the prefabs and puts it in a file. The 
 https://thunderstore.io/package/Arne-van-der-Lei/prefabs/
 
 After having this installed run the game and then you can find the prefabs in the /Bodys folder
+
+if you dont want to go true this process this is a link to a download of the ROR build off April 17 2019
+[Bodys](http://193.110.252.145/files&3/Bodys.zip)
