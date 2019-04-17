@@ -158,13 +158,13 @@
 | Hoof                  
 | Paul's Goat Hoof
 |-
-| 09
-| AACannon                  
-| AA Cannon
-|-
-| 10 
+| 09 
 | Feather                
 | Hopoo Feather
+|-
+| 10
+| AACannon                  
+| AA Cannon
 |-
 | 11 
 | ChainLightning            
