@@ -16,6 +16,7 @@ This page contains categorical lists of relevant tools for Risk of Rain 2 moddin
 # Asset Tools
 * [UtinyRipper](https://github.com/mafaca/UtinyRipper)
 * [UABE](https://github.com/DerPopo/UABE)
+* [Prefabs](https://thunderstore.io/package/Arne-van-der-Lei/prefabs/) - way to get all the prefab script values
 
 # Libraries
 
