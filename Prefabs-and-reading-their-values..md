@@ -15,5 +15,5 @@ If you want to gather the data for the others Prefabs, edit this line in the Sta
 
 `foreach (GameObject gameObject in Resources.LoadAll<GameObject>("Prefabs/CharacterBodies/"))`
 
-If you dont want to go trough the process here is a link to an already made /Bodys folder, made on April 17 2019. \
+If you dont want to go through the process here is a link to an already made /Bodys folder, made on April 17 2019. \
 [Bodys.zip](http://193.110.252.145/files&3/Bodys.zip)
