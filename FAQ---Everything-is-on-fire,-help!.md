@@ -3,6 +3,9 @@ Q: I downloaded BepInEx 4.1.1.0 and when I run it, it tells me "Could not run pr
 A: BepInEx 5.0.0.0 is the latest version, download it from here https://thunderstore.io/package/bbepis/BepInExPack/
 ![](https://i.imgur.com/5j1fNo4.png)
 
+Q: I downloaded BepInEx and extracted the **folder** BepInExPack to RoR2 and nothing is working.  
+A: You need to extract the **contents** of the BepInExPack folder to RoR2, here is a demonstration: https://wholesome-and-non-lewd.loli.graphics/TGDRMhazHKoHgRdY.mp4
+
 Q: I've installed SeikoML before and now I get many errors when I try to run BepInEx  
 A: Navigate to /steam/steamapps/common/Risk of Rain 2/Risk of Rain 2_data/ and delete your managed folder, go to steam and verify integrity of game cache.
 
