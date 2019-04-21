@@ -1,4 +1,4 @@
-#Technical problems
+# Technical problems
 Q: I downloaded BepInEx 4.1.1.0 and when I run it, it tells me "Could not run preloader!"
 A: BepInEx 5.0.0.0 is the latest version, download it from here https://thunderstore.io/package/bbepis/BepInExPack/
 ![](https://i.imgur.com/5j1fNo4.png)
@@ -15,6 +15,6 @@ A: Navigate to /steam/steamapps/common/ and delete your entire Risk of Rain 2 fo
 Q: I'm using the Seiko Compat Layer and noticed that bleed is doing 9999 damage
 A: Seiko Compat Layer is bugged, the only solution at the moment is to remove the plugin.
 
-#Other
+# Other
 Q: I'd like to play modded games with my friends who don't have BepInEx installed
 A: At the moment modding is not officially supported and we have been kindly asked by the developers to keep mods separate from vanilla users.
