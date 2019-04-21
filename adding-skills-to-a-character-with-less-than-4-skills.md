@@ -1,25 +1,31 @@
-to add a skill to a character with less than 4 skills(like lemurian or drone) you have to add a new blank GenericSkill to its body prefab, edit it so it actually does something, then assign the skill to a new skill slot
+To add a skill to a character with less than 4 skills (like Lemurian or Drone) you have to add a new blank GenericSkill to its body prefab, edit it so it actually does something, then assign the skill to a new skill slot
 
-the ai won't use the skill because it doesn't have skill drivers for the slots that would usually be empty
+The AI won't use the skill because it doesn't have skill drivers for the slots that would usually be empty. It may be possible to write your own skill driver for this slot.
 
-example
+An example:
 
-    BodyCatalog.FindBodyPrefab("LemurianBody").AddComponent<GenericSkill>();
-    BodyCatalog.FindBodyPrefab("LemurianBody").GetComponents<GenericSkill>()[2].skillName = "Dash";
-    BodyCatalog.FindBodyPrefab("LemurianBody").GetComponents<GenericSkill>()[2].baseRechargeInterval = 5f;
-    BodyCatalog.FindBodyPrefab("LemurianBody").GetComponents<GenericSkill>()[2].baseMaxStock = 1;
-    BodyCatalog.FindBodyPrefab("LemurianBody").GetComponents<GenericSkill>()[2].rechargeStock = 1;
-    BodyCatalog.FindBodyPrefab("LemurianBody").GetComponents<GenericSkill>()[2].isBullets = false;
-    BodyCatalog.FindBodyPrefab("LemurianBody").GetComponents<GenericSkill>()[2].shootDelay = 0.3f;
-    BodyCatalog.FindBodyPrefab("LemurianBody").GetComponents<GenericSkill>()[2].beginSkillCooldownOnSkillEnd = false;
-    BodyCatalog.FindBodyPrefab("LemurianBody").GetComponents<GenericSkill>()[2].stateMachine = BodyCatalog.FindBodyPrefab("LemurianBody").GetComponent<SkillLocator>().primary.stateMachine;
-    BodyCatalog.FindBodyPrefab("LemurianBody").GetComponents<GenericSkill>()[2].activationState = new SerializableEntityStateType(typeof(EntityStates.Commando.DodgeState));
-    BodyCatalog.FindBodyPrefab("LemurianBody").GetComponents<GenericSkill>()[2].interruptPriority = InterruptPriority.Skill;
-    BodyCatalog.FindBodyPrefab("LemurianBody").GetComponents<GenericSkill>()[2].isCombatSkill = true;
-    BodyCatalog.FindBodyPrefab("LemurianBody").GetComponents<GenericSkill>()[2].noSprint = false;
-    BodyCatalog.FindBodyPrefab("LemurianBody").GetComponents<GenericSkill>()[2].canceledFromSprinting = false;
-    BodyCatalog.FindBodyPrefab("LemurianBody").GetComponents<GenericSkill>()[2].mustKeyPress = false;
-    BodyCatalog.FindBodyPrefab("LemurianBody").GetComponents<GenericSkill>()[2].requiredStock = 1;
-    BodyCatalog.FindBodyPrefab("LemurianBody").GetComponents<GenericSkill>()[2].stockToConsume = 1;
-    BodyCatalog.FindBodyPrefab("LemurianBody").GetComponents<GenericSkill>()[2].hasExecutedSuccessfully = false;
-    BodyCatalog.FindBodyPrefab("LemurianBody").GetComponent<SkillLocator>().utility = BodyCatalog.FindBodyPrefab("LemurianBody").GetComponents<GenericSkill>()[2];
+```chsarp
+var lemurianBody = BodyCatalog.FindBodyPrefab("LemurianBody");
+var lemurianSkillLocator = lemurianBody.GetComponent<SkillLocator>();
+var newSkill = lemurianBody.AddComponent<GenericSkill>();
+
+newSkill.skillName = "Dash";
+newSkill.baseRechargeInterval = 5f;
+newSkill.baseMaxStock = 1;
+newSkill.rechargeStock = 1;
+newSkill.isBullets = false;
+newSkill.shootDelay = 0.3f;
+newSkill.beginSkillCooldownOnSkillEnd = false;
+newSkill.stateMachine = lemurianSkillLocator.primary.stateMachine;
+newSkill.activationState = new SerializableEntityStateType(typeof(EntityStates.Commando.DodgeState));
+newSkill.interruptPriority = InterruptPriority.Skill;
+newSkill.isCombatSkill = true;
+newSkill.noSprint = false;
+newSkill.canceledFromSprinting = false;
+newSkill.mustKeyPress = false;
+newSkill.requiredStock = 1;
+newSkill.stockToConsume = 1;
+newSkill.hasExecutedSuccessfully = false;
+ 
+lemurianSkillLocator.utility = newSkill;
+```
