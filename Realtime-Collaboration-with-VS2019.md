@@ -19,9 +19,9 @@ Simply share the link with whoever you'd like to join.
 
 ## Joining
 
-To join a session simply select `Start Live Share Session` from the `File` menu:
+To join a session simply select `Join Live Share Session` from the `File` menu:
 
-![](https://raw.githubusercontent.com/risk-of-thunder/R2Wiki/master/media/realtime_collaboration_with_vs2019/host_file_menu.png)
+![](https://raw.githubusercontent.com/risk-of-thunder/R2Wiki/master/media/realtime_collaboration_with_vs2019/join_file_menu.png)
 
 Then enter the link the Host gave you:
 
