@@ -1,6 +1,6 @@
 IL Instructions and what they do - https://en.wikipedia.org/wiki/List_of_CIL_instructions
 
-Example code snippet from Bepis
+Example code snippet from Bepis  
 `
 
         public void Awake()
@@ -27,5 +27,5 @@ Example code snippet from Bepis
             };
 
         }
-`
-Conversation with 0x0ade explaining how to use IL instructions [](https://discordapp.com/channels/562704639141740588/562704639569428506/569809963845943311)
+`  
+Conversation with 0x0ade explaining how to use IL instructions https://discordapp.com/channels/562704639141740588/562704639569428506/569809963845943311
