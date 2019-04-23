@@ -17,3 +17,15 @@ On.RoR2.HealthComponent.TakeDamage += (orig, self, damageInfo) => {
     orig(self, damageInfo);
 };
 ```
+
+### Toggle the mouse
+```C#
+using R2API.Utils;
+
+public int ToggleCursor()
+{
+    var pes = MPEventSystemManager.primaryEventSystem;
+    pes.cursorOpenerCount = pes.cursorOpenerCount > 0 ? 0 : 1;
+    return pes.cursorOpenerCount;
+}
+```
