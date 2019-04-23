@@ -30,7 +30,7 @@ public int ToggleCursor()
 }
 ```
 
-### Redirect the log output from the logfile to the game console´
+### Redirect the log output from the logfile to the game console
 ```C#
 On.RoR2.RoR2Application.UnitySystemConsoleRedirector.Redirect += orig => { };
 ```
