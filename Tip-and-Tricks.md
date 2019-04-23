@@ -16,3 +16,4 @@ On.RoR2.HealthComponent.TakeDamage += (orig, self, damageInfo) => {
     }
     orig(self, damageInfo);
 };
+```
