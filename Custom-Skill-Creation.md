@@ -1,0 +1,196 @@
+This page contains all current knowledge about creating new skills for the game.
+
+### Why
+To enable modders of not having to hook existing skills and allow the installation of unlimited amount of Skill mods for new characters Instead of being limited by existing skills not in use.
+
+### How
+***
+This walk-through assumes you know how to make a mod and implement it using BepInEx, if not goto [[In depth] First mod](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod) and then [Baby's First Mod](https://github.com/risk-of-thunder/R2Wiki/wiki/Baby's-First-Mod).
+
+## step 1: preparation Code
+To begin your mod, copy and paste the below, substituting for your own names where suitable.
+```cs
+using BepInEx;
+using R2API;
+using RoR2;
+using System;
+using System.Reflection;
+using UnityEngine;
+
+namespace name
+{
+    [BepInDependency("com.bepis.r2api", BepInDependency.DependencyFlags.HardDependency)]
+    [BepInPlugin("com.new.skill", "newskill", "1.0.0")]
+    public class BanditMod : BaseUnityPlugin
+    {
+        public void Awake()
+        {
+            SurvivorAPI.SurvivorCatalogReady += delegate (object s, EventArgs e)
+            {
+                SurvivorDef item = new SurvivorDef
+                {
+                    bodyPrefab = BodyCatalog.FindBodyPrefab("BanditBody"),
+                    descriptionToken = "test",
+                    displayPrefab = Resources.Load<GameObject>("Prefabs/Characters/BanditDisplay"),
+                    primaryColor = new Color(0.8039216f, 0.482352942f, 0.843137264f),
+                    unlockableName = ""
+                };
+                SurvivorAPI.SurvivorDefinitions.Insert(3, item);
+            };
+        }
+    }
+}
+```
+
+## step 2: creating a new skill
+To create a new skill it needs to be inside a `public class` with an base class being `BaseState`, for this it must have `using RoR2`. The namespace of this class **must** begin with `EntityStates.`. As in this walkthrough we are creating a skill for Bandit we name it `EntityStates.Bandit`.
+
+Each skill class **must** contain a `OnEnter()`, `OnExit()`, `FixedUpdate()`, and a `GetMinimumInterruptPriority()` with each being a `public override` and each returning a `void` except `GetMinimumInterruptPriority()` which needs to return a `InterruptPriority`.
+
+`OnEnter()` **needs** to begin with `base.OnEnter()` after that you can add any code you like to the function an example being `Chat.AddMessage("IT'S ALIVE")` which shows "IT'S ALIVE" when it's called.
+
+`OnExit()` **needs** to end with `base.OnExit()` and before that you can add any code you like. In this walkthrough we add `SmallHop(characterMotor, 1f)` which sends the user into the air at a speed of 1 (small jump).
+
+`FixedUpdate()` **needs** to begin with `base.FixedUpdate` and needs to contain a part of the code which checks if the function can end. Almost all function in the game have:
+```cs
+if (fixedAge >= this.totalDuration && isAuthority)
+{
+    outer.SetNextStateToMain();
+    return;
+}
+```
+This requires a variable in the skill `float totalDuration`. In this example we set it to 10f.
+
+`GetMinimumInterruptPriority()` controls which skills get a priority over others. When a skill is called if it has the same or higher priority it calls `OnExit()` in the canceled skill function and calls its own `OnEnter()`. Skills with lower priority do nothing while the skill is running. `GetMinimumInterruptPriority()` **needs** to contain `return InterruptPriority.yourpriority;`
+
+Our example turns into:
+```cs
+using RoR2;
+
+namespace EntityStates.Bandit
+{
+    public class example: BaseState
+    {
+        public override void OnEnter()
+        {
+            base.OnEnter();
+            Chat.AddMessage("IT'S ALIVE");
+        }
+
+        public override void OnExit()
+        {
+            SmallHop(characterMotor, 1f);
+            base.OnExit();
+        }
+        
+        public override void FixedUpdate()
+        {
+            base.FixedUpdate();
+            if (fixedAge >= this.totalDuration && isAuthority)
+            {
+                outer.SetNextStateToMain();
+                return;
+            }
+        }
+        
+        public override InterruptPriority GetMinimumInterruptPriority()
+        {
+            return InterruptPriority.Any;
+        }
+        
+        private float totalDuration = 10f;
+    }
+}
+```
+
+## step 3: giving the skill to the character
+To give the skill you just made to the character you need to load the BodyPrefab and give his skillslot the activationstate of your new skill. As the game normally only allows vanilla skills to be loaded we need to get use a workaround. All this needs to be placed before the `Insert()` of the survivor in the `Awake()`. The code for all this is:
+```cs
+GameObject gameObject = BodyCatalog.FindBodyPrefab("BanditBody");
+GenericSkill utility = gameObject.GetComponent<SkillLocator>().utility;
+utility.activationState = new EntityStates.SerializableEntityStateType(typeof(EntityStates.Bandit.test));
+var field = typeof(EntityStates.SerializableEntityStateType)?.GetField("_typeName", BindingFlags.NonPublic | BindingFlags.Instance);
+field?.SetValue(utility.activationState, typeof(EntityStates.Bandit.test)?.AssemblyQualifiedName);
+```
+## example
+
+Our code ends up as:
+```cs
+using BepInEx;
+using R2API;
+using RoR2;
+using System;
+using System.Reflection;
+using UnityEngine;
+
+namespace name
+{
+    [BepInDependency("com.bepis.r2api", BepInDependency.DependencyFlags.HardDependency)]
+    [BepInPlugin("com.new.skill", "newskill", "1.0.0")]
+    public class BanditMod : BaseUnityPlugin
+    {
+        public void Awake()
+        {
+            SurvivorAPI.SurvivorCatalogReady += delegate (object s, EventArgs e)
+            {
+                SurvivorDef item = new SurvivorDef
+                {
+                    bodyPrefab = BodyCatalog.FindBodyPrefab("BanditBody"),
+                    descriptionToken = "test",
+                    displayPrefab = Resources.Load<GameObject>("Prefabs/Characters/BanditDisplay"),
+                    primaryColor = new Color(0.8039216f, 0.482352942f, 0.843137264f),
+                    unlockableName = ""
+                };
+                GameObject gameObject = BodyCatalog.FindBodyPrefab("BanditBody");
+                GenericSkill utility = gameObject.GetComponent<SkillLocator>().utility;
+                utility.activationState = new EntityStates.SerializableEntityStateType(typeof(EntityStates.Bandit.example));
+		Object box = utility.activationState
+                var field = typeof(EntityStates.SerializableEntityStateType)?.GetField("_typeName", BindingFlags.NonPublic | BindingFlags.Instance);
+                field?.SetValue(box, typeof(EntityStates.Bandit.example)?.AssemblyQualifiedName);
+		utility.activationState = (EntityStates.SerializableEntityStateType) box;
+                SurvivorAPI.SurvivorDefinitions.Insert(3, item);
+            };
+        }
+    }
+
+}
+
+namespace EntityStates.Bandit
+{
+    public class example: BaseState
+    {
+        public override void OnEnter()
+        {
+            base.OnEnter();
+            Chat.AddMessage("IT'S ALIVE");
+        }
+
+        public override void OnExit()
+        {
+            SmallHop(characterMotor, 100f);
+            base.OnExit();
+        }
+        
+        public override void FixedUpdate()
+        {
+            base.FixedUpdate();
+            if (fixedAge >= this.totalDuration && isAuthority)
+            {
+                outer.SetNextStateToMain();
+                return;
+            }
+        }
+        
+        public override InterruptPriority GetMinimumInterruptPriority()
+        {
+            return InterruptPriority.Any;
+        }
+        
+        private float totalDuration = 10f;
+    }
+}
+```
+## Result
+
+If everything went as it should you should now have a Bandit ingame with an utility that says "IT'S ALIVE" and after 10 seconds OR another skill usage the character should make a small hop.
+
