@@ -144,7 +144,7 @@ namespace name
                 GameObject gameObject = BodyCatalog.FindBodyPrefab("BanditBody");
                 GenericSkill utility = gameObject.GetComponent<SkillLocator>().utility;
                 utility.activationState = new EntityStates.SerializableEntityStateType(typeof(EntityStates.Bandit.example));
-		Object box = utility.activationState
+		object box = utility.activationState;
                 var field = typeof(EntityStates.SerializableEntityStateType)?.GetField("_typeName", BindingFlags.NonPublic | BindingFlags.Instance);
                 field?.SetValue(box, typeof(EntityStates.Bandit.example)?.AssemblyQualifiedName);
 		utility.activationState = (EntityStates.SerializableEntityStateType) box;
