@@ -5,7 +5,7 @@ BepInEx is a multi-mod injector/patcher for Unity apps.
 - [Current Release](https://thunderstore.io/package/bbepis/BepInExPack/) <-- use this
 - [Github](https://github.com/BepInEx/BepInEx)
 - [Releases](https://github.com/BepInEx/BepInEx/releases)
-- [Bleeding-edge](http://bepisbuilds.dyn.mk/bepinex_be)
+- [Bleeding-edge](https://builds.bepis.io/bepinex_ror2_pack)
 - [Official Install Notes](https://github.com/BepInEx/BepInEx/wiki/Installation)
 
 ## How To Install
