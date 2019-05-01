@@ -57,7 +57,7 @@ Finally, click "OK", this will apply your references (May take quite a while, be
 
 At the very top of your file, before the namespace, add a few empty lines.
 
-In these lines, write `Using BepInEx;` and `Using RoR2;`
+In these lines, write `using BepInEx;` and `using RoR2;`
 This tells the computer what code to pull from elsewhere for us to use, in this case it's the BepInEx ModLoader and Risk of Rain 2.
 
 ## Step 5
