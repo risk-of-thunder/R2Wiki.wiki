@@ -1,7 +1,7 @@
 IL Instructions and what they do - https://en.wikipedia.org/wiki/List_of_CIL_instructions  
 If this is you're first time, I highly suggest reading this [impromptu tutorial](https://discordapp.com/channels/562704639141740588/562704639569428506/569809963845943311) from 0x0ade  
 
-To get started, make sure your project is referencing MonoMod.Utils.dll  
+To get started, make sure your project is referencing MonoMod.Utils.dll and Mono.Cecil.dll  
 We can view C# translated to IL with dnSpy. Right click on what you want to edit and press `Edit IL Instructions`
 
 ### Example code for removing the strange sensitivity while sprinting  
