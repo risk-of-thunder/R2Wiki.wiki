@@ -117,17 +117,12 @@ So, Our code will be
 
 ## Step 9 : Editing Values
 
-Alright, now we know where to put code that we want to run when a huntress uses Arrow Rain, let's change the radius!
+Alright, now we know where to put code that we want to run when a huntress uses Arrow Rain!
 
-Now, in dnSpy you'll see that arrowRainRadius is a 'public static float', public meaning that you can access this from anywhere, 'static' meaning that you can edit this value even if there isn't a huntress , and 'float' meaning that it supports decimals, and needs an f at the end of the number.
+add a `Chat.AddMessage("You used Huntress's Arrow Rain!")` as a basic test
 
-The code we want to run will be this: `EntityStates.Huntress.ArrowRain.arrowRainRadius = 512f;`
-Note, that if arrowRainRadius was not a 'static' variable, you would instead do self.arrowRainRadius.
 
-You can also add a `Chat.AddMessage("You used Huntress's Arrow Rain!");` to confirm that your mod is working.
-
+Then for anything else you want to do,
 Simply replace the above [Code We Want To Run] with whatever it is you want to run.
-
-## Step 10 : The annoying bits
-
-This is a very good case for us, however there are many situations where the 'public' will instead be 'private' or 'protected', or even the object you are editing is a private or internal class, in these cases we need to use more advanced methods to access them called Reflection, which will be covered in another tutorial.
+Replace the method we hook into
+##ALWAYS call ORIG(SELF)
