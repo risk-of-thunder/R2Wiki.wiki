@@ -1,6 +1,6 @@
 # Asset Extraction
 *please note before attempting this that assets are not to be posted due to possible legal confusion, if you do extract assets, you are liable for the files that you extract and should not post them.
-* https://drive.google.com/drive/folders/1SGi9xEu2iMvlKcr3lcDd-U7mDQbEd-6d is an alternative you can use for getting specific assets, though this method creates an organized folder set on your computer.
+
 
 ## Requirements:
 UtinyRipper, downloads: (https://sourceforge.net/projects/utinyripper/)
