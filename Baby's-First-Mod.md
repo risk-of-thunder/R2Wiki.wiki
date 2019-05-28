@@ -3,8 +3,8 @@ This page will give you a high-level walk-through creating your first RoR2 mod. 
 ## What you need
 
 - Risk of Rain 2
-- [Visual Studio Community](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16)
 - <a href="https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16" target="_blank">Visual Studio Community</a>
+
 That's it!
 
 ## Install BepInEx
