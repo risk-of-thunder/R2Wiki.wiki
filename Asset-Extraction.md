@@ -1,5 +1,6 @@
 # Asset Extraction
 *please note before attempting this that assets are not to be posted due to possible legal confusion, if you do extract assets, you are liable for the files that you extract and should not post them.
+
 *Usage of assets, maliciously, will get you banned from the discord.
 
 
