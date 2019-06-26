@@ -1,3 +1,5 @@
+**This list was made prior to the Scorched Acres update.**
+
 ## prefabs/
 * prefabs/beetleslamcharge
 * prefabs/bleedeffect
