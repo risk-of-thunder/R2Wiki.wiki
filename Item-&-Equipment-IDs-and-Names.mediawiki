@@ -46,8 +46,8 @@
 | Her Biting Embrace
 |-
 | 10 
-| AffixGreen                
-| EQUIPMENT_AFFIXGREEN_NAME
+| AffixPoison                
+| N'kuhana's Retort
 |-
 | 11 
 | Blackhole                 
@@ -112,6 +112,18 @@
 | 26 
 | CrippleWard               
 | Effigy of Grief
+|-
+| 27 
+| Gateway               
+| Eccentric Vase
+|-
+| 28 
+| Tonic               
+| Spinel Tonic
+|-
+| 29 
+| QuestVolatileBattery               
+| Fuel Array
 |-
 |}
 {| class="wikitable"
@@ -433,4 +445,32 @@
 | 77 
 | DrizzlePlayerHelper       
 | ITEM_DRIZZLEPLAYERHELPER_NAME
+|-
+| 78 
+| ExecuteLowHealthElite       
+| Old Guillotine
+|-
+| 79 
+| EnergizedOnEquipmentUse       
+| War Horn
+|-
+| 80 
+| BarrierOnOverHeal       
+| Aegis
+|-
+| 81 
+| TonicAffliction       
+| Tonic Affliction
+|-
+| 82 
+| TitanGoldDuringTP       
+| Halcyon Seed
+|-
+| 83 
+| SprintWisp       
+| Little Disciple
+|-
+| 84 
+| BarrierOnKill       
+| Topaz Brooch
 |}
