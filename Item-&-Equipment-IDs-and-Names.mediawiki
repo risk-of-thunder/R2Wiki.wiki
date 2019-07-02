@@ -3,474 +3,591 @@
 ! Index
 ! Code Name
 ! Real Name
+! Tier
 |-
 
-| 00 
-| CommandMissile            
+| 00
+| CommandMissile
 | Disposable Missile Launcher
+| Normal
 |-
-| 01 
-| Saw                       
+| 01
 | Saw
+| Saw
+| Normal
 |-
-| 02 
-| Fruit                     
+| 02
+| Fruit
 | Foreign Fruit
+| Normal
 |-
-| 03 
-| Meteor                    
+| 03
+| Meteor
 | Glowing Meteorite
+| Lunar
 |-
-| 04 
-| SoulJar                   
+| 04
+| SoulJar
 | Jar of Souls
+| Normal
 |-
-| 05 
-| AffixRed                  
+| 05
+| AffixRed
 | Ifrit's Distinction
+| Normal
 |-
-| 06 
-| AffixBlue                 
+| 06
+| AffixBlue
 | Silence Between Two Strikes
+| Normal
 |-
-| 07 
-| AffixYellow               
-| 
+| 07
+| AffixYellow
+|
+| Normal
 |-
-| 08 
-| AffixGold                 
+| 08
+| AffixGold
 | Coven of Gold
+| Normal
 |-
-| 09 
-| AffixWhite                
+| 09
+| AffixWhite
 | Her Biting Embrace
+| Normal
 |-
-| 10 
-| AffixPoison                
+| 10
+| AffixPoison
 | N'kuhana's Retort
+| Normal
 |-
-| 11 
-| Blackhole                 
+| 11
+| Blackhole
 | Primordial Cube
+| Normal
 |-
-| 12 
-| GhostGun                  
+| 12
+| GhostGun
 | Reaper's Remorse
+| Normal
 |-
-| 13 
-| CritOnUse                 
+| 13
+| CritOnUse
 | Ocular HUD
+| Normal
 |-
-| 14 
-| DroneBackup               
+| 14
+| DroneBackup
 | The Back-up
+| Normal
 |-
-| 15 
-| OrbitalLaser              
+| 15
+| OrbitalLaser
 | EQUIPMENT_ORBITALLASER_NAME
+| Normal
 |-
-| 16 
-| BFG                       
+| 16
+| BFG
 | Preon Accumulator
+| Normal
 |-
-| 17 
-| Enigma                    
+| 17
+| Enigma
 | EQUIPMENT_ENIGMA_NAME
+| Normal
 |-
-| 18 
-| Jetpack                   
+| 18
+| Jetpack
 | Milky Chrysalis
+| Normal
 |-
-| 19 
-| Lightning                 
+| 19
+| Lightning
 | Royal Capacitor
+| Normal
 |-
-| 20 
-| GoldGat                   
+| 20
+| GoldGat
 | The Crowdfunder
+| Normal
 |-
-| 21 
-| PassiveHealing            
+| 21
+| PassiveHealing
 | Gnarled Woodsprite
+| Normal
 |-
-| 22 
-| LunarPotion               
+| 22
+| LunarPotion
 | EQUIPMENT_LUNARPOTION_NAME
+| Normal
 |-
-| 23 
-| BurnNearby                
+| 23
+| BurnNearby
 | Helfire Tincture
+| Lunar
 |-
-| 24 
-| SoulCorruptor             
+| 24
+| SoulCorruptor
 | EQUIPMENT_SOULCORRUPTOR_NAME
+| Normal
 |-
-| 25 
-| Scanner                   
+| 25
+| Scanner
 | Radar Scanner
+| Normal
 |-
-| 26 
-| CrippleWard               
+| 26
+| CrippleWard
 | Effigy of Grief
+| Lunar
 |-
-| 27 
-| Gateway               
+| 27
+| Gateway
 | Eccentric Vase
+| Normal
 |-
-| 28 
-| Tonic               
+| 28
+| Tonic
 | Spinel Tonic
+| Lunar
 |-
-| 29 
-| QuestVolatileBattery               
+| 29
+| QuestVolatileBattery
 | Fuel Array
+| Normal
 |-
 |}
+
 {| class="wikitable"
 |+ Items
 ! Index
 ! Code Name
 ! Real Name
+! Tier
 |-
 
-
-| 00 
-| Syringe                 
+| 00
+| Syringe
 | Soldier's Syringe
+| White
 |-
 | 01
-| Bear                  
+| Bear
 | Tougher Times
+| White
 |-
 | 02
-| Behemoth                
+| Behemoth
 | Brilliant Behemoth
+| Red
 |-
-| 03 
-| Missile                  
+| 03
+| Missile
 | ATG Missile Mk. 1
+| Green
 |-
 | 04
-| ExplodeOnDeath                  
-| Will-o'-the-wisp 
+| ExplodeOnDeath
+| Will-o'-the-wisp
+| Green
 |-
 | 05
-| Dagger                  
+| Dagger
 | Ceremonial Dagger
+| Red
 |-
 | 06
-| Tooth                  
+| Tooth
 | Monster Tooth
+| White
 |-
 | 07
-| CritGlasses                 
+| CritGlasses
 | Lens-Maker's Glasses
+| White
 |-
-| 08 
-| Hoof                  
+| 08
+| Hoof
 | Paul's Goat Hoof
+| White
 |-
-| 09 
-| Feather                
+| 09
+| Feather
 | Hopoo Feather
+| Green
 |-
 | 10
-| AACannon                  
+| AACannon
 | AA Cannon
+| No Tier
 |-
-| 11 
-| ChainLightning            
+| 11
+| ChainLightning
 | Ukulele
+| Green
 |-
-| 12 
-| PlasmaCore                
+| 12
+| PlasmaCore
 | Plasma Core
+| No Tier
 |-
-| 13 
-| Seed                      
+| 13
+| Seed
 | Leeching Seed
+| Green
 |-
-| 14 
-| Icicle                    
+| 14
+| Icicle
 | Frost Relic
+| Red
 |-
-| 15 
-| GhostOnKill               
+| 15
+| GhostOnKill
 | Happiest Mask
+| Red
 |-
-| 16 
-| Mushroom                  
+| 16
+| Mushroom
 | Bustling Fungus
+| White
 |-
-| 17 
-| Crowbar                   
+| 17
 | Crowbar
+| Crowbar
+| White
 |-
-| 18 
-| LevelBonus                
+| 18
+| LevelBonus
 | ITEM_LEVELBONUS_NAME
+| No Tier
 |-
-| 19 
-| AttackSpeedOnCrit         
+| 19
+| AttackSpeedOnCrit
 | Predatory Instincts
+| Green
 |-
-| 20 
-| BleedOnHit                
+| 20
+| BleedOnHit
 | Tri-Tip Dagger
+| White
 |-
-| 21 
-| SprintOutOfCombat         
+| 21
+| SprintOutOfCombat
 | Red Whip
+| Green
 |-
-| 22 
-| FallBoots                 
+| 22
+| FallBoots
 | H3AD-5T v2
+| Red
 |-
-| 23 
-| CooldownOnCrit            
+| 23
+| CooldownOnCrit
 | Wicked Ring
+| No Tier
 |-
-| 24 
-| WardOnLevel               
+| 24
+| WardOnLevel
 | Warbanner
+| White
 |-
-| 25 
-| Phasing                   
+| 25
+| Phasing
 | Old War Stealthkit
+| Green
 |-
-| 26 
-| HealOnCrit                
+| 26
+| HealOnCrit
 | Harvester's Scythe
+| Green
 |-
-| 27 
-| HealWhileSafe             
+| 27
+| HealWhileSafe
 | Cautious Slug
+| White
 |-
-| 28 
-| TempestOnKill             
+| 28
+| TempestOnKill
 | ITEM_TEMPESTONKILL_NAME
+| No Tier
 |-
-| 29 
-| PersonalShield            
+| 29
+| PersonalShield
 | Personal Shield Generator
+| White
 |-
-| 30 
-| EquipmentMagazine         
+| 30
+| EquipmentMagazine
 | Fuel Cell
+| Green
 |-
-| 31 
-| NovaOnHeal                
+| 31
+| NovaOnHeal
 | N'kuhana's Opinion
+| Red
 |-
-| 32 
-| ShockNearby               
+| 32
+| ShockNearby
 | Unstable Tesla Coil
+| Red
 |-
-| 33 
-| Infusion                  
+| 33
 | Infusion
+| Infusion
+| Green
 |-
-| 34 
-| WarCryOnCombat            
+| 34
+| WarCryOnCombat
 | Berzerker's Pauldron
+| No Tier
 |-
-| 35 
-| Clover                    
+| 35
+| Clover
 | 57 Leaf Clover
+| Red
 |-
-| 36 
-| Medkit                    
+| 36
 | Medkit
+| Medkit
+| White
 |-
-| 37 
-| Bandolier                 
+| 37
 | Bandolier
+| Bandolier
+| Green
 |-
-| 38 
-| BounceNearby              
+| 38
+| BounceNearby
 | Sentient Meat Hook
+| Red
 |-
-| 39 
-| IgniteOnKill              
+| 39
+| IgniteOnKill
 | Gasoline
+| White
 |-
-| 40 
-| PlantOnHit                
+| 40
+| PlantOnHit
 | ITEM_PLANTONHIT_NAME
+| No Tier
 |-
-| 41 
-| StunChanceOnHit           
+| 41
+| StunChanceOnHit
 | Stun Grenade
+| White
 |-
-| 42 
-| Firework                  
+| 42
+| Firework
 | Bundle of Fireworks
+| White
 |-
-| 43 
-| LunarDagger               
+| 43
+| LunarDagger
 | Shaped Glass
+| Lunar
 |-
-| 44 
-| GoldOnHit                 
+| 44
+| GoldOnHit
 | Brittle Crown
+| Lunar
 |-
-| 45 
-| MageAttunement            
+| 45
+| MageAttunement
 | ITEM_MAGEATTUNEMENT_NAME
+| No Tier
 |-
-| 46 
-| WarCryOnMultiKill         
+| 46
+| WarCryOnMultiKill
 | Berzerker's Pauldron
+| Green
 |-
-| 47 
-| BoostHp                   
+| 47
+| BoostHp
 | ITEM_BOOSTHP_NAME
+| No Tier
 |-
-| 48 
-| BoostDamage               
+| 48
+| BoostDamage
 | ITEM_BOOSTDAMAGE_NAME
+| No Tier
 |-
-| 49 
-| ShieldOnly                
+| 49
+| ShieldOnly
 | Transcendence
+| Lunar
 |-
-| 50 
-| AlienHead                 
+| 50
+| AlienHead
 | Alien Head
+| Red
 |-
-| 51 
-| Talisman                  
+| 51
+| Talisman
 | Soulbound Catalyst
+| Red
 |-
-| 52 
-| Knurl                     
+| 52
+| Knurl
 | Titanic Knurl
+| Boss
 |-
-| 53 
-| BeetleGland               
+| 53
+| BeetleGland
 | Queen's Gland
+| Boss
 |-
-| 54 
-| BurnNearby                
+| 54
+| BurnNearby
 | ITEM_BURNNEARBY_NAME
+| No Tier
 |-
-| 55 
-| CritHeal                  
+| 55
+| CritHeal
 | ITEM_CRITHEAL_NAME
+| No Tier
 |-
-| 56 
-| CrippleWardOnLevel        
+| 56
+| CrippleWardOnLevel
 | ITEM_CRIPPLEWARDONLEVEL_NAME
+| No Tier
 |-
-| 57 
-| SprintBonus               
+| 57
+| SprintBonus
 | Energy Drink
+| White
 |-
-| 58 
-| SecondarySkillMagazine    
+| 58
+| SecondarySkillMagazine
 | Backup Magazine
+| White
 |-
-| 59 
-| StickyBomb                
+| 59
+| StickyBomb
 | Sticky Bomb
+| White
 |-
-| 60 
-| TreasureCache             
+| 60
+| TreasureCache
 | Rusted Key
+| White
 |-
-| 61 
-| BossDamageBonus           
+| 61
+| BossDamageBonus
 | Armor-Piercing Rounds
+| White
 |-
-| 62 
-| SprintArmor               
+| 62
+| SprintArmor
 | Rose Buckler
+| Green
 |-
-| 63 
-| IceRing                   
+| 63
+| IceRing
 | Runald's Band
+| Green
 |-
-| 64 
-| FireRing                  
+| 64
+| FireRing
 | Kjaro's Band
+| Green
 |-
-| 65 
-| SlowOnHit                 
+| 65
+| SlowOnHit
 | Chronobauble
+| Green
 |-
-| 66 
-| ExtraLife                 
+| 66
+| ExtraLife
 | Dio's Best Friend
+| Red
 |-
-| 67 
-| ExtraLifeConsumed         
+| 67
+| ExtraLifeConsumed
 | Dio's Best Friend (Consumed)
+| No Tier
 |-
-| 68 
-| UtilitySkillMagazine      
+| 68
+| UtilitySkillMagazine
 | Hardlight Afterburner
+| Red
 |-
-| 69 
-| HeadHunter                
+| 69
+| HeadHunter
 | Wake of Vultures
+| Red
 |-
-| 70 
-| KillEliteFrenzy           
+| 70
+| KillEliteFrenzy
 | Brainstalks
+| Red
 |-
-| 71 
-| RepeatHeal                
+| 71
+| RepeatHeal
 | Corpsebloom
+| Lunar
 |-
-| 72 
-| Ghost                     
+| 72
+| Ghost
 | ITEM_GHOST_NAME
+| No Tier
 |-
-| 73 
-| HealthDecay               
+| 73
+| HealthDecay
 | ITEM_HEALTHDECAY_NAME
+| No Tier
 |-
-| 74 
-| AutoCastEquipment         
+| 74
+| AutoCastEquipment
 | Gesture of the Drowned
+| Lunar
 |-
-| 75 
-| IncreaseHealing           
+| 75
+| IncreaseHealing
 | Rejuvenation Rack
+| Red
 |-
-| 76 
-| JumpBoost                 
+| 76
+| JumpBoost
 | Wax Quail
+| Green
 |-
-| 77 
-| DrizzlePlayerHelper       
+| 77
+| DrizzlePlayerHelper
 | ITEM_DRIZZLEPLAYERHELPER_NAME
+| No Tier
 |-
-| 78 
-| ExecuteLowHealthElite       
+| 78
+| ExecuteLowHealthElite
 | Old Guillotine
+| White
 |-
-| 79 
-| EnergizedOnEquipmentUse       
+| 79
+| EnergizedOnEquipmentUse
 | War Horn
+| Green
 |-
-| 80 
-| BarrierOnOverHeal       
+| 80
+| BarrierOnOverHeal
 | Aegis
+| Red
 |-
-| 81 
-| TonicAffliction       
+| 81
+| TonicAffliction
 | Tonic Affliction
+| No Tier
 |-
-| 82 
-| TitanGoldDuringTP       
+| 82
+| TitanGoldDuringTP
 | Halcyon Seed
+| Boss
 |-
-| 83 
-| SprintWisp       
+| 83
+| SprintWisp
 | Little Disciple
+| Boss
 |-
-| 84 
-| BarrierOnKill       
+| 84
+| BarrierOnKill
 | Topaz Brooch
+| White
 |}
