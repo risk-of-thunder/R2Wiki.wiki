@@ -1,0 +1,18 @@
+Below are the User Layers defined by Risk of Rain 2:
+
+| User Layer | Name           | Usage |
+|------------|----------------|-------|
+| 8          | FakeActor      |       |
+| 9          | NoCollision    |       |
+| 10         | Pickups        |       |
+| 11         | World          |       |
+| 12         | EntityPrecise |       |
+| 13         | Projectile     |       |
+| 14         | Background     |       |
+| 15         | ManualRender   |       |
+| 16         | Debris         |       |
+| 17         | Ragdoll        |       |
+| 18         | NoDraw         |       |
+| 19         | PrefabBrush    |       |
+| 20         | PostProcess    |       |
+| 21         | UI, WorldSpace |       |
