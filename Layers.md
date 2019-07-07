@@ -5,7 +5,7 @@ Below are the User Layers defined by Risk of Rain 2:
 | 8          | FakeActor      |       |
 | 9          | NoCollision    |       |
 | 10         | Pickups        |       |
-| 11         | World          |       |
+| 11         | World          | Used to indicate scene terrain      |
 | 12         | EntityPrecise |       |
 | 13         | Projectile     |       |
 | 14         | Background     |       |
@@ -15,4 +15,4 @@ Below are the User Layers defined by Risk of Rain 2:
 | 18         | NoDraw         |       |
 | 19         | PrefabBrush    |       |
 | 20         | PostProcess    |       |
-| 21         | UI, WorldSpace |       |
+| 21         | UI, WorldSpace |  Used for WorldSpace UI objects, (Tougher Times _"Blocked"_ text etc.)      |
