@@ -5,7 +5,7 @@ Below are the User Layers defined by Risk of Rain 2:
 | 8          | FakeActor      |       |
 | 9          | NoCollision    |       |
 | 10         | Pickups        |       |
-| 11         | World          | Used to indicate scene terrain      |
+| 11         | World          | Used to indicate scene terrain: <ul><li>Prevents players blinking through object</li><li>Required to OK teleporter spawn position</li></ul>      |
 | 12         | EntityPrecise |       |
 | 13         | Projectile     |       |
 | 14         | Background     |       |
