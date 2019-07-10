@@ -164,430 +164,516 @@
 ! Code Name
 ! Real Name
 ! Tier
+! Tags
 |-
 
 | 00
 | Syringe
 | Soldier's Syringe
 | White
+| Damage
 |-
 | 01
 | Bear
 | Tougher Times
 | White
+| Utility
 |-
 | 02
 | Behemoth
 | Brilliant Behemoth
 | Red
+| Damage
 |-
 | 03
 | Missile
 | ATG Missile Mk. 1
 | Green
+| Damage
 |-
 | 04
 | ExplodeOnDeath
 | Will-o'-the-wisp
 | Green
+| Damage
 |-
 | 05
 | Dagger
 | Ceremonial Dagger
 | Red
+| Damage
 |-
 | 06
 | Tooth
 | Monster Tooth
 | White
+| Healing
 |-
 | 07
 | CritGlasses
 | Lens-Maker's Glasses
 | White
+| Damage
 |-
 | 08
 | Hoof
 | Paul's Goat Hoof
 | White
+| Utility
 |-
 | 09
 | Feather
 | Hopoo Feather
 | Green
+| Utility
 |-
 | 10
 | AACannon
 | AA Cannon
 | No Tier
+|
 |-
 | 11
 | ChainLightning
 | Ukulele
 | Green
+| Damage
 |-
 | 12
 | PlasmaCore
 | Plasma Core
 | No Tier
+| Damage
 |-
 | 13
 | Seed
 | Leeching Seed
 | Green
+| Healing
 |-
 | 14
 | Icicle
 | Frost Relic
 | Red
+| Damage
 |-
 | 15
 | GhostOnKill
 | Happiest Mask
 | Red
+| Utility, Damage
 |-
 | 16
 | Mushroom
 | Bustling Fungus
 | White
+| Healing
 |-
 | 17
 | Crowbar
 | Crowbar
 | White
+| Damage
 |-
 | 18
 | LevelBonus
 | ITEM_LEVELBONUS_NAME
 | No Tier
+| Utility
 |-
 | 19
 | AttackSpeedOnCrit
 | Predatory Instincts
 | Green
+| Damage
 |-
 | 20
 | BleedOnHit
 | Tri-Tip Dagger
 | White
+| Damage
 |-
 | 21
 | SprintOutOfCombat
 | Red Whip
 | Green
+| Utility
 |-
 | 22
 | FallBoots
 | H3AD-5T v2
 | Red
+| Utility, Damage
 |-
 | 23
 | CooldownOnCrit
 | Wicked Ring
 | No Tier
+| Utility
 |-
 | 24
 | WardOnLevel
 | Warbanner
 | White
+| Utility, Damage
 |-
 | 25
 | Phasing
 | Old War Stealthkit
 | Green
+| Utility
 |-
 | 26
 | HealOnCrit
 | Harvester's Scythe
 | Green
+| Healing
 |-
 | 27
 | HealWhileSafe
 | Cautious Slug
 | White
+| Healing
 |-
 | 28
 | TempestOnKill
 | ITEM_TEMPESTONKILL_NAME
 | No Tier
+| Utility
 |-
 | 29
 | PersonalShield
 | Personal Shield Generator
 | White
+| Utility
 |-
 | 30
 | EquipmentMagazine
 | Fuel Cell
 | Green
+| Utility
 |-
 | 31
 | NovaOnHeal
 | N'kuhana's Opinion
 | Red
+| Damage
 |-
 | 32
 | ShockNearby
 | Unstable Tesla Coil
 | Red
+| Damage
 |-
 | 33
 | Infusion
 | Infusion
 | Green
+| Utility, Healing
 |-
 | 34
 | WarCryOnCombat
 | Berzerker's Pauldron
 | No Tier
+| Damage
 |-
 | 35
 | Clover
 | 57 Leaf Clover
 | Red
+| Utility
 |-
 | 36
 | Medkit
 | Medkit
 | White
+| Healing
 |-
 | 37
 | Bandolier
 | Bandolier
 | Green
+| Utility
 |-
 | 38
 | BounceNearby
 | Sentient Meat Hook
 | Red
+| Damage
 |-
 | 39
 | IgniteOnKill
 | Gasoline
 | White
+| Damage
 |-
 | 40
 | PlantOnHit
 | ITEM_PLANTONHIT_NAME
 | No Tier
+| Damage
 |-
 | 41
 | StunChanceOnHit
 | Stun Grenade
 | White
+| Utility
 |-
 | 42
 | Firework
 | Bundle of Fireworks
 | White
+| Damage
 |-
 | 43
 | LunarDagger
 | Shaped Glass
 | Lunar
+| Damage
 |-
 | 44
 | GoldOnHit
 | Brittle Crown
 | Lunar
+| Utility
 |-
 | 45
 | MageAttunement
 | ITEM_MAGEATTUNEMENT_NAME
 | No Tier
+|
 |-
 | 46
 | WarCryOnMultiKill
 | Berzerker's Pauldron
 | Green
+| Damage
 |-
 | 47
 | BoostHp
 | ITEM_BOOSTHP_NAME
 | No Tier
+| Utility
 |-
 | 48
 | BoostDamage
 | ITEM_BOOSTDAMAGE_NAME
 | No Tier
+| Damage
 |-
 | 49
 | ShieldOnly
 | Transcendence
 | Lunar
+| Utility
 |-
 | 50
 | AlienHead
 | Alien Head
 | Red
+| Utility
 |-
 | 51
 | Talisman
 | Soulbound Catalyst
 | Red
+| Utility
 |-
 | 52
 | Knurl
 | Titanic Knurl
 | Boss
+| Utility, Healing
 |-
 | 53
 | BeetleGland
 | Queen's Gland
 | Boss
+| Utility
 |-
 | 54
 | BurnNearby
 | ITEM_BURNNEARBY_NAME
 | No Tier
+| Damage
 |-
 | 55
 | CritHeal
 | ITEM_CRITHEAL_NAME
 | No Tier
+| Healing
 |-
 | 56
 | CrippleWardOnLevel
 | ITEM_CRIPPLEWARDONLEVEL_NAME
 | No Tier
+| Utility
 |-
 | 57
 | SprintBonus
 | Energy Drink
 | White
+| Utility
 |-
 | 58
 | SecondarySkillMagazine
 | Backup Magazine
 | White
+| Utility
 |-
 | 59
 | StickyBomb
 | Sticky Bomb
 | White
+| Damage
 |-
 | 60
 | TreasureCache
 | Rusted Key
 | White
+| Utility
 |-
 | 61
 | BossDamageBonus
 | Armor-Piercing Rounds
 | White
+| Damage
 |-
 | 62
 | SprintArmor
 | Rose Buckler
 | Green
+| Utility
 |-
 | 63
 | IceRing
 | Runald's Band
 | Green
+| Damage
 |-
 | 64
 | FireRing
 | Kjaro's Band
 | Green
+| Damage
 |-
 | 65
 | SlowOnHit
 | Chronobauble
 | Green
+| Utility
 |-
 | 66
 | ExtraLife
 | Dio's Best Friend
 | Red
+| Utility
 |-
 | 67
 | ExtraLifeConsumed
 | Dio's Best Friend (Consumed)
 | No Tier
+| Utility
 |-
 | 68
 | UtilitySkillMagazine
 | Hardlight Afterburner
 | Red
+| Utility
 |-
 | 69
 | HeadHunter
 | Wake of Vultures
 | Red
+| Utility, Damage
 |-
 | 70
 | KillEliteFrenzy
 | Brainstalks
 | Red
+| Utility
 |-
 | 71
 | RepeatHeal
 | Corpsebloom
 | Lunar
+| Healing
 |-
 | 72
 | Ghost
 | ITEM_GHOST_NAME
 | No Tier
+|
 |-
 | 73
 | HealthDecay
 | ITEM_HEALTHDECAY_NAME
 | No Tier
+|
 |-
 | 74
 | AutoCastEquipment
 | Gesture of the Drowned
 | Lunar
+| Utility
 |-
 | 75
 | IncreaseHealing
 | Rejuvenation Rack
 | Red
+| Healing
 |-
 | 76
 | JumpBoost
 | Wax Quail
 | Green
+| Utility
 |-
 | 77
 | DrizzlePlayerHelper
 | ITEM_DRIZZLEPLAYERHELPER_NAME
 | No Tier
+|
 |-
 | 78
 | ExecuteLowHealthElite
 | Old Guillotine
 | White
+| Damage
 |-
 | 79
 | EnergizedOnEquipmentUse
 | War Horn
 | Green
+| Damage
 |-
 | 80
 | BarrierOnOverHeal
 | Aegis
 | Red
+| Utility, Healing
 |-
 | 81
 | TonicAffliction
 | Tonic Affliction
 | No Tier
+| Utility
 |-
 | 82
 | TitanGoldDuringTP
 | Halcyon Seed
 | Boss
+| Utility
 |-
 | 83
 | SprintWisp
 | Little Disciple
 | Boss
+| Damage
 |-
 | 84
 | BarrierOnKill
 | Topaz Brooch
 | White
+| Utility, Healing
 |}
