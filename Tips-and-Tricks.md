@@ -34,3 +34,7 @@ public int ToggleCursor()
 ```C#
 On.RoR2.RoR2Application.UnitySystemConsoleRedirector.Redirect += orig => { };
 ```
+
+### MonoBehaviour process flow:
+
+https://docs.unity3d.com/uploads/Main/monobehaviour_flowchart.svg
