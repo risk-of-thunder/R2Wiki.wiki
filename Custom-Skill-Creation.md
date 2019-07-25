@@ -33,7 +33,8 @@ namespace name
                     descriptionToken = "test",
                     displayPrefab = Resources.Load<GameObject>("Prefabs/Characters/BanditDisplay"),
                     primaryColor = new Color(0.8039216f, 0.482352942f, 0.843137264f),
-                    unlockableName = ""
+                    unlockableName = "",
+                    survivorIndex = SurvivorIndex.Count + 1
                 };
                 SurvivorAPI.SurvivorDefinitions.Insert(3, item);
             };
@@ -139,7 +140,8 @@ namespace name
                     descriptionToken = "test",
                     displayPrefab = Resources.Load<GameObject>("Prefabs/Characters/BanditDisplay"),
                     primaryColor = new Color(0.8039216f, 0.482352942f, 0.843137264f),
-                    unlockableName = ""
+                    unlockableName = "",
+                    survivorIndex = SurvivorIndex.Count + 1
                 };
                 GameObject gameObject = BodyCatalog.FindBodyPrefab("BanditBody");
                 GenericSkill utility = gameObject.GetComponent<SkillLocator>().utility;
