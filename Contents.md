@@ -27,6 +27,7 @@ Please check the sidebar for available pages!
 * [Skill creation & Customisation]()
 * [Item creation & Customisation]()
 * [Projectiles & Orbs]()
+* [UI & 2D relative coordinates]()
 
 ## References
 * [Tips & Tricks](https://github.com/risk-of-thunder/R2Wiki/wiki/Tips-and-Tricks) - A brief reference for accomplishing specific tasks
