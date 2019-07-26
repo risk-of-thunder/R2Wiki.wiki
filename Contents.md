@@ -24,7 +24,7 @@ Please check the sidebar for available pages!
 * [Networking & Multiplayer mods](https://github.com/risk-of-thunder/R2Wiki/wiki/Networking-&-Multiplayer-mods-(MiniRPCLib))
 * [Importing assets & prefabs]()
 * [Spawning prefabs]()
-* [Skill creation & Customisation]()
+* [Skill creation & Customisation](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Skill-Creation)
 * [Item creation & Customisation]()
 * [Projectiles & Orbs]()
 * [UI & 2D relative coordinates]()
