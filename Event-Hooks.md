@@ -1,5 +1,3 @@
-## Event Hooks
-
 Event Hooks are implemented by the use of the On. class, which allows the user to specify the namespace of a specific method which can be used as an entry point into an object. A hook like this only needs to be defined once, usually inside Awake(). The code within the lamda expression will be executed every time the original method is called by the game. This means that this hook is not bound to a specific instance of an object, but rather to all objects of that type.
 
 A very basic hook goes as follows:
