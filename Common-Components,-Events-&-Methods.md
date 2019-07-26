@@ -13,6 +13,6 @@ RoR2 on the other hand contains most of the core game functionality, behaviours,
 * `RoR2.NetworkUser` - NetworkUser can be used to reference the connected networkusers by means of readOnlyInstancesList. Each NetworkUser has a netID, which uniquely identifies that user. netIDs are regenerated every stage. NetworkUser.Network_id however is again unique, but remains unchanging throughout the run.
 * `PlayerCharacterMasterController`- A reference specifically to Player controllers. PlayerCharacterMasterController.instances[i] can be used to refer to specific players.
 * `LocalUserManager` - a reference specifically to local users. Use LocalUserManager.GetFirstLocalUser() to return the localhost/client.
-* `GenericInteraction` 
-* `GenericSkill`
+* `GenericInteraction` - Class which handles just about every type of interaction of the player in the game (default press 'E' something). Hook into methods here to change the way you interact with objects.
+* `GenericSkill` - Class which handles stats and information about skills. 
 * `SurvivorDef`
