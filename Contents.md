@@ -25,7 +25,7 @@ Please check the sidebar for available pages!
 * [Importing assets & prefabs]()
 * [Spawning prefabs]()
 * [Skill creation & Customisation](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Skill-Creation)
-* [Item creation & Customisation]()
+* [Item creation & Customisation](https://github.com/risk-of-thunder/R2Wiki/wiki/Item-creation-&-Customisation)
 * [Projectiles & Orbs]()
 * [UI & 2D relative coordinates]()
 
