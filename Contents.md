@@ -21,7 +21,7 @@ Please check the sidebar for available pages!
 * [Event Hooks](https://github.com/risk-of-thunder/R2Wiki/wiki/Event-Hooks)
 * [Common Components & Events](https://github.com/risk-of-thunder/R2Wiki/wiki/Common-Components,-Events-&-Methods)
 * [Accessing protected types, methods, fields, and local variables](https://github.com/risk-of-thunder/R2Wiki/wiki/Working-with-IL)
-* [Networking & Multiplayer mods]()
+* [Networking & Multiplayer mods](https://github.com/risk-of-thunder/R2Wiki/wiki/Networking-&-Multiplayer-mods-(MiniRPCLib))
 * [Importing assets & prefabs]()
 * [Spawning prefabs]()
 * [Skill creation & Customisation]()
