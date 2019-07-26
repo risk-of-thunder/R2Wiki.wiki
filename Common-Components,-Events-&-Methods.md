@@ -15,4 +15,4 @@ RoR2 on the other hand contains most of the core game functionality, behaviours,
 * `LocalUserManager` - a reference specifically to local users. Use LocalUserManager.GetFirstLocalUser() to return the localhost/client.
 * `GenericInteraction` - Class which handles just about every type of interaction of the player in the game (default press 'E' something). Hook into methods here to change the way you interact with objects.
 * `GenericSkill` - Class which handles stats and information about skills. 
-* `SurvivorDef` - Definition of a survivor (playable character). See the "Adding a character" page of the wiki for more information on how to add your own survivors.
+* `SurvivorDef` - Definition of a survivor (playable character). See the "Custom Character Creation" page of the wiki for more information on how to add your own survivors.
