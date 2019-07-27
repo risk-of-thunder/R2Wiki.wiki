@@ -92,7 +92,72 @@ Alternatively, perhaps we want a bit more complicated logic, but we don't want t
 		return 0.9f;
 	});
 
-`Delegates` can either return a value, as defined by `Func<T>`, or they can return void, defined by Action<T>. In the Case of `Func<T>` the last type defined is the return type, in the above example the return type is a float. The delegate also takes a `CharacterBody` as a parameter, which is referred too by the arguement `cb`. Any parameters specified within the delegate will be pop()ped from the stack. At the cursor location there is currently no reference of a `CharacterBody` ontop of the stack, so if we want to refer to this object we need to put one there. The method body of `TakeDamage` defines the local Variable `characterBody` on line 380 of `HealthComponent`, so a reference to the attackers characterBody already exists within the method. As such, we can simply emit this local variable to the stack using `c.Emit(OpCodes.LdLoc1);`. We have removed the existing value, pushed the character body onto the stack, ready to be popped by our delegate which then performs its own method logic before returning a value which is then pushed back onto the stack ready to be manipulated by the original code/logic.
+`Delegates` can either return a value, as defined by `Func<T>`, or they can return void, defined by `Action<T>`. In the Case of `Func<T>` the last type defined is the return type, in the above example the return type is a float. The delegate also takes a `CharacterBody` as a parameter, which is referred too by the arguement `cb`. Any parameters specified within the delegate will be pop()ped from the stack, however the calling convention understands that values are popped from the top, and has organised the method arguments such that they do not need to be reverse. As such if a `ChacterBody`, then an `Int32`, and`float` are emitted to the stack, proceeded by `c.EmitDelegate<Action<CharacterBody, int, float>>` would first pop the float, then the int, then the CharacterBody. At the cursor location there is currently no reference of a `CharacterBody` ontop of the stack, so if we want to refer to this object we need to put one there. The method body of `TakeDamage` defines the local Variable `characterBody` on line 380 of `HealthComponent`, so a reference to the attackers characterBody already exists within the method. As such, we can simply emit this local variable to the stack using `c.Emit(OpCodes.LdLoc1);`. We have removed the existing value, pushed the character body onto the stack, ready to be popped by our delegate which then performs its own method logic before returning a value which is then pushed back onto the stack ready to be manipulated by the original code/logic.
+
+### Arguments, Properties, Fields, Local Variables & Values, Private, readonly, SubTypes
+
+**Arguements**
+
+Methods are called with 0+ arguments, and we can refer to those arguments by the use of `c.Emit(OpCodes.Ldarg0);`, `c.Emit(OpCodes.Ldarg1);`, `c.Emit(OpCodes.Ldarg2);` and so on. Ldarg0 is a reference to the current object/(this). Ldarg1,2,3 would be the parameters passed to the method. For instance `(this).TakeDamage(Ldarg1,Ldarg2...)`
+
+If we want to manipulate the object (this) via a delegate, we can simply emit Ldarg0 to the stack, and then call a delegate method which takes a parameter using this.Type.
+
+**Properties**
+Properties are called like methods. For example if we want to return the this.fullHealth Property of the HealthComponent: 
+
+    c.Emit(Opcodes.Ldarg0) //push this/HealthComponent onto the stack.
+    c.Emit(OpCodes.Call, typeof(HealthComponent).GetMethod("get_fullHealth")); //call the get_fullHealth method of (this)
+
+**Fields**
+We can load a field reference onto the stack somewhat similarly by specifying the TypeInfo and calling the GetFieldCached method:
+
+    c.Emit(OpCodes.Ldarg0);
+    c.Emit(OpCodes.Ldfld, typeof(HealthComponent).GetFieldCached("health");
+
+First (this) is pushed to the stack, and then we load the field "health" from the TypeInfo defined by HealthComponent, which consumes (this) from the stack, and pushes the value of this.health field onto the stack. Similarly, if we want to store a value inside a field, we can use the OpCode Stfld, which will consume the value ontop of the stack and store it as the value of the field reference.
+
+**Local Variables**
+Local Variables are manipulated with ldloc.# to load and stloc.# to store. Local variables are named incrementally with numbers, much like arguments are named. Local variables always refer to the current scope, and as such there is no need to emit ldarg.0 to the stack, as the variables only apply to this object anyway.
+
+    c.Emit(OpCodes.Ldloc_1);
+    c.Emit(OpCodes.Ldloc_2);
+    c.Emit(OpCodes.Add);
+    c.Emit(OpCodes.Stloc_s, 3);
+
+The above would load the value of the first local variable onto the stack, then load the value of the second local variable onto the stack, add would then pop both values from the stack, and then push the result onto the stack. Stloc(2) would then pop the result from the stack, and store it in the third local variable.
+
+**Values**
+
+We can push values directly onto the stack, ready to be manipulated or store in other fields by emitting primitives such as integers and floats.
+
+    c.Emit(OpCodes.LdcI4, 1); //will push (int32)1 onto the stack.
+    c.Emit(OpCodes.LdcR4, 2f); //will push (float32)2f onto the stack.
+    c.Emit(OpCodes.Stloc_s, 3); //will pop 2f from the stack and store it in the third local variable.
+    c.Emit(OpCodes.Stloc_s, 4); //will pop 1 from the stack and store it in the fourth local variable.
+
+**Private fields**
+
+There are two methods we can use to refer to a private field. First, we can specify BindingFlags as a parameter:
+
+	c.Emit(OpCodes.Ldarg_0); 
+	c.Emit(OpCodes.Ldfld, typeof(HealthComponent).GetField("increaseHealingCount", BindingFlags.Instance | BindingFlags.NonPublic)); 
+
+Secondly, we can use the GetFieldCached method, which will not only be faster for any future references, but will also increase readability:
+
+	c.Emit(OpCodes.Ldarg_0); 
+	c.Emit(OpCodes.Ldfld, typeof(HealthComponent).GetFieldCached("increaseHealingCount"));
+
+**Readonly**
+please put some stuff here kthxbye
+
+**Subtypes**
+
+Subtypes can be referenced by using the GetNestedType/Cached method.
+
+                c.Emit(OpCodes.Ldarg_0);
+                c.Emit(OpCodes.Ldfld, typeof(HealthComponent).GetNestedType("RepeatHealComponent", BindingFlags.Instance | BindingFlags.NonPublic).GetFieldCached("reserve")); //private field (this)HealthComponent/RepeatHealComponent.reserve
+                c.Emit(OpCodes.Ldfld, typeof(HealthComponent).GetNestedTypeCached("RepeatHealComponent").GetFieldCached("reserve")); //cached reference to private field (this)HealthComponent/RepeatHealComponent.reserve
+
 
 ## Original:
 
