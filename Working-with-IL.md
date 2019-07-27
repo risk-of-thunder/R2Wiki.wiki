@@ -29,16 +29,16 @@ To begin, we will define a problem to solve. Lets say that we desire to modify t
 			}
 Similarly, the relevant section of code from HealthComponent.TakeDamage() is:
 
-						if (this.combinedHealth >= this.fullCombinedHealth * 0.9f)
-						{
-							int itemCount2 = master2.inventory.GetItemCount(ItemIndex.Crowbar);
-							if (itemCount2 > 0)
-							{
-								Util.PlaySound("Play_item_proc_crowbar", base.gameObject);
-								num *= 1.5f + 0.3f * (float)(itemCount2 - 1);
-								EffectManager.instance.SimpleImpactEffect(Resources.Load<GameObject>("Prefabs/Effects/ImpactEffects/ImpactCrowbar"), damageInfo.position, -damageInfo.force, true);
-							}
-						}
+	if (this.combinedHealth >= this.fullCombinedHealth * 0.9f)
+	{
+		int itemCount2 = master2.inventory.GetItemCount(ItemIndex.Crowbar);
+		if (itemCount2 > 0)
+		{
+			Util.PlaySound("Play_item_proc_crowbar", base.gameObject);
+			num *= 1.5f + 0.3f * (float)(itemCount2 - 1);
+			EffectManager.instance.SimpleImpactEffect(Resources.Load<GameObject>("Prefabs/Effects/ImpactEffects/ImpactCrowbar"), damageInfo.position, -damageInfo.force, true);
+		}
+	}
 
 Clearly, we want to modify the 0.9f. If we right click the line with DnSpy, and edit IL, we can see the corresponding opcodes for this line:
 
