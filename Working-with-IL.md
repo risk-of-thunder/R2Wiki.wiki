@@ -94,14 +94,13 @@ Alternatively, perhaps we want a bit more complicated logic, but we don't want t
 
 `Delegates` can either return a value, as defined by `Func<T>`, or they can return void, defined by Action<T>. In the Case of `Func<T>` the last type defined is the return type, in the above example the return type is a float. The delegate also takes a `CharacterBody` as a parameter, which is referred too by the arguement `cb`. Any parameters specified within the delegate will be pop()ped from the stack. At the cursor location there is currently no reference of a `CharacterBody` ontop of the stack, so if we want to refer to this object we need to put one there. The method body of `TakeDamage` defines the local Variable `characterBody` on line 380 of `HealthComponent`, so a reference to the attackers characterBody already exists within the method. As such, we can simply emit this local variable to the stack using `c.Emit(OpCodes.LdLoc1);`. We have removed the existing value, pushed the character body onto the stack, ready to be popped by our delegate which then performs its own method logic before returning a value which is then pushed back onto the stack ready to be manipulated by the original code/logic.
 
+## Original:
+
 IL Instructions and what they do - https://en.wikipedia.org/wiki/List_of_CIL_instructions  
 If this is you're first time, I highly suggest reading this [impromptu tutorial](https://discordapp.com/channels/562704639141740588/562704639569428506/569809963845943311) from 0x0ade  
 
 To get started, make sure your project is referencing MonoMod.Utils.dll and Mono.Cecil.dll  
 We can view C# translated to IL with dnSpy. Right click on what you want to edit and press `Edit IL Instructions`
-
-
-## Original:
 
 ### Example code for removing the strange sensitivity while sprinting  
 What we want to edit is at line 413 of RoR2.CameraRigController
