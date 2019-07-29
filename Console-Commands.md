@@ -17,9 +17,9 @@ So command follows thhis general format:
 
 `mycommandname args[0] args[1] args[2] ... args[n]`
 
-e.g. if we have a command called `give_item` which takes 3 arguements in order args[0]=ItemIndex, args[1]=playerindex, args[2]=count (this is a real example from RoR2 cheats, simplified for sake of tutorial)
+e.g. if we have a command called `give_item` which takes 3 arguements in order args[0]=ItemIndex, args[1]=count, args[2]=playerIndex (this is a real example from RoR2 cheats, simplified for sake of tutorial)
 
-`give_item 2 0 10` will give 10 of brilliant behemoth (ItemIndex 2) to player at index 0 (this is usually host).
+`give_item 2 10 0` will give 10 of brilliant behemoth (ItemIndex 2) to player at index 0 (this is usually host).
 
 ## CommandHelper
 
