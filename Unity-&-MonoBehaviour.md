@@ -28,6 +28,10 @@ todo
 
 todo
 
+interesting article about coroutine vs threading: https://gamedev.stackexchange.com/questions/143454/unity-coroutine-vs-threads
+
+helful diagram: https://docs.unity3d.com/uploads/Main/monobehaviour_flowchart.svg
+
 ## AddComponent
 
 todo
