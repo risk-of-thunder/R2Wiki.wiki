@@ -18,6 +18,7 @@ Please check the sidebar for available pages!
 * [Code Analysis with DnSpy](https://github.com/risk-of-thunder/R2Wiki/wiki/Code-Analysis-with-DnSpy)
 * [Debugging with DnSpy](https://github.com/risk-of-thunder/R2Wiki/wiki/Debugging-Your-Mods-With-dnSpy)
 * [Unity & MonoBehaviour(Requires volunteer)]()
+* [Config files & Console Commands](https://github.com/risk-of-thunder/R2Wiki/wiki/Configuration)
 * [Event Hooks](https://github.com/risk-of-thunder/R2Wiki/wiki/Event-Hooks)
 * [Common Components & Events](https://github.com/risk-of-thunder/R2Wiki/wiki/Common-Components,-Events-&-Methods)
 * [Accessing protected types, methods, fields, and local variables](https://github.com/risk-of-thunder/R2Wiki/wiki/Working-with-IL)
