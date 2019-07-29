@@ -1,8 +1,9 @@
 ## Getting Started
 
-Often when making a mod you will have variables which you may want to change based on user preference. 
+Often when making a mod you will have variables which you may want to change based on user preference.
+Such variables will also be able to be live edited if you add support for hot reloading. 
 
-e.g. in a mod which gives a player money at the start of each stage it would be good to be able to set how much money you think you should receive each page
+e.g. In a mod which gives a player money at the start of each stage it would be good to be able to set how much money you think you should receive each stage.
 
 This can easily be achieved by using configuration. We can automatically generate a configuration file by accessing the `Config` field of `BaseUnityPlugin`.
 
@@ -17,6 +18,15 @@ public abstract class BaseUnityPlugin : MonoBehaviour
 ```
 
 All mods that you create will [inherit](https://docs.microsoft.com/en-us/dotnet/csharp/tutorials/inheritance) from `BaseUnityPlugin` so we can do our configuration from there!
+
+If you want your config file to have a custom name to it you can make a new ConfigFile instance and give it the path that will contains the custom name, like this for example :
+
+`private static ConfigFile CustomConfigFile { get; set; }`
+Then initialize it : 
+
+`CustomConfigFile = new ConfigFile(Paths.ConfigPath + "\\CustomNamedFile.cfg", true);`
+
+The second parameter, if set to true, will create the file even if no ConfigWrapper are made.
 
 Before we do this though we should add a `ConfigWrapper<T>`. This class can be found in the namespace `Bepinex.Configuration` and we use this as our main data holder for our configuration values. So we can start off by adding one of these to our project. ConfigWrappers are always `public static ...` and they are always fields in a class inheritting from BaseUnityPlugin (as already mentioned above).
 
@@ -54,6 +64,7 @@ public class ConfigurationTutorial : BaseUnityPlugin
 	}
 }
 ```
+If you use a custom named config file, be sure to .Wrap on the actual instance we made !
 
 Now your configuration is set up, lastly what you need to do to get the value out of the ConfigWrapper is call `MyConfigWrapper.Value` at the place in your code where you need the value.
 
@@ -114,6 +125,19 @@ MyKey = 10
 
 # This is the description of the second thing.
 MySecondKey = 5
+
+```
+
+## Hot Reloading
+
+If you want to see the change made to the config file into the game without having to restart it, you can call the Reload() Method available in the BepinEx ConfigFile class.
+Here is a quick example with a console command :
+```
+[ConCommand(commandName = "mod_reload", flags = ConVarFlags.None, helpText = "Reload the config file of the mod.")]
+private static void CCReloadConfig(ConCommandArgs args)
+{
+	ConfigFile.Reload();
+}
 
 ```
 
