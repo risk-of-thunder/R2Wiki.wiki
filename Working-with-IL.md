@@ -164,6 +164,9 @@ Subtypes can be referenced by using the GetNestedType/Cached method.
                 c.Emit(OpCodes.Ldfld, typeof(HealthComponent).GetNestedType("RepeatHealComponent", BindingFlags.Instance | BindingFlags.NonPublic).GetFieldCached("reserve")); //private field (this)HealthComponent/RepeatHealComponent.reserve
                 c.Emit(OpCodes.Ldfld, typeof(HealthComponent).GetNestedTypeCached("RepeatHealComponent").GetFieldCached("reserve")); //cached reference to private field (this)HealthComponent/RepeatHealComponent.reserve
 
+### Conditionals, Branches, Iteration, & Labels/Return addresses
+
+todo
 
 ### Returning the calling method from the delegate
 
