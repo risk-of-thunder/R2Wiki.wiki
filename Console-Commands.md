@@ -5,7 +5,7 @@ The console is a hidden in-game window in which you can view game logs and you c
 The key combination to open the console is different depending on your keyboard layout. Generally the combination is `Ctrl + Alt` plus the button that is underneath the `Esc` key. In the case of a US/UK keyboard that is the grave key.
 
 Shortcut (please add shortcuts for your region if necessary):  
-UK/US = `Ctrl + Alt + \``
+UK/US = Ctrl + Alt + \`
 
 Many mods use console commands. Notably mods like [RoR2Cheats](https://thunderstore.io/package/Morris1927/RoR2Cheats/) are almost entirely console commands.
 
