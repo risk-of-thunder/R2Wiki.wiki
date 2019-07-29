@@ -92,7 +92,13 @@ Alternatively, perhaps we want a bit more complicated logic, but we don't want t
 		return 0.9f;
 	});
 
-`Delegates` can either return a value, as defined by `Func<T>`, or they can return void, defined by `Action<T>`. In the Case of `Func<T>` the last type defined is the return type, in the above example the return type is a float. The delegate also takes a `CharacterBody` as a parameter, which is referred too by the arguement `cb`. Any parameters specified within the delegate will be pop()ped from the stack, however the calling convention understands that values are popped from the top, and has organised the method arguments such that they do not need to be reverse. As such if a `ChacterBody`, then an `Int32`, and`float` are emitted to the stack, proceeded by `c.EmitDelegate<Action<CharacterBody, int, float>>` would first pop the float, then the int, then the CharacterBody. At the cursor location there is currently no reference of a `CharacterBody` ontop of the stack, so if we want to refer to this object we need to put one there. The method body of `TakeDamage` defines the local Variable `characterBody` on line 380 of `HealthComponent`, so a reference to the attackers characterBody already exists within the method. As such, we can simply emit this local variable to the stack using `c.Emit(OpCodes.LdLoc1);`. We have removed the existing value, pushed the character body onto the stack, ready to be popped by our delegate which then performs its own method logic before returning a value which is then pushed back onto the stack ready to be manipulated by the original code/logic.
+`Delegates` can either return a value, as defined by `Func<T>`, or they can return void, defined by `Action<T>`. In the Case of `Func<T>` the last type defined is the return type, in the above example the return type is a float. The delegate also takes a `CharacterBody` as a parameter, which is referred too by the arguement `cb`. 
+
+> EmitDelegate was designed to behave the same as call / callvirt, thus passing all args from stack onto the delegate just like if it was a normal method call
+> thus, if you push A, B, C, your delegate should accept A, B, C in that order. It doesn't pop one by one, it "pops" the last N elements from the stack at once.
+https://discordapp.com/channels/562704639141740588/562704639569428506/604753431894294528
+
+ At the cursor location there is currently no reference of a `CharacterBody` ontop of the stack, so if we want to refer to this object we need to put one there. The method body of `TakeDamage` defines the local Variable `characterBody` on line 380 of `HealthComponent`, so a reference to the attackers characterBody already exists within the method. As such, we can simply emit this local variable to the stack using `c.Emit(OpCodes.LdLoc1);`. We have removed the existing value, pushed the character body onto the stack, ready to be popped by our delegate which then performs its own method logic before returning a value which is then pushed back onto the stack ready to be manipulated by the original code/logic.
 
 ### Arguments, Properties, Fields, Local Variables & Values, Private, readonly, SubTypes
 
@@ -157,6 +163,11 @@ Subtypes can be referenced by using the GetNestedType/Cached method.
                 c.Emit(OpCodes.Ldarg_0);
                 c.Emit(OpCodes.Ldfld, typeof(HealthComponent).GetNestedType("RepeatHealComponent", BindingFlags.Instance | BindingFlags.NonPublic).GetFieldCached("reserve")); //private field (this)HealthComponent/RepeatHealComponent.reserve
                 c.Emit(OpCodes.Ldfld, typeof(HealthComponent).GetNestedTypeCached("RepeatHealComponent").GetFieldCached("reserve")); //cached reference to private field (this)HealthComponent/RepeatHealComponent.reserve
+
+
+### Returning the calling method from the delegate
+
+todo
 
 
 ## Original:
