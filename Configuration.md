@@ -231,4 +231,4 @@ After finishing that tutorial you should have code which looks similar to below:
 
 Open the configuration file in your favourite text editor and you can edit the value.
 
-*NOTE: any changes you make to this file while the game is running is not guaranteed to make changes in the game. You should usually close the game before making any changes. For on-the-go configuration changes then I recommend looking at tutorial for Console Commands.*
+*NOTE: any changes you make to this file while the game is running is not guaranteed to make changes in the game. You should usually close the game before making any changes. For on-the-go configuration changes then I recommend looking at tutorial for [Console Commands](https://github.com/risk-of-thunder/R2Wiki/wiki/Console-Commands).*
