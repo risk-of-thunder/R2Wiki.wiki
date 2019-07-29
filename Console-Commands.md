@@ -274,6 +274,6 @@ A convention that I, personally, have been using is starting the command with wh
 
 e.g. in TheMightyBoop all commands start with `boop_` or in MeteorPunishment all commands start with `Meteor_` meaning we have `boop_set` `boop_get` `meteor_set` `meteor_get` etc etc
 
-This is just my personal convention which you do not have to use but do think about 
-	1) is this going to conflict with any other existing commands from other mods
-	2) does this name make sense to the user and is it user-friendly
+This is just my personal convention which you do not have to use but do think about   
+	1) is this going to conflict with any other existing commands from other mods  
+	2) does this name make sense to the user and is it user-friendly  
