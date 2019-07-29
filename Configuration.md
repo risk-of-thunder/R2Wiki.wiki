@@ -1,5 +1,3 @@
-### Configuration
-
 ## Getting Started
 
 Often when making a mod you will have variables which you may want to change based on user preference. 
@@ -143,14 +141,6 @@ After finishing that tutorial you should have code which looks similar to below:
 		}
     }
 ```
-
-HuntressRainMessage = Config.Wrap<string>(
-					"SectionName",
-					"Key",
-					"Description",
-					""This is our message!"
-				)
-
 
 1) Make sure your project is set up correctly. All references are resolved, all necessary using statements are already entered at top of file. If you have any red underlines, as always, you can click on them then press `Ctrl + .` to see if Visual Studio can find a resolution to the error.
 
