@@ -37,22 +37,22 @@ T DefaultValue  	//default value for your configuration
 So in our case:
 
 ```csharp
-		[BepInDependency("com.bepis.r2api")]
-		[BepInPlugin("com.Tutorials.ConfigurationTutorial", "ConfigurationTutorial", "1.0.0")]
-		public class ConfigurationTutorial : BaseUnityPlugin
-		{
-			public static ConfigWrapper<int> MyConfigWrapper { get; set; }
-			
-			public void Awake()
-			{
-				MyConfigWrapper = Config.Wrap<int>(
-				"MySection",
-				"MyKey",
-				"This is the description",
-				10
-				)
-			}
-		}
+[BepInDependency("com.bepis.r2api")]
+[BepInPlugin("com.Tutorials.ConfigurationTutorial", "ConfigurationTutorial", "1.0.0")]
+public class ConfigurationTutorial : BaseUnityPlugin
+{
+	public static ConfigWrapper<int> MyConfigWrapper { get; set; }
+	
+	public void Awake()
+	{
+		MyConfigWrapper = Config.Wrap<int>(
+		"MySection",
+		"MyKey",
+		"This is the description",
+		10
+		)
+	}
+}
 ```
 
 Now your configuration is set up, lastly what you need to do to get the value out of the ConfigWrapper is call `MyConfigWrapper.Value` at the place in your code where you need the value.
@@ -78,30 +78,30 @@ MyKey = 10
 You need to have a unique ConfigWrapper and call Config.Wrap on each one for every configuration value your mod needs to use.
 
 ```csharp
-		[BepInDependency("com.bepis.r2api")]
-		[BepInPlugin("com.Tutorials.ConfigurationTutorial", "ConfigurationTutorial", "1.0.0")]
-		public class ConfigurationTutorial : BaseUnityPlugin
-		{
-			public static ConfigWrapper<int> MyConfigWrapper { get; set; }
-			public static ConfigWrapper<int> MySecondConfigWrapper { get; set; }
+[BepInDependency("com.bepis.r2api")]
+[BepInPlugin("com.Tutorials.ConfigurationTutorial", "ConfigurationTutorial", "1.0.0")]
+public class ConfigurationTutorial : BaseUnityPlugin
+{
+	public static ConfigWrapper<int> MyConfigWrapper { get; set; }
+	public static ConfigWrapper<int> MySecondConfigWrapper { get; set; }
 
-			public void Awake()
-			{
-				MyConfigWrapper = Config.Wrap<int>(
-				"MySection",
-				"MyKey",
-				"This is the description",
-				10
-				)
+	public void Awake()
+	{
+		MyConfigWrapper = Config.Wrap<int>(
+		"MySection",
+		"MyKey",
+		"This is the description",
+		10
+	        )
 
-				MySecondConfigWrapper = Config.Wrap<int>(
-				"MySection",
-				"MySecondKey",
-				"This is the description of the second thing",
-				5
-				)
-			}
-		}
+		MySecondConfigWrapper = Config.Wrap<int>(
+		"MySection",
+		"MySecondKey",
+		"This is the description of the second thing",
+		5
+		)
+	}
+}
 ```
 
 This will give a configuration file which looks something like this:
