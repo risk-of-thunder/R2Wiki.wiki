@@ -1,0 +1,244 @@
+### Configuration
+
+## Getting Started
+
+Often when making a mod you will have variables which you may want to change based on user preference. 
+
+e.g. in a mod which gives a player money at the start of each stage it would be good to be able to set how much money you think you should receive each page
+
+This can easily be achieved by using configuration. We can automatically generate a configuration file by accessing the `Config` field of `BaseUnityPlugin`.
+
+```csharp
+public abstract class BaseUnityPlugin : MonoBehaviour
+    {
+        protected BaseUnityPlugin();
+
+        protected ManualLogSource Logger { get; }
+        protected ConfigFile Config { get; } //This is the field we are interested in!
+    }
+```
+
+All mods that you create will [inherit](https://docs.microsoft.com/en-us/dotnet/csharp/tutorials/inheritance) from `BaseUnityPlugin` so we can do our configuration from there!
+
+Before we do this though we should add a `ConfigWrapper<T>`. This class can be found in the namespace `Bepinex.Configuration` and we use this as our main data holder for our configuration values. So we can start off by adding one of these to our project. ConfigWrappers are always `public static ...` and they are always fields in a class inheritting from BaseUnityPlugin (as already mentioned above).
+
+`public static ConfigWrapper<int> MyConfigWrapper { get; set; }`  
+
+*NOTE: `T` is a [generic type](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/generics/). When we create a class with a `<T>` we tell Visual Studio what type we want this class to use. In this case we are using `int`.*
+
+Now we have the ConfigWrapper set up we must use the BaseUnityPlugin `Config.Wrap<T>()` method in order to give our ConfigWrapper values and tell the mod what to put in the configuration file.
+
+Config.Wrap<T>() has a couple of overloads but the second one I find most useful. You will need:
+```csharp
+string SectionName, //the name of the section of the configuration file this configuration will be stored (useful if you have multiple configurations)
+string Key, 		//this is the name of what you are going to be looking up in configuration
+string Description,	//optional field which you can add description of what this configuration does and what to put in it
+T DefaultValue  	//default value for your configuration
+```
+
+So in our case:
+
+```csharp
+		[BepInDependency("com.bepis.r2api")]
+		[BepInPlugin("com.Tutorials.ConfigurationTutorial", "ConfigurationTutorial", "1.0.0")]
+		public class ConfigurationTutorial : BaseUnityPlugin
+		{
+			public static ConfigWrapper<int> MyConfigWrapper { get; set; }
+			
+			public void Awake()
+			{
+				MyConfigWrapper = Config.Wrap<int>(
+				"MySection",
+				"MyKey",
+				"This is the description",
+				10
+				)
+			}
+		}
+```
+
+Now your configuration is set up, lastly what you need to do to get the value out of the ConfigWrapper is call `MyConfigWrapper.Value` at the place in your code where you need the value.
+
+## Generating the configuration file
+
+This is the easy bit. It is all done for you! Just build your mod and put it in `Bepinex\Plugins` as usual. After the first time you run the game you will get a configuration file in `Bepinex\config` with the name of your plugin.
+
+To edit the values you simply open the file in your favourite text editor, change the values and save the file. The next time you run the game your mod will use the new values.
+
+Configuration files will look something like this:
+
+```
+[MySection]
+
+# This is the description.
+MyKey = 10
+
+```
+
+## Adding multiple configurations
+
+You need to have a unique ConfigWrapper and call Config.Wrap on each one for every configuration value your mod needs to use.
+
+```csharp
+		[BepInDependency("com.bepis.r2api")]
+		[BepInPlugin("com.Tutorials.ConfigurationTutorial", "ConfigurationTutorial", "1.0.0")]
+		public class ConfigurationTutorial : BaseUnityPlugin
+		{
+			public static ConfigWrapper<int> MyConfigWrapper { get; set; }
+			public static ConfigWrapper<int> MySecondConfigWrapper { get; set; }
+
+			public void Awake()
+			{
+				MyConfigWrapper = Config.Wrap<int>(
+				"MySection",
+				"MyKey",
+				"This is the description",
+				10
+				)
+
+				MySecondConfigWrapper = Config.Wrap<int>(
+				"MySection",
+				"MySecondKey",
+				"This is the description of the second thing",
+				5
+				)
+			}
+		}
+```
+
+This will give a configuration file which looks something like this:
+
+```
+[MySection]
+
+# This is the description.
+MyKey = 10
+
+# This is the description of the second thing.
+MySecondKey = 5
+
+```
+
+## A worked example
+
+The following example will build on top of [In depth First mod](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod)
+
+After finishing that tutorial you should have code which looks similar to below:
+
+```csharp
+    namespace ConfigurationTutorial
+    {
+		[BepInDependency("com.bepis.r2api")]
+		[BepInPlugin("com.Tutorials.ConfigurationTutorial", "ConfigurationTutorial", "1.0.0")]
+		public class ConfigurationTutorial : BaseUnityPlugin
+		{
+			public void Awake()
+			{
+				On.EntityStates.Huntress.ArrowRain.OnEnter += (orig, self) =>
+				{
+					Chat.AddMessage("This is our message!");
+					orig(self);
+				}
+			}
+		}
+    }
+```
+
+HuntressRainMessage = Config.Wrap<string>(
+					"SectionName",
+					"Key",
+					"Description",
+					""This is our message!"
+				)
+
+
+1) Make sure your project is set up correctly. All references are resolved, all necessary using statements are already entered at top of file. If you have any red underlines, as always, you can click on them then press `Ctrl + .` to see if Visual Studio can find a resolution to the error.
+
+2) Add ConfigWrapper field to your mod.
+
+```csharp
+    namespace ConfigurationTutorial
+    {
+		[BepInDependency("com.bepis.r2api")]
+		[BepInPlugin("com.Tutorials.ConfigurationTutorial", "ConfigurationTutorial", "1.0.0")]
+		public class ConfigurationTutorial : BaseUnityPlugin
+		{
+			public static ConfigWrapper<string> HuntressRainMessage { get; set; }
+		
+			public void Awake()
+			{
+				On.EntityStates.Huntress.ArrowRain.OnEnter += (orig, self) =>
+				{
+					Chat.AddMessage("This is our message!");
+					orig(self);
+				}
+			}
+		}
+    }
+```
+
+3) Call `Config.Wrap<T>()` in awake method and assign value to your ConfigWrapper
+
+```csharp
+    namespace ConfigurationTutorial
+    {
+		[BepInDependency("com.bepis.r2api")]
+		[BepInPlugin("com.Tutorials.ConfigurationTutorial", "ConfigurationTutorial", "1.0.0")]
+		public class ConfigurationTutorial : BaseUnityPlugin
+		{
+			public static ConfigWrapper<string> HuntressRainMessage { get; set; }
+		
+			public void Awake()
+			{
+				HuntressRainMessage = Config.Wrap<string>(
+					"Huntress",
+					"ArrowRainMessage",
+					"The message which is played when ArrowRain.OnEnter is called",
+					"This is our message!"
+				)
+			
+				On.EntityStates.Huntress.ArrowRain.OnEnter += (orig, self) =>
+				{
+					Chat.AddMessage("This is our message!");
+					orig(self);
+				}
+			}
+		}
+    }
+```
+
+4) Now change in your hook methods where you want your Configuration value to be called.
+
+```csharp
+    namespace ConfigurationTutorial
+    {
+		[BepInDependency("com.bepis.r2api")]
+		[BepInPlugin("com.Tutorials.ConfigurationTutorial", "ConfigurationTutorial", "1.0.0")]
+		public class ConfigurationTutorial : BaseUnityPlugin
+		{
+			public static ConfigWrapper<string> HuntressRainMessage { get; set; }
+		
+			public void Awake()
+			{
+				HuntressRainMessage = Config.Wrap<string>(
+					"Huntress",
+					"ArrowRainMessage",
+					"The message which is played when ArrowRain.OnEnter is called",
+					"This is our message!"
+				)
+			
+				On.EntityStates.Huntress.ArrowRain.OnEnter += (orig, self) =>
+				{
+					Chat.AddMessage(HuntressRainMessage.Value);
+					orig(self);
+				}
+			}
+		}
+    }
+```
+
+5) We are all done with the code now! Build your mod and add it to the plugins directory in Bepinex folder as per usual. After the first time you run the game you will get a configuration file appear in `\Bepinex\Configuration` which will be named after your mod (in this case `com.Tutorials.ConfigurationTutorial.cfg`)
+
+Open the configuration file in your favourite text editor and you can edit the value.
+
+*NOTE: any changes you make to this file while the game is running is not guaranteed to make changes in the game. You should usually close the game before making any changes. For on-the-go configuration changes then I recommend looking at tutorial for Console Commands.*
