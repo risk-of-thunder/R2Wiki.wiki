@@ -22,12 +22,11 @@ Please check the sidebar for available pages!
 * [Common Components & Events](https://github.com/risk-of-thunder/R2Wiki/wiki/Common-Components,-Events-&-Methods)
 * [Accessing protected types, methods, fields, and local variables](https://github.com/risk-of-thunder/R2Wiki/wiki/Working-with-IL)
 * [Networking & Multiplayer mods](https://github.com/risk-of-thunder/R2Wiki/wiki/Networking-&-Multiplayer-mods-(MiniRPCLib))
-* [Importing assets & prefabs]()
-* [Spawning prefabs]()
+* [Importing assets & prefabs, Spawning objects(Requires volunteer)]()
 * [Skill creation & Customisation](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Skill-Creation)
-* [Item creation & Customisation](https://github.com/risk-of-thunder/R2Wiki/wiki/Item-creation-&-Customisation)
-* [Projectiles & Orbs]()
-* [UI & 2D relative coordinates]()
+* [Item creation & Customisation(Death & Paddywan)](https://github.com/risk-of-thunder/R2Wiki/wiki/Item-creation-&-Customisation)
+* [Projectiles & Orbs(Requires volunteer)]()
+* [UI & 2D relative coordinates(paddywan)]()
 
 ## References
 * [Tips & Tricks](https://github.com/risk-of-thunder/R2Wiki/wiki/Tips-and-Tricks) - A brief reference for accomplishing specific tasks
