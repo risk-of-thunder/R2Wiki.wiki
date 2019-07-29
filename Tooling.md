@@ -12,6 +12,7 @@ This page contains categorical lists of relevant tools for Risk of Rain 2 moddin
 # Assembly Tools
 
 * [JustAssembly](https://www.telerik.com/justassembly) - find the differences between two DLLs
+* [Batch Assembly Stripper](https://github.com/risk-of-thunder/R2Wiki/wiki/Stripping-DLLs) - Strip CIL from Assemblies to prevent copyright infringement
 
 # Asset Tools
 * [UtinyRipper](https://github.com/mafaca/UtinyRipper)
