@@ -14,7 +14,7 @@ Please check the sidebar for available pages!
 
 ## Modding RoR2 In-Depth Tutorial
 
-* [Creating a new project](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod)
+* [Creating a new solution](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod)
 * [Code Analysis with DnSpy](https://github.com/risk-of-thunder/R2Wiki/wiki/Code-Analysis-with-DnSpy)
 * [Debugging with DnSpy](https://github.com/risk-of-thunder/R2Wiki/wiki/Debugging-Your-Mods-With-dnSpy)
 * [Unity & MonoBehaviour(Requires volunteer)](https://github.com/risk-of-thunder/R2Wiki/wiki/Unity-&-MonoBehaviour)
