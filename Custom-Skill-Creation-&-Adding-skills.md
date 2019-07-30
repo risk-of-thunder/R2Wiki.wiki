@@ -1,13 +1,13 @@
 This page contains all current knowledge about creating new skills for the game.
 
-### Why
+**Why**
 To enable modders of not having to hook existing skills and allow the installation of unlimited amount of Skill mods for new characters Instead of being limited by existing skills not in use.
 
-### How
+**How**
 ***
 This walk-through assumes you know how to make a mod and implement it using BepInEx, if not goto [[In depth] First mod](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod) and then [Baby's First Mod](https://github.com/risk-of-thunder/R2Wiki/wiki/Baby's-First-Mod).
 
-## step 1: preparation Code
+### step 1: preparation Code
 To begin your mod, copy and paste the below, substituting for your own names where suitable.
 ```cs
 using BepInEx;
@@ -43,7 +43,7 @@ namespace name
 }
 ```
 
-## step 2: creating a new skill
+### step 2: creating a new skill
 To create a new skill it needs to be inside a `public class` with an base class being `BaseState`, for this it must have `using RoR2`. The namespace of this class **must** begin with `EntityStates.`. As in this walkthrough we are creating a skill for Bandit we name it `EntityStates.Bandit`.
 
 Each skill class **must** contain a `OnEnter()`, `OnExit()`, `FixedUpdate()`, and a `GetMinimumInterruptPriority()` with each being a `public override` and each returning a `void` except `GetMinimumInterruptPriority()` which needs to return a `InterruptPriority`.
@@ -104,7 +104,7 @@ namespace EntityStates.Bandit
 }
 ```
 
-## step 3: giving the skill to the character
+### step 3: giving the skill to the character
 To give the skill you just made to the character you need to load the BodyPrefab and give his skillslot the activationstate of your new skill. As the game normally only allows vanilla skills to be loaded we need to get use a workaround. All this needs to be placed before the `Insert()` of the survivor in the `Awake()`. The code for all this is:
 ```cs
 GameObject gameObject = BodyCatalog.FindBodyPrefab("BanditBody");
@@ -113,7 +113,7 @@ utility.activationState = new EntityStates.SerializableEntityStateType(typeof(En
 var field = typeof(EntityStates.SerializableEntityStateType)?.GetField("_typeName", BindingFlags.NonPublic | BindingFlags.Instance);
 field?.SetValue(utility.activationState, typeof(EntityStates.Bandit.test)?.AssemblyQualifiedName);
 ```
-## example
+### example
 
 Our code ends up as:
 ```cs
@@ -192,7 +192,7 @@ namespace EntityStates.Bandit
     }
 }
 ```
-## Result
+### Result
 
 If everything went as it should you should now have a Bandit ingame with an utility that says "IT'S ALIVE" and after 10 seconds OR another skill usage the character should make a small hop.
 
@@ -202,7 +202,7 @@ To add a skill to a character with less than 4 skills (like Lemurian or Drone) y
 
 The AI won't use the skill because it doesn't have skill drivers for the slots that would usually be empty. It may be possible to write your own skill driver for this slot.
 
-An example:
+**An example:**
 
 ```chsarp
 var lemurianBody = BodyCatalog.FindBodyPrefab("LemurianBody");
