@@ -59,4 +59,4 @@
 | Scorched Acres 
 |}
 Notes:
-To load levels on command, you will need the mod "RoR2Cheats" Use the command "next_round [codenamehere]" to load a level.
+To load levels on command, you will need the mod RoR2Cheats (https://thunderstore.io/package/Morris1927/RoR2Cheats/). Use the command "next_round [codenamehere]" to load a level.
