@@ -43,6 +43,7 @@ Please check the sidebar for available pages!
 * [Layers](https://github.com/risk-of-thunder/R2Wiki/wiki/Layers)
 
 ## Delete?
-https://github.com/risk-of-thunder/R2Wiki/wiki/Adding-skills-to-a-character-with-less-than-4-skills
+
 https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Weapons-Creation
+
 https://github.com/risk-of-thunder/R2Wiki/wiki/Realtime-Collaboration-with-VS2019
