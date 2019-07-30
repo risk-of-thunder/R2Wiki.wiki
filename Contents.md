@@ -8,7 +8,10 @@ Please check the sidebar for available pages!
 ## Starting Points
 
 * [Learn about BepInEx](https://github.com/risk-of-thunder/R2Wiki/wiki/BepInEx) - It is the primary mod loader
+* [BepInEx on Linux](https://github.com/risk-of-thunder/R2Wiki/wiki/Getting-BepInEx-Console-Working-on-Linux)
+* [Vanilla & Modded installs](https://github.com/risk-of-thunder/R2Wiki/wiki/Running-modded-and-unmodded-game-with-shortcuts)
 * [Create your first mod](https://github.com/risk-of-thunder/R2Wiki/wiki/Baby's-First-Mod) - Use a project template to build your first mod.
+* [FAQ - Everything is on fire, help!](https://github.com/risk-of-thunder/R2Wiki/wiki/FAQ---Everything-is-on-fire,-help!)
 * [Awesome Tools](https://github.com/risk-of-thunder/R2Wiki/wiki/Tooling) - Find out what people are using
 * [Tips & Tricks](https://github.com/risk-of-thunder/R2Wiki/wiki/Tips-and-Tricks) - A brief reference for accomplishing specific tasks
 
@@ -35,5 +38,11 @@ Please check the sidebar for available pages!
 * [Using Scripts with AssetBundles](https://github.com/risk-of-thunder/R2Wiki/wiki/Using-Scripts-with-Assetbundles)
 * [Tooling](https://github.com/risk-of-thunder/R2Wiki/wiki/Tooling)
 * [Items&Equipments](https://github.com/risk-of-thunder/R2Wiki/wiki/Item-&-Equipment-IDs-and-Names)
-* [Prefabs](https://github.com/risk-of-thunder/R2Wiki/wiki/Giant-list-of-Prefabs)
+* [Prefabs](https://github.com/risk-of-thunder/R2Wiki/wiki/Giant-list-of-Prefabs) & [Enumerating "new" prefabs](https://github.com/risk-of-thunder/R2Wiki/wiki/Prefabs-and-reading-their-values)
+* [Dumping assets](https://github.com/risk-of-thunder/R2Wiki/wiki/Dumping-the-Unity-Assets) / [Method 2](https://github.com/risk-of-thunder/R2Wiki/wiki/Asset-Extraction)
 * [Layers](https://github.com/risk-of-thunder/R2Wiki/wiki/Layers)
+
+## Delete?
+https://github.com/risk-of-thunder/R2Wiki/wiki/Adding-skills-to-a-character-with-less-than-4-skills
+https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Weapons-Creation
+https://github.com/risk-of-thunder/R2Wiki/wiki/Realtime-Collaboration-with-VS2019
