@@ -22,6 +22,8 @@ todo
 
 ## Destroy
 
+destroy() destroys after all Update(), use DestroyImediately if required.
+
 todo
 
 ## StartCoroutine
