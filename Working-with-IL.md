@@ -171,6 +171,10 @@ todo
 
 todo
 
+### Remove() & jump addresses
+
+todo
+
 
 ## Original:
 
