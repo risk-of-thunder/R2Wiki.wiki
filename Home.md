@@ -27,7 +27,7 @@ Please check the sidebar for available pages!
 * [Common Components & Events](https://github.com/risk-of-thunder/R2Wiki/wiki/Common-Components,-Events-&-Methods)
 * [Accessing protected types, methods, fields, and local variables](https://github.com/risk-of-thunder/R2Wiki/wiki/Working-with-IL)
 * [Networking & Multiplayer mods](https://github.com/risk-of-thunder/R2Wiki/wiki/Networking-&-Multiplayer-mods-(MiniRPCLib))
-* [Importing assets & prefabs, Spawning objects(Requires volunteer)]()
+* [Importing AssetBundles & prefabs, Attaching components, Spawning objects(Requires volunteer)](https://github.com/risk-of-thunder/R2Wiki/wiki/Using-Scripts-with-Assetbundles)
 * [Skill creation & Customisation](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Skill-Creation)
 * [Item creation & Customisation(Death & Paddywan)](https://github.com/risk-of-thunder/R2Wiki/wiki/Item-creation-&-Customisation)
 * [Projectiles & Orbs(Requires volunteer)]()
@@ -35,7 +35,6 @@ Please check the sidebar for available pages!
 
 ## References
 * [Tips & Tricks](https://github.com/risk-of-thunder/R2Wiki/wiki/Tips-and-Tricks) - A brief reference for accomplishing specific tasks
-* [Using Scripts with AssetBundles](https://github.com/risk-of-thunder/R2Wiki/wiki/Using-Scripts-with-Assetbundles)
 * [Tooling](https://github.com/risk-of-thunder/R2Wiki/wiki/Tooling)
 * [Items&Equipments](https://github.com/risk-of-thunder/R2Wiki/wiki/Item-&-Equipment-IDs-and-Names)
 * [Prefabs](https://github.com/risk-of-thunder/R2Wiki/wiki/Giant-list-of-Prefabs) & [Enumerating "new" prefabs](https://github.com/risk-of-thunder/R2Wiki/wiki/Prefabs-and-reading-their-values)
@@ -45,6 +44,4 @@ Please check the sidebar for available pages!
 
 ## Delete?
 
-https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Weapons-Creation
-
-https://github.com/risk-of-thunder/R2Wiki/wiki/Realtime-Collaboration-with-VS2019
+* [Using Scripts with AssetBundles]()
