@@ -128,7 +128,7 @@ Local Variables are manipulated with ldloc.# to load and stloc.# to store. Local
     c.Emit(OpCodes.Ldloc_1);
     c.Emit(OpCodes.Ldloc_2);
     c.Emit(OpCodes.Add);
-    c.Emit(OpCodes.Stloc_s, 3);
+    c.Emit(OpCodes.Stloc_s, (byte)3);
 
 The above would load the value of the first local variable onto the stack, then load the value of the second local variable onto the stack, add would then pop both values from the stack, and then push the result onto the stack. Stloc(2) would then pop the result from the stack, and store it in the third local variable.
 
