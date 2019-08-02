@@ -55,7 +55,7 @@ So at operation index 179 we want to replace that value, but how do we get there
     using Mono.Cecil.Cil;
     using MonoMod.Cil;
 
-Inside of Awake() we are going to define our hook location and an `ILCursor`. We will then use lambda chaining & the monomod match methods to find specific instructions. The ILCursor location will bind before the first instruction that is matched, in this case the cursor will be ready to execute `Ldarg.0`. In order to reach our destination, we need to increment the cursor index by 4 to place ourselves before `Ldc.R4(0.9f)`. A common exception you will see is the `KeyNotFoundException` which will occur if one or more of your match operations does not hold true. It is likely that the operand specified for the match is incorrect, or in the case of `MatchCall`, you will likely want to use `MatchCallVirt`.
+Inside of Awake() we are going to define our hook location and an `ILCursor`. We will then use lambda chaining & the monomod match methods to find specific instructions. **The ILCursor's location is always placed between one instruction, and the next. Debug.Log(c) will output the two instructions either side of the cursor.** The ILCursor location will bind before the first instruction that is matched, in this case the cursor will be ready to execute `Ldarg.0`. In order to reach our destination, we need to increment the cursor index by 4 to place ourselves before `Ldc.R4(0.9f)`. A common exception you will see is the `KeyNotFoundException` which will occur if one or more of your match operations does not hold true. It is likely that the operand specified for the match is incorrect, or in the case of `MatchCall`, you will likely want to use `MatchCallVirt`.
 
             IL.RoR2.HealthComponent.TakeDamage += (il) =>
             {
@@ -136,8 +136,8 @@ The above would load the value of the first local variable onto the stack, then 
 
 We can push values directly onto the stack, ready to be manipulated or store in other fields by emitting primitives such as integers and floats.
 
-    c.Emit(OpCodes.LdcI4, 1); //will push (int32)1 onto the stack.
-    c.Emit(OpCodes.LdcR4, 2f); //will push (float32)2f onto the stack.
+    c.Emit(OpCodes.Ldc_I4, 1); //will push (int32)1 onto the stack.
+    c.Emit(OpCodes.Ldc_R4, 2f); //will push (float32)2f onto the stack.
     c.Emit(OpCodes.Stloc_s, 3); //will pop 2f from the stack and store it in the third local variable.
     c.Emit(OpCodes.Stloc_s, 4); //will pop 1 from the stack and store it in the fourth local variable.
 
