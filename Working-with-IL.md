@@ -138,8 +138,8 @@ We can push values directly onto the stack, ready to be manipulated or store in 
 
     c.Emit(OpCodes.Ldc_I4, 1); //will push (int32)1 onto the stack.
     c.Emit(OpCodes.Ldc_R4, 2f); //will push (float32)2f onto the stack.
-    c.Emit(OpCodes.Stloc_s, 3); //will pop 2f from the stack and store it in the third local variable.
-    c.Emit(OpCodes.Stloc_s, 4); //will pop 1 from the stack and store it in the fourth local variable.
+    c.Emit(OpCodes.Stloc_s, (byte)3); //will pop 2f from the stack and store it in the third local variable.
+    c.Emit(OpCodes.Stloc_s, (byte)4); //will pop 1 from the stack and store it in the fourth local variable.
 
 **Private fields**
 
