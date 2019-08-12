@@ -45,4 +45,5 @@ https://docs.unity3d.com/uploads/Main/monobehaviour_flowchart.svg
 
 
 If you want to send something custom
+
     Chat.SendBroadcastChat(new SimpleChatMessage { baseToken = "<color=#e5eefc>{0}</color>",  paramTokens = new [] { "SOME_TEXT_STRING" } })
