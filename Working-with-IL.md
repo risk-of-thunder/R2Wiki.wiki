@@ -99,6 +99,13 @@ https://discordapp.com/channels/562704639141740588/562704639569428506/6047534318
 
  At the cursor location there is currently no reference of a `CharacterBody` ontop of the stack, so if we want to refer to this object we need to put one there. The method body of `TakeDamage` defines the local Variable `characterBody` on line 380 of `HealthComponent`, so a reference to the attackers characterBody already exists within the method. As such, we can simply emit this local variable to the stack using `c.Emit(OpCodes.LdLoc1);`. We have removed the existing value, pushed the character body onto the stack, ready to be popped by our delegate which then performs its own method logic before returning a value which is then pushed back onto the stack ready to be manipulated by the original code/logic.
 
+**Output the result IL of a delegate**
+
+    var dmd = new DynamicMethodDefinition(method.Method);
+    var il = dmd.GetILProcessor().Body.Instructions.ToList();
+
+With thanks to Viseyth for finding the solution to this problem.
+
 ### Arguments, Properties, Fields, Local Variables & Values, Private, readonly, SubTypes
 
 **Arguements**
