@@ -74,6 +74,8 @@ In this example, lets say we just want to increase this to 80% health instead of
 
     c.Next.Operand = 0.8f;
 
+### Delegates
+
 Alternatively, perhaps we want a bit more complicated logic, but we don't want to go writing a ton of different opcodes, logic, and branches in order to accomplish the task. In such a scenario we can use a `Delegate`, which is a method that we can define via a lambda expression. For example instead of the above remove and emit, we could use something like the following:
 
 	c.Remove();
