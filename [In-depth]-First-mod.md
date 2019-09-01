@@ -22,13 +22,13 @@ To begin your mod, copy and paste the below, substituting for your own names whe
 
     namespace MyUserName
     {
-      [BepInDependency("com.bepis.r2api")]
-      [BepInPlugin("com.MyCompanyName.MyModName", "My Mod's Title", "1.0.0")]
-      public class MyModName:BaseUnityPlugin
+        [BepInDependency("com.bepis.r2api")]
+        [BepInPlugin("com.MyCompanyName.MyModName", "My Mod's Title", "1.0.0")]
+        public class MyModName:BaseUnityPlugin
         {
             public void Awake()
-             {
-             }
+            {
+            }
         }
     }
 
@@ -75,9 +75,9 @@ Now, back in our Visual Studio file, we can begin modding.
 `Awake()` is a function that is called when the game begins, this means that all of the code in between the following two curly brackets will run when the game starts.
 
 Test this out:
-    Awake()
+    public void Awake()
     {
-    Chat.AddMessage("Loaded MyModName!")
+        Chat.AddMessage("Loaded MyModName!");
     }
 
 ## Step 7
@@ -94,10 +94,10 @@ A "Hook" is basically a piece of code that tells BepInEx where we want our mod t
 A very basic hook goes as follows:
 
     On.[Function you want to edit] += (orig,self) =>
-        {
-        [The code you want to run]
-        orig(self)
-        };
+    {
+        // [The code you want to run]
+        orig(self);
+    };
 
 'orig' is the original function in the game, if you don't want to outright replace the function, you need to call orig(self) at the end of your function, or at the start if you want to run after it!
 
@@ -107,11 +107,13 @@ So, Our code will be
 
         public void Awake()
         {
-            Chat.AddMessage("Loaded MyModName!")
+            Chat.AddMessage("Loaded MyModName!");
             On.EntityStates.Huntress.ArrowRain.OnEnter += (orig, self) =>
             {
-            [The code we want to run]
-            orig(self);
+                //[The code we want to run]
+                // Call the original function (orig)
+                // on the object it's normally called on (self)
+                orig(self);
             };
         }
 
