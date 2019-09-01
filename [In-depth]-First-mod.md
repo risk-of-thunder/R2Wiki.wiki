@@ -110,7 +110,8 @@ So, Our code will be
             Chat.AddMessage("Loaded MyModName!");
             On.EntityStates.Huntress.ArrowRain.OnEnter += (orig, self) =>
             {
-                //[The code we want to run]
+                // [The code we want to run]
+
                 // Call the original function (orig)
                 // on the object it's normally called on (self)
                 orig(self);
