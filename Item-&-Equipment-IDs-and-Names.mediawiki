@@ -156,6 +156,21 @@
 | Fuel Array
 | Normal
 |-
+| 30
+| Cleanse
+| Blast Shower
+| Normal
+|-
+| 31
+| FireBallDash
+| Volcanic Egg
+| Normal
+|-
+| 32
+| AffixHaunted
+| Spectral Circlet
+| Normal
+|-
 |}
 
 {| class="wikitable"
@@ -676,4 +691,28 @@
 | Topaz Brooch
 | White
 | Utility, Healing
+|-
+| 85
+| ArmorReductionOnHit
+| Shattering Justice
+| Red
+| Damage
+|-
+| 86
+| TPHealingNova
+| Lepton Daisy
+| Green
+| Healing
+|-
+| 87
+| NearbyDamageBonus
+| Focus Crystal
+| White
+| Damage
+|-
+| 88
+| LunarUtilityReplacement
+| Strides of Heresy
+| Lunar
+| Utility
 |}
