@@ -43,7 +43,7 @@ namespace name
 }
 ```
 
-### step 2: creating a new skill
+### Step 2: Creating a new skill
 To create a new skill it needs to be inside a `public class` with an base class being `BaseState`, for this it must have `using RoR2`. The namespace of this class **must** begin with `EntityStates.`. As in this walkthrough we are creating a skill for Bandit we name it `EntityStates.Bandit`.
 
 Each skill class **must** contain a `OnEnter()`, `OnExit()`, `FixedUpdate()`, and a `GetMinimumInterruptPriority()` with each being a `public override` and each returning a `void` except `GetMinimumInterruptPriority()` which needs to return a `InterruptPriority`.
