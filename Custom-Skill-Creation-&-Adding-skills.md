@@ -7,7 +7,7 @@ To enable modders of not having to hook existing skills and allow the installati
 ***
 This walk-through assumes you know how to make a mod and implement it using BepInEx, if not goto [[In depth] First mod](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod) and then [Baby's First Mod](https://github.com/risk-of-thunder/R2Wiki/wiki/Baby's-First-Mod).
 
-### step 1: preparation Code
+### Step 1: Preparation Code
 To begin your mod, copy and paste the below, substituting for your own names where suitable.
 ```cs
 using BepInEx;
@@ -104,7 +104,7 @@ namespace EntityStates.Bandit
 }
 ```
 
-### step 3: giving the skill to the character
+### Step 3: Giving the skill to the character
 To give the skill you just made to the character you need to load the BodyPrefab and give his skillslot the activationstate of your new skill. As the game normally only allows vanilla skills to be loaded we need to get use a workaround. All this needs to be placed before the `Insert()` of the survivor in the `Awake()`. The code for all this is:
 ```cs
 GameObject gameObject = BodyCatalog.FindBodyPrefab("BanditBody");
@@ -113,7 +113,7 @@ utility.activationState = new EntityStates.SerializableEntityStateType(typeof(En
 var field = typeof(EntityStates.SerializableEntityStateType)?.GetField("_typeName", BindingFlags.NonPublic | BindingFlags.Instance);
 field?.SetValue(utility.activationState, typeof(EntityStates.Bandit.test)?.AssemblyQualifiedName);
 ```
-### example
+### Example
 
 Our code ends up as:
 ```cs
