@@ -111,7 +111,7 @@ int bodyIndex = BodyCatalog.FindBodyIndex("BanditBody");
 SkillLocator skillLocator = BodyCatalog.GetBodyPrefab(bodyIndex).GetComponent<SkillLocator>();
 RoR2.Skills.SkillFamily skillFamily = skillLocator.utility.skillFamily;
 RoR2.Skills.SkillDef defaultSkill = skillFamily.variants[skillFamily.defaultVariantIndex].skillDef;
-defaultSkill.activationState = new SerializableEntityStateType(EntityStates.Bandit.example); // Giving it our EntityState we made
+defaultSkill.activationState = new SerializableEntityStateType(typeof(EntityStates.Bandit.example)); // Giving it our EntityState we made
 object box = defaultSkill.activationState;
 var field = typeof(SerializableEntityStateType)?.GetField("_typeName",
 	BindingFlags.NonPublic | BindingFlags.Instance);
@@ -152,7 +152,7 @@ namespace name
                 SkillLocator skillLocator = BodyCatalog.GetBodyPrefab(bodyIndex).GetComponent<SkillLocator>();
                 RoR2.Skills.SkillFamily skillFamily = skillLocator.utility.skillFamily;
                 RoR2.Skills.SkillDef defaultSkill = skillFamily.variants[skillFamily.defaultVariantIndex].skillDef;
-                defaultSkill.activationState = new SerializableEntityStateType(EntityStates.Bandit.example); // Giving it 
+                defaultSkill.activationState = new SerializableEntityStateType(typeof(EntityStates.Bandit.example)); // Giving it 
                 our EntityState we made
                 object box = defaultSkill.activationState;
                 var field = typeof(SerializableEntityStateType)?.GetField("_typeName",
