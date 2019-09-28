@@ -107,11 +107,16 @@ namespace EntityStates.Bandit
 ### Step 3: Giving the skill to the character
 To give the skill you just made to the character you need to load the BodyPrefab and give his skillslot the activationstate of your new skill. As the game normally only allows vanilla skills to be loaded we need to get use a workaround. All this needs to be placed before the `Insert()` of the survivor in the `Awake()`. The code for all this is:
 ```cs
-GameObject gameObject = BodyCatalog.FindBodyPrefab("BanditBody");
-GenericSkill utility = gameObject.GetComponent<SkillLocator>().utility;
-utility.activationState = new EntityStates.SerializableEntityStateType(typeof(EntityStates.Bandit.test));
-var field = typeof(EntityStates.SerializableEntityStateType)?.GetField("_typeName", BindingFlags.NonPublic | BindingFlags.Instance);
-field?.SetValue(utility.activationState, typeof(EntityStates.Bandit.test)?.AssemblyQualifiedName);
+int bodyIndex = BodyCatalog.FindBodyIndex("BanditBody");
+SkillLocator skillLocator = BodyCatalog.GetBodyPrefab(bodyIndex).GetComponent<SkillLocator>();
+RoR2.Skills.SkillFamily skillFamily = skillLocator.utility.skillFamily;
+RoR2.Skills.SkillDef defaultSkill = skillFamily.variants[skillFamily.defaultVariantIndex].skillDef;
+defaultSkill.activationState = new SerializableEntityStateType(EntityStates.Bandit.example); // Giving it our EntityState we made
+object box = defaultSkill.activationState;
+var field = typeof(SerializableEntityStateType)?.GetField("_typeName",
+	BindingFlags.NonPublic | BindingFlags.Instance);
+field?.SetValue(box, typeof(EntityStates.Bandit.example)?.AssemblyQualifiedName);
+defaultSkill.activationState = (SerializableEntityStateType) box;
 ```
 ### Example
 
@@ -143,13 +148,17 @@ namespace name
                     unlockableName = "",
                     survivorIndex = SurvivorIndex.Count + 1
                 };
-                GameObject gameObject = BodyCatalog.FindBodyPrefab("BanditBody");
-                GenericSkill utility = gameObject.GetComponent<SkillLocator>().utility;
-                utility.activationState = new EntityStates.SerializableEntityStateType(typeof(EntityStates.Bandit.example));
-		object box = utility.activationState;
-                var field = typeof(EntityStates.SerializableEntityStateType)?.GetField("_typeName", BindingFlags.NonPublic | BindingFlags.Instance);
-                field?.SetValue(box, typeof(EntityStates.Bandit.example)?.AssemblyQualifiedName);
-		utility.activationState = (EntityStates.SerializableEntityStateType) box;
+                int bodyIndex = BodyCatalog.FindBodyIndex("BanditBody");
+                SkillLocator skillLocator = BodyCatalog.GetBodyPrefab(bodyIndex).GetComponent<SkillLocator>();
+                RoR2.Skills.SkillFamily skillFamily = skillLocator.utility.skillFamily;
+                RoR2.Skills.SkillDef defaultSkill = skillFamily.variants[skillFamily.defaultVariantIndex].skillDef;
+                defaultSkill.activationState = new SerializableEntityStateType(EntityStates.Bandit.example); // Giving it 
+                our EntityState we made
+                object box = defaultSkill.activationState;
+                var field = typeof(SerializableEntityStateType)?.GetField("_typeName",
+				BindingFlags.NonPublic | BindingFlags.Instance);
+                field?.SetValue(box, typeMageWeapon?.AssemblyQualifiedName);
+                defaultSkill.activationState = (SerializableEntityStateType) box;
                 SurvivorAPI.SurvivorDefinitions.Insert(3, item);
             };
         }
