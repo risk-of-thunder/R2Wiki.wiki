@@ -28,7 +28,7 @@ Please check the sidebar for available pages!
 * [Accessing protected types, methods, fields, and local variables](https://github.com/risk-of-thunder/R2Wiki/wiki/Working-with-IL)
 * [Networking & Multiplayer mods](https://github.com/risk-of-thunder/R2Wiki/wiki/Networking-&-Multiplayer-mods-(MiniRPCLib))
 * [Importing AssetBundles & prefabs, Attaching components, Spawning objects(Requires volunteer)](https://github.com/risk-of-thunder/R2Wiki/wiki/Using-Scripts-with-Assetbundles)
-* [Skill creation & Customisation](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Skill-Creation)
+* [Skill creation & Customisation](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Skill-Creation-&-Adding-skills)
 * [Item creation & Customisation(Death & Paddywan)](https://github.com/risk-of-thunder/R2Wiki/wiki/Item-creation-&-Customisation)
 * [Projectiles & Orbs(Requires volunteer)]()
 * [UI & 2D relative coordinates(paddywan)]()
