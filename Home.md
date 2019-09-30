@@ -4,7 +4,6 @@ This wiki contains information and other resources to aid with modding Risk of R
 
 Please check the sidebar for available pages!
 
-
 ## Starting Points
 
 * [Learn about BepInEx](https://github.com/risk-of-thunder/R2Wiki/wiki/BepInEx) - It is the primary mod loader
