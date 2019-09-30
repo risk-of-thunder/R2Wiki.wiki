@@ -11,7 +11,7 @@ Please check the sidebar for available pages!
 * [BepInEx on Linux](https://github.com/risk-of-thunder/R2Wiki/wiki/Getting-BepInEx-Console-Working-on-Linux)
 * [Vanilla & Modded installs](https://github.com/risk-of-thunder/R2Wiki/wiki/Running-modded-and-unmodded-game-with-shortcuts)
 * [Create your first mod](https://github.com/risk-of-thunder/R2Wiki/wiki/Baby's-First-Mod) - Use a project template to build your first mod.
-* [FAQ - Everything is on fire, help!](https://github.com/risk-of-thunder/R2Wiki/wiki/FAQ---Everything-is-on-fire,-help!)
+* [FAQ - Everything is on fire, help!](https://github.com/risk-of-thunder/R2Wiki/wiki/FAQ----Everything-is-on-fire,-help!)
 * [Awesome Tools](https://github.com/risk-of-thunder/R2Wiki/wiki/Tooling) - Find out what people are using
 * [Tips & Tricks](https://github.com/risk-of-thunder/R2Wiki/wiki/Tips-and-Tricks) - A brief reference for accomplishing specific tasks
 
