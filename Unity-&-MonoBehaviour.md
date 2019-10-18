@@ -5,19 +5,20 @@ Process flow: https://docs.unity3d.com/uploads/Main/monobehaviour_flowchart.svg
 https://ilkinulas.github.io/development/unity/2016/05/30/monobehaviour-constructor.html
 
 ## Awake
-
-todo
+Awake on your main plugin class occurs prior to all catalog init, so it should be used for any hooks or catalog events.
+more stuff todo
 
 ## Start
+Start occurs after all catalog init, so is best for making edits to prefabs after they are loaded into the game.
 
 todo
 
 ## Update
-
+Update runs once per rendering frame and should generally only be used for display related things like a targeting indicator. In most cases you want to be using FixedUpdate for things related to the logic of the game.
 todo
 
 ## FixedUpdate
-
+FixedUpdate runs once per engine frame (sometimes called a tick). In RoR2, the engine ticks 60 times per second, regardless of your framerate. This only will slow down when the game is overburdened with logic. This is where any recurring behaviour should be done.
 todo
 
 ## Destroy
