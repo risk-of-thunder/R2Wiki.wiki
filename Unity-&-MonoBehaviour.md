@@ -21,6 +21,9 @@ todo
 FixedUpdate runs once per engine frame (sometimes called a tick). In RoR2, the engine ticks 60 times per second, regardless of your framerate. This only will slow down when the game is overburdened with logic. This is where any recurring behaviour should be done.
 todo
 
+## LateUpdate
+NO. This occurs after both Update and FixedUpdate, but in my own experience using this causes massive slowdown to the game. Generally this is not needed.
+
 ## Destroy
 
 destroy() destroys after all Update(), use DestroyImediately if required.
