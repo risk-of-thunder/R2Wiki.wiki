@@ -1,4 +1,6 @@
 Below are the User Layers defined by Risk of Rain 2:
+![Layer Collisions](https://github.com/risk-of-thunder/R2Wiki/blob/master/media/Layer.Collisions.png?raw=true)
+
 
 | User Layer | Name           | Usage |
 |------------|----------------|-------|
