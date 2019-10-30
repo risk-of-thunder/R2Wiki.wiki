@@ -28,9 +28,14 @@ Event hooks are incredibly useful in order to modify the behaviour of methods. I
 
 Replacing a large method in its entirety in order to modify a single line of logic would not be advised as it will create interoperability issues with other mods; for such scenario's something like an [IL Hook](https://github.com/risk-of-thunder/R2Wiki/wiki/Working-with-IL) would be advised.
 
-**Delegate Chaining**
+## **Delegate Chaining**
+
 Assuming that multiple mods hook a method, load order follows LIFO(Last In First Out) priorities.
 
-Vanilla -> Mod A -> Mod B -> Mod C: C() -> B() -> A() -> Vanilla.
+`Vanilla -> Mod A -> Mod B -> Mod C`
+
+**Becomes**
+
+`C() -> B() -> A() -> Vanilla`
 
 If B does not orig(self), but A does, A will never execute, and neither will vanilla.
