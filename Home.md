@@ -24,7 +24,7 @@ Please check the sidebar for available pages!
 * [Console Commands](https://github.com/risk-of-thunder/R2Wiki/wiki/Console-Commands)
 * [Event Hooks](https://github.com/risk-of-thunder/R2Wiki/wiki/Event-Hooks)
 * [Common Components & Events](https://github.com/risk-of-thunder/R2Wiki/wiki/Common-Components,-Events-&-Methods)
-* [Accessing protected types, methods, fields, and local variables](https://github.com/risk-of-thunder/R2Wiki/wiki/Working-with-IL)
+* [Working with IL](https://github.com/risk-of-thunder/R2Wiki/wiki/Working-with-IL)
 * [Networking & Multiplayer mods](https://github.com/risk-of-thunder/R2Wiki/wiki/Networking-&-Multiplayer-mods-(MiniRPCLib))
 * [Importing AssetBundles & prefabs, Attaching components, Spawning objects(Requires volunteer)](https://github.com/risk-of-thunder/R2Wiki/wiki/Using-Scripts-with-Assetbundles)
 * [Skill creation & Customisation](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Skill-Creation-&-Adding-skills)
