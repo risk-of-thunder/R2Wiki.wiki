@@ -30,14 +30,14 @@ Event hooks are incredibly useful in order to modify the behaviour of methods. I
 
 Parameters can be intercepted prior to being passed to the games vanilla methods, for example, we could intercept the arguments passed to the PickupController, and instead of dropping lunar coins, we can now drop goat hoofs.
 
-```        private static void PickupDropletController_CreatePickupDroplet(On.RoR2.PickupDropletController.orig_CreatePickupDroplet orig, PickupIndex pickupIndex, UnityEngine.Vector3 position, UnityEngine.Vector3 velocity)
+        private static void PickupDropletController_CreatePickupDroplet(On.RoR2.PickupDropletController.orig_CreatePickupDroplet orig, PickupIndex pickupIndex, UnityEngine.Vector3 position, UnityEngine.Vector3 velocity)
         {
             if(pickupIndex == PickupCatalog.FindPickupIndex("LunarCoin.Coin0"))
             {
                 pickupIndex = PickupCatalog.FindPickupIndex(ItemIndex.Hoof);
             }
             orig(pickupIndex, position, velocity);
-        }```
+        }
 
 Replacing a large method in its entirety in order to modify a single line of logic would not be advised as it will create interoperability issues with other mods; for such scenario's something like an [IL Hook](https://github.com/risk-of-thunder/R2Wiki/wiki/Working-with-IL) would be advised.
 
