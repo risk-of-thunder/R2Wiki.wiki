@@ -4,6 +4,8 @@ This page will give you a high-level walk-through creating your first RoR2 mod. 
 
 - Risk of Rain 2
 - <a href="https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16" target="_blank">Visual Studio Community</a>
+- .netstandard2.0
+![netstandard2.0 visual studio installer](https://github.com/risk-of-thunder/R2Wiki/blob/master/media/netstandard2.0Framework.png?raw=true)
 
 That's it!
 
