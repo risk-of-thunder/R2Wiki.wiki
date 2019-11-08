@@ -14,6 +14,16 @@ TypeInfo can be thought of as a signature for types, their unique identifier tha
     var obj = "asdf";
     if(typeof(obj) == typeof(string)) {//true}
 
+## Static vs Instance members
+
+For static members you must specify the type like so
+
+    typeof(MyStaticClass).GetXXX<int>("myStaticInt");
+
+For instance members
+
+    myInstance.GetXXX<int>("myInt");
+
 ## Fields, Properties, and invoking methods.
 
 Given an instance of an object, we can use reflection to reference properties and behaviours of that object, even ones that would normally be out of scope for us. We pass the return type of the field via <T> and the fieldinfo / name via parameter:
@@ -22,6 +32,8 @@ Given an instance of an object, we can use reflection to reference properties an
 
     HealthComponent hc = new HealthComponent();
     var rhc = hc.GetFieldValue<float>("regenAccumulator");
+
+`Note: For structs you must use an alternate method: GetStructFieldValue<> / SetStructFieldValue<>`
 
 **Properties**
 
@@ -35,7 +47,13 @@ At their core, Properties are basically just methods. Under the hood, the method
 Methods return void, or the return type specified, and are invoked via passing `args[]` as parameter. Properties take no parameters for get_, however they take only one parameter for set_, which will match the return type.
 
     HealthComponent hc = new HealthComponent();
-    hc.InvokeMethod<bool>("set_godMode", true );
+    hc.InvokeMethod<bool>("set_godMode", true);
+
+or for static types that return void (no type argument required)
+
+    typeof(SurvivorCatalog).InvokeMethod("Init");
+
+Note that both static / instance methods and void / methods that return are supported (see above `Static vs Instance members` above)
 
 ## Private subtypes, and their properties/methods
 
