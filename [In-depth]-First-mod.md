@@ -1,10 +1,10 @@
 ### Requirements
-* -Visual Studio
-* -dnSpy
-* -RoR2
-* -BepInEx
-* -.NET SDK 2.0
-* -Basic knowledge of C#  OR  a willingness to learn
+* - Visual Studio
+* - dnSpy
+* - RoR2
+* - BepInEx
+* - [.NET SDK 2.0](https://dotnet.microsoft.com/download/visual-studio-sdks)
+* - Basic knowledge of C#  OR  a willingness to learn
 
 ### Tutorial
 
