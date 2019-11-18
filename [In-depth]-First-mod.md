@@ -130,6 +130,6 @@ Simply replace the above [Code We Want To Run] with whatever it is you want to r
 Replace the method we hook into
 ##ALWAYS call ORIG(SELF)
 
-## Step 9 : Github
+## Step 10 : Github
 
-todo
+This step isn't strictly necessary but it is good practice to use source control and the most commonly used source control with C# in Visual Studio is git. You should be using this and synchronising your repository with github. To do this from Visual Studio follow these simple steps in this link: https://github.com/github/VisualStudio/blob/master/docs/getting-started/authenticating-to-github.md
