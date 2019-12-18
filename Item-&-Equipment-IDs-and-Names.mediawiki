@@ -171,6 +171,11 @@
 | Spectral Circlet
 | Normal
 |-
+| 33
+| GainArmor
+| Jade Elephant
+| Normal
+|-
 |}
 
 {| class="wikitable"
@@ -715,4 +720,64 @@
 | Strides of Heresy
 | Lunar
 | Utility
+|-
+| 89
+| MonsoonPlayerHelper
+| ITEM_MONSOONPLAYERHELPER_NAME
+| No Tier
+|
+|-
+| 90
+| Thorns
+| Razorwire
+| Green
+| Damage, AIBlacklist
+|-
+| 91
+| RegenOnKill
+| Fresh Meat
+| White
+| Healing, OnKillEffect
+|-
+| 92
+| Pearl
+| Pearl
+| Boss
+| Utility, WorldUnique
+|-
+| 93
+| ShinyPearl
+| Irradiant Pearl
+| Boss
+| Damage, Healing, Utility, WorldUnique
+|-
+| 94
+| BonusGoldPackOnKill
+| Ghor's Tome
+| Green
+| Utility, OnKillEffect
+|-
+| 95
+| LaserTurbine
+| Resonance Disc
+| Red
+| Damage, OnKillEffect
+|-
+| 96
+| LunarPrimaryReplacement
+| Visions of Heresy
+| Lunar
+| Damage
+|-
+| 97
+| NovaOnLowHealth
+| Genesis Loop
+| Boss
+| Damage
+|-
+| 98
+| LunarTrinket
+| Beads of Fealty
+| Lunar
+|
 |}
