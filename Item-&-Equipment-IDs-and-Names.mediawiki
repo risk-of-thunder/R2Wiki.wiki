@@ -393,9 +393,9 @@
 |-
 | 34
 | WarCryOnCombat
-| Berzerker's Pauldron
+|
 | No Tier
-| Damage
+|
 |-
 | 35
 | Clover
