@@ -1,0 +1,35 @@
+## Requirements:
+* [Wwise v2018.1.8.6907](https://www.audiokinetic.com/download/) - MUST BE THIS EXACT SAME VERSION OR IT WILL NOT WORK
+* Visual Studio
+* Audio files in .wav format (will not work in any other format, convert using audacity if needed)
+& R2API
+* NOTE: This tutorial will not showcase all the advanced features Wwise offers such as randomness, 3d audio, and other features. Only importing an audio and getting it to play via script.
+
+### Process:
+* Launch wwise v2018.1.8.6907 and create / open project.
+* To import a new audio, use Project > Import Audio Files > Select your audio file and hit import.
+After importing it should appear in the hierarchy as seen below.
+![p1](https://i.imgur.com/z4LzA4Q.png)
+* Next we're going to create an event that will be used to call this sound from script. 
+* At the top hit Layouts > SoundBank
+* Now at the bottom left you should see an event viewer, right click inside and create a New Event > Play
+* Name it anything and hit okay, now in the target field you will select the audio clip you imported earlier by dragging it into the field. 
+* Now that we have our event setup for our audio clip, we can create our soundbank. In the upper right window (SoundBank Manager) you can hit new and create your soundbank.
+* Now with your soundbank selected, you can drag your event into the soundbank editor to add it to your soundbank.
+* Now just hit Generate Selected and it will generate your soundbank.bnk file!
+![p2](https://i.imgur.com/izyvCeO.png)
+
+## Playing your audioclips from script:
+* For this tutorial, im going to import my soundbank.bnk as an embedded resource in my mods .dll to make it easier. To do that simply copy your bnk from your soundbank output folder and paste it in your visual studio project. Now when you build your project your sounds will be embedded in your plugins dll.
+![p3](https://i.imgur.com/NN1MB1W.png)
+* Now you can register your SoundBank using the code below in your Init methods, such as Awake()
+![p4](https://i.imgur.com/aVaGaw1.png)
+* Now to finally get a sound to play, just call
+AkSoundEngine.PostEvent( <Event Id>, <GameObject Source>);
+* To get your sounds event id, just locate the text file with the same name as your generated soundbank.bnk in your wwise projects output folder.
+
+![p5](https://i.imgur.com/CGDqZDl.png)
+
+## Special Thanks:
+* Violet Chaolan - for teaching me everything i know about wwise and helping me to get sounds to play.
+* IDeathHD - for helping me to troubleshoot why my sounds werent playing properly in script.
