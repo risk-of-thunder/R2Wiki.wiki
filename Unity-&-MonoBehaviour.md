@@ -30,9 +30,19 @@ destroy() destroys after all Update(), use DestroyImediately if required.
 
 todo
 
+## Invoke
+
+Calls a function after a specified amount of time
+
+## InvokeRepeating
+
+Calls a function after a specified amount of time and then continues to call that function with a given time interval between calls.
+
 ## StartCoroutine
 
-todo
+Starts an asynchronous process similar to a thread. Use this to repeat a function a specific number of times or Lerp a value without slowdown.
+
+
 
 interesting article about coroutine vs threading: https://gamedev.stackexchange.com/questions/143454/unity-coroutine-vs-threads
 
