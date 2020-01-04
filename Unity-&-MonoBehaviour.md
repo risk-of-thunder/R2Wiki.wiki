@@ -38,10 +38,14 @@ interesting article about coroutine vs threading: https://gamedev.stackexchange.
 
 helful diagram: https://docs.unity3d.com/uploads/Main/monobehaviour_flowchart.svg
 
+## Components
+
+Unity uses a component system to create objects. Components in unity are essentially the same as scripts and can be treated as such in this context.
+
 ## AddComponent
 
-todo
+Adds a component to an object. This can be used to add extra functionality to a prefab by making it run a script that it does not currently run.
 
 ## GetComponent
 
-todo
+Get component returns a script / component that is attached to an object. This will throw an error if it is trying to access a component that an object does not have. Can be used to get other scripts on an object and access their variables and functions.
