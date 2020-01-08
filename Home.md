@@ -9,14 +9,13 @@ Please check the sidebar for available pages!
 * [Learn about BepInEx](https://github.com/risk-of-thunder/R2Wiki/wiki/BepInEx) - It is the primary mod loader
 * [BepInEx on Linux](https://github.com/risk-of-thunder/R2Wiki/wiki/Getting-BepInEx-Console-Working-on-Linux)
 * [Vanilla & Modded installs](https://github.com/risk-of-thunder/R2Wiki/wiki/Running-modded-and-unmodded-game-with-shortcuts)
-* [Create your first mod](https://github.com/risk-of-thunder/R2Wiki/wiki/Baby's-First-Mod) - Use a project template to build your first mod.
+* [Create your first mod](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod) - build your first mod.
 * [FAQ - Everything is on fire, help!](https://github.com/risk-of-thunder/R2Wiki/wiki/FAQ----Everything-is-on-fire,-help!)
 * [Awesome Tools](https://github.com/risk-of-thunder/R2Wiki/wiki/Tooling) - Find out what people are using
 * [Tips & Tricks](https://github.com/risk-of-thunder/R2Wiki/wiki/Tips-and-Tricks) - A brief reference for accomplishing specific tasks
 
 ## Modding RoR2 In-Depth Tutorial
 
-* [[In depth] First mod](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod)
 * [Code Analysis with DnSpy](https://github.com/risk-of-thunder/R2Wiki/wiki/Code-Analysis-with-DnSpy)
 * [Debugging with DnSpy](https://github.com/risk-of-thunder/R2Wiki/wiki/Debugging-Your-Mods-With-dnSpy)
 * [Unity & MonoBehaviour(Requires volunteer)](https://github.com/risk-of-thunder/R2Wiki/wiki/Unity-&-MonoBehaviour)
