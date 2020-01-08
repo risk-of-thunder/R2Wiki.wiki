@@ -5,7 +5,7 @@ To enable modders of not having to hook existing skills and allow the installati
 
 **How**
 ***
-This walk-through assumes you know how to make a mod and implement it using BepInEx, if not goto [[In depth] First mod](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod) and then [Baby's First Mod](https://github.com/risk-of-thunder/R2Wiki/wiki/Baby's-First-Mod).
+This walk-through assumes you know how to make a mod and implement it using BepInEx, if not goto [[In depth] First mod](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod)
 
 ### Step 1: Preparation Code
 To begin your mod, copy and paste the below, substituting for your own names where suitable.
@@ -19,25 +19,67 @@ using UnityEngine;
 
 namespace name
 {
+    [R2APISubmoduleDependency("SkillAPI")]
+    [R2APISubmoduleDependency("EntityAPI")]
     [BepInDependency("com.bepis.r2api", BepInDependency.DependencyFlags.HardDependency)]
     [BepInPlugin("com.new.skill", "newskill", "1.0.0")]
     public class BanditMod : BaseUnityPlugin
     {
+
+//If you have created your own entitystate, do this:
+//SkillAPI.AddSkill(typeof(MYENTITYSTATEHERE));
         public void Awake()
         {
-            SurvivorAPI.SurvivorCatalogReady += delegate (object s, EventArgs e)
-            {
-                SurvivorDef item = new SurvivorDef
+                SkillDef mySkillDef = ScriptableObject.CreateInstance<SkillDef>();
+                mySkillDef.activationState = new SerializableEntityStateType(typeof(MYENTITYSTATEHERE));
+                mySkillDef.activationStateMachineName = "Weapon";
+                mySkillDef.baseMaxStock = 1;
+                mySkillDef.baseRechargeInterval = 0f;
+                mySkillDef.beginSkillCooldownOnSkillEnd = true;
+                mySkillDef.canceledFromSprinting = true;
+                mySkillDef.fullRestockOnAssign = true;
+                mySkillDef.interruptPriority = InterruptPriority.Any;
+                mySkillDef.isBullets = true;
+                mySkillDef.isCombatSkill = false;
+                mySkillDef.mustKeyPress = false;
+                mySkillDef.noSprint = true;
+                mySkillDef.rechargeStock = 1;
+                mySkillDef.requiredStock = 1;
+                mySkillDef.shootDelay = 0.5f;
+                mySkillDef.stockToConsume = 1;
+                //mySkillDef.icon = Resources.Load<Sprite>()
+                mySkillDef.skillDescriptionToken = "My description";
+                mySkillDef.skillName = "MYMODNAME_MYSKILLNAME_MYSKILLSLOT";
+                mySkillDef.skillNameToken = "";
+
+                SkillAPI.AddSkillDef(mySkillDef);
+
+//Note; if your character does not originally have a skill family for this, use the following:
+                //component.special = gameObject.AddComponent<GenericSkill>();
+                //SkillFamily newFamily = ScriptableObject.CreateInstance<SkillFamily>();
+                //SkillAPI.AddSkillFamily(newFamily);
+                //component.special.SetFieldValue("_skillFamily", newFamily);
+                //SkillFamily skillFamily = component.special.skillFamily;
+
+                GameObject gameObject = myCharacter;
+                SkillLocator component = gameObject.GetComponent<SkillLocator>();
+//Note; you can change component.primary to component.secondary , component.utility and component.special
+                SkillFamily skillFamily = component.primary.skillFamily;
+
+                Array.Resize(ref skillFamily.variants, skillFamily.variants.Length + 1);
+
+                skillFamily.variants[skillFamily.variants.Length - 1] = new SkillFamily.Variant
                 {
-                    bodyPrefab = BodyCatalog.FindBodyPrefab("BanditBody"),
-                    descriptionToken = "test",
-                    displayPrefab = Resources.Load<GameObject>("Prefabs/Characters/BanditDisplay"),
-                    primaryColor = new Color(0.8039216f, 0.482352942f, 0.843137264f),
+                    skillDef = mySkillDef,
                     unlockableName = "",
-                    survivorIndex = SurvivorIndex.Count + 1
+                    viewableNode = new ViewablesCatalog.Node(mySkillDef.skillNameToken, false, null)
+
                 };
-                SurvivorAPI.SurvivorDefinitions.Insert(3, item);
-            };
+
+//Note, if you would like to replace the skill, or are adding a brand new skill family, change skillFamily.variants[skillFamily.variants.Length - 1] to
+skillFamily.variants[0]
+
+
         }
     }
 }
