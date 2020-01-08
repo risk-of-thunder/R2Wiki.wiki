@@ -85,6 +85,7 @@ Test this out:
 Press F7 to 'build' your project, this means compiling your work into a .dll file that the computer can read.
 Find the folder that your visual studio project is saved to and search for a 'MyModName.dll', this can be placed in BepInEx/plugins to be run as a mod!
 
+this .DLL is usual in the obj/debug/netstandard2.0 folder.
 ## Step 8 : Hooks
 
 Alright, now you know all the basics, let's start modding.
