@@ -28,4 +28,4 @@ This page contains categorical lists of relevant tools for Risk of Rain 2 moddin
 # Project Templates
 
 * [Empty Plugin project](https://marketplace.visualstudio.com/items?itemName=harbingerofme.ror2EmptyTempl) - Visual studio extension to get new projects rolling quicker.
-* [Empty Tweak Collection template repo] - Partially filled mod to bundle small, but unrelated changes.
+* [Empty Tweak Collection template repo](https://github.com/harbingerofme/RoR2-Tweak-Template) - Partially filled mod to bundle small, but unrelated changes.
