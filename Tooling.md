@@ -24,3 +24,8 @@ This page contains categorical lists of relevant tools for Risk of Rain 2 moddin
 * [R2API](https://github.com/risk-of-thunder/R2API)
 * [MonoMod](https://github.com/0x0ade/MonoMod) - A general purpose .NET assembly modding framework
 * [BepInEx.MonoMod.Loader](https://github.com/BepInEx/BepInEx.MonoMod.Loader) - 
+
+# Project Templates
+
+* [Empty Plugin project](https://marketplace.visualstudio.com/items?itemName=harbingerofme.ror2EmptyTempl) - Visual studio extension to get new projects rolling quicker.
+* [Empty Tweak Collection template repo] - Partially filled mod to bundle small, but unrelated changes.
