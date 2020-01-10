@@ -28,20 +28,20 @@ Then initialize it :
 
 The second parameter, if set to true, will create the file even if no ConfigWrapper are made.
 
-Before we do this though we should add a `ConfigWrapper<T>`. This class can be found in the namespace `Bepinex.Configuration` and we use this as our main data holder for our configuration values. So we can start off by adding one of these to our project. ConfigWrappers are always `public static ...` and they are always fields in a class inheritting from BaseUnityPlugin (as already mentioned above).
+Before we do this though we should add a `ConfigEntry<T>`. This class can be found in the namespace `Bepinex.Configuration` and we use this as our main data holder for our configuration values. So we can start off by adding one of these to our project. ConfigEntries are always `public static ...` and they are always fields in a class inheriting from BaseUnityPlugin (as already mentioned above).
 
-`public static ConfigWrapper<int> MyConfigWrapper { get; set; }`  
+`public static ConfigEntry<int> MyConfigEntry { get; set; }`  
 
 *NOTE: `T` is a [generic type](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/generics/). When we create a class with a `<T>` we tell Visual Studio what type we want this class to use. In this case we are using `int`.*
 
-Now we have the ConfigWrapper set up we must use the BaseUnityPlugin `Config.Wrap<T>()` method in order to give our ConfigWrapper values and tell the mod what to put in the configuration file.
+Now we have the ConfigEntry set up we must use the BaseUnityPlugin `Config.Bind<T>()` method in order to give our ConfigEntry values and tell the mod what to put in the configuration file.
 
-Config.Wrap<T>() has a couple of overloads but the second one I find most useful. You will need:
+Config.Bind<T>() has a couple of overloads but the second one I find most useful. You will need:
 ```csharp
 string SectionName, //the name of the section of the configuration file this configuration will be stored (useful if you have multiple configurations)
 string Key, 		//this is the name of what you are going to be looking up in configuration
-string Description,	//optional field which you can add description of what this configuration does and what to put in it
-T DefaultValue  	//default value for your configuration
+T DefaultValue,  	//default value for your configuration
+string Description	//optional field which you can add description of what this configuration does and what to put in it
 ```
 
 So in our case:
@@ -51,22 +51,22 @@ So in our case:
 [BepInPlugin("com.Tutorials.ConfigurationTutorial", "ConfigurationTutorial", "1.0.0")]
 public class ConfigurationTutorial : BaseUnityPlugin
 {
-	public static ConfigWrapper<int> MyConfigWrapper { get; set; }
+	public static ConfigEntry<int> MyConfigEntry { get; set; }
 	
 	public void Awake()
 	{
-		MyConfigWrapper = Config.Wrap<int>(
+		MyConfigEntry = Config.Bind<int>(
 		"MySection",
 		"MyKey",
-		"This is the description",
-		10
+                10,
+		"This is the description"
 		)
 	}
 }
 ```
-If you use a custom named config file, be sure to .Wrap on the actual instance we made !
+If you use a custom named config file, be sure to .Bind on the actual instance we made !
 
-Now your configuration is set up, lastly what you need to do to get the value out of the ConfigWrapper is call `MyConfigWrapper.Value` at the place in your code where you need the value.
+Now your configuration is set up, lastly what you need to do to get the value out of the ConfigEntry is call `MyConfigEntry.Value` at the place in your code where you need the value.
 
 ## Generating the configuration file
 
@@ -86,30 +86,30 @@ MyKey = 10
 
 ## Adding multiple configurations
 
-You need to have a unique ConfigWrapper and call Config.Wrap on each one for every configuration value your mod needs to use.
+You need to have a unique ConfigEntry and call Config.Wrap on each one for every configuration value your mod needs to use.
 
 ```csharp
 [BepInDependency("com.bepis.r2api")]
 [BepInPlugin("com.Tutorials.ConfigurationTutorial", "ConfigurationTutorial", "1.0.0")]
 public class ConfigurationTutorial : BaseUnityPlugin
 {
-	public static ConfigWrapper<int> MyConfigWrapper { get; set; }
-	public static ConfigWrapper<int> MySecondConfigWrapper { get; set; }
+	public static ConfigEntry<int> MyConfigEntry { get; set; }
+	public static ConfigEntry<int> MySecondConfigEntry { get; set; }
 
 	public void Awake()
 	{
-		MyConfigWrapper = Config.Wrap<int>(
+		MyConfigEntry = Config.Bind<int>(
 		"MySection",
 		"MyKey",
-		"This is the description",
-		10
+                10,
+		"This is the description"
 	        )
 
-		MySecondConfigWrapper = Config.Wrap<int>(
+		MySecondConfigEntry = Config.Bind<int>(
 		"MySection",
 		"MySecondKey",
-		"This is the description of the second thing",
-		5
+                5,
+		"This is the description of the second thing"
 		)
 	}
 }
@@ -138,6 +138,8 @@ private static void CCReloadConfig(ConCommandArgs args)
 {
 	ConfigFile.Reload();
 }
+
+Additionally `ConfigEntry`s have an even that triggers when tehy are changed, this can be used to get fine control over your mod at runtime.
 
 ```
 
@@ -177,7 +179,7 @@ After finishing that tutorial you should have code which looks similar to below:
 		[BepInPlugin("com.Tutorials.ConfigurationTutorial", "ConfigurationTutorial", "1.0.0")]
 		public class ConfigurationTutorial : BaseUnityPlugin
 		{
-			public static ConfigWrapper<string> HuntressRainMessage { get; set; }
+			public static ConfigEntry<string> HuntressRainMessage { get; set; }
 		
 			public void Awake()
 			{
@@ -200,15 +202,16 @@ After finishing that tutorial you should have code which looks similar to below:
 		[BepInPlugin("com.Tutorials.ConfigurationTutorial", "ConfigurationTutorial", "1.0.0")]
 		public class ConfigurationTutorial : BaseUnityPlugin
 		{
-			public static ConfigWrapper<string> HuntressRainMessage { get; set; }
+			public static ConfigEntry<string> HuntressRainMessage { get; set; }
 		
 			public void Awake()
 			{
-				HuntressRainMessage = Config.Wrap<string>(
+				HuntressRainMessage = Config.Bind<string>(
 					"Huntress",
 					"ArrowRainMessage",
-					"The message which is played when ArrowRain.OnEnter is called",
-					"This is our message!"
+					"This is our message!",
+					"The message which is played when ArrowRain.OnEnter is called"
+
 				)
 			
 				On.EntityStates.Huntress.ArrowRain.OnEnter += (orig, self) =>
@@ -230,15 +233,16 @@ After finishing that tutorial you should have code which looks similar to below:
 		[BepInPlugin("com.Tutorials.ConfigurationTutorial", "ConfigurationTutorial", "1.0.0")]
 		public class ConfigurationTutorial : BaseUnityPlugin
 		{
-			public static ConfigWrapper<string> HuntressRainMessage { get; set; }
+			public static ConfigEntry<string> HuntressRainMessage { get; set; }
 		
 			public void Awake()
 			{
-				HuntressRainMessage = Config.Wrap<string>(
+				HuntressRainMessage = Config.Bind<string>(
 					"Huntress",
 					"ArrowRainMessage",
-					"The message which is played when ArrowRain.OnEnter is called",
-					"This is our message!"
+					"This is our message!",
+					"The message which is played when ArrowRain.OnEnter is called"
+
 				)
 			
 				On.EntityStates.Huntress.ArrowRain.OnEnter += (orig, self) =>
