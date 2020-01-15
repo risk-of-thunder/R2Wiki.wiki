@@ -1,8 +1,20 @@
-Process flow: https://docs.unity3d.com/uploads/Main/monobehaviour_flowchart.svg
+# Scene, GameObject, and Component
+Every Unity game is running a scene that is composed of GameObject's which have a collection of components attached to them.
+Components are the main source of game logic.
+A MonoBehaviour is the main class you want to derive from to create your own GameObject component.
+
+# MonoBehaviour Messages
+Every instance of MonoBehaviour has some special functions that are called by the engine at specific events.
+Here is the game loop: https://docs.unity3d.com/uploads/Main/monobehaviour_flowchart.svg
+
+All MonoBehaviour callbacks are described in unity documentation: [Check under "Messages" header](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html)
+But down below we'll talk about some of them.
+# Constructing a MonoBehaviour
 
 ## Constructor
-
+Generally, you shouldn't use constructors in classes derived from MonoBehaviour.
 https://ilkinulas.github.io/development/unity/2016/05/30/monobehaviour-constructor.html
+
 
 ## Awake
 Awake on your main plugin class occurs prior to all catalog init, so it should be used for any hooks or catalog events.
@@ -14,29 +26,30 @@ Start occurs after all catalog init, so is best for making edits to prefabs afte
 todo
 
 ## Update
-Update runs once per rendering frame and should generally only be used for display related things like a targeting indicator. In most cases you want to be using FixedUpdate for things related to the logic of the game.
-todo
+The update is called every frame if the MonoBehaviour is enabled.
 
-## FixedUpdate
-FixedUpdate runs once per engine frame (sometimes called a tick). In RoR2, the engine ticks 60 times per second, regardless of your framerate. This only will slow down when the game is overburdened with logic. This is where any recurring behaviour should be done.
-todo
+This is the most commonly used function to implement any kind of game script. Not every MonoBehaviour script needs Update. Usually, if you want to do something every frame, like checking user input, you should do this here.
 
 ## LateUpdate
-NO. This occurs after both Update and FixedUpdate, but in my own experience using this causes massive slowdown to the game. Generally this is not needed.
+Same as Update but gets called right after it.
 
-## Destroy
+## FixedUpdate
+FixedUpdate has the frequency of the physics system; it is called every fixed frame-rate frame.
+This means that depending on that Unity project it can be called multiple times in one frame.
+You should only use this callback if you want to do anything physics-related.
 
-destroy() destroys after all Update(), use DestroyImediately if required.
-
-todo
+## OnDestroy
+Happens after component or its game object is destroyed.
+You can destroy any component/game object with `Object.Destroy`
 
 ## Invoke
-
-Calls a function after a specified amount of time
+Calls a function after a specified amount of time.
+It is for the best to avoid this method. If you want to invoke something with a delay use coroutine instead.
 
 ## InvokeRepeating
 
 Calls a function after a specified amount of time and then continues to call that function with a given time interval between calls.
+Avoid, same as Invoke.
 
 ## StartCoroutine
 
@@ -48,13 +61,9 @@ interesting article about coroutine vs threading: https://gamedev.stackexchange.
 
 helful diagram: https://docs.unity3d.com/uploads/Main/monobehaviour_flowchart.svg
 
-## Components
-
-Unity uses a component system to create objects. Components in unity are essentially the same as scripts and can be treated as such in this context.
-
 ## AddComponent
 
-Adds a component to an object. This can be used to add extra functionality to a prefab by making it run a script that it does not currently run.
+Adds a component to an object. This can be used to add extra functionality to a game object by making it run a script that it does not currently run.
 
 ## GetComponent
 
