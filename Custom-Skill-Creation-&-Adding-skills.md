@@ -24,7 +24,8 @@ public override void OnEnter()
                 //Attack code goes in here
             }
             base.characterBody.AddSpreadBloom(Blast.spreadBloomValue);
-        }```
+        }
+```
 
 Adding a skill to a character:
 ```cs
