@@ -1,3 +1,14 @@
+Until someone add detailed explanation and examples, here is a link to an unfinished but already a very good concept on how to make a fully working custom character integrated into the game with a quick overview.
+
+https://github.com/MatarraNA/PlayableSephiroth
+The Github project can be split into 3 parts :
+- C# Code Solution - BepinEx Plugin where all the logic happens to integrate all the character parts into the game.
+- Unity Project with an assetbundle exporter (so that the BepinEx Plugin loads the character into the game) which contains : Character Model / Animations / SFX.
+- WWise Project for sounds.
+
+---
+---
+**Old page :**
 This page contains current knowledge on how custom characters can be added to the game, including assets and code.
 
 Page needs to be filled in at some point...!
