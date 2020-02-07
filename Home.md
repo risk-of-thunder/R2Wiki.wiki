@@ -21,6 +21,7 @@ Please check the sidebar for available pages!
 * [Unity & MonoBehaviour(Requires volunteer)](https://github.com/risk-of-thunder/R2Wiki/wiki/Unity-&-MonoBehaviour)
 * [Config files](https://github.com/risk-of-thunder/R2Wiki/wiki/Configuration)
 * [Console Commands](https://github.com/risk-of-thunder/R2Wiki/wiki/Console-Commands)
+* [Custom Character Creation](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Character-Creation)
 * [Event Hooks](https://github.com/risk-of-thunder/R2Wiki/wiki/Event-Hooks)
 * [Common Components & Events](https://github.com/risk-of-thunder/R2Wiki/wiki/Common-Components,-Events-&-Methods)
 * [Referencing private, internal, protected, readonly via Reflection](https://github.com/risk-of-thunder/R2Wiki/wiki/Referencing-private,-internal,-protected,-readonly-via-Reflection)
