@@ -6,7 +6,7 @@ If you feel like I missed something, feel free to make changes or request change
 
 Last updated : 13/07/2019 
 
-### Installion
+### Installation
 
 Q: What do I need to play with mods?
 A: Most mods require BepInEx and R2API, both of which can be found in the [Thunderstore](https://thunderstore.io/). Some mods might require other mods or libraries to work. You can see this in the "This mod requires the following mods to function" section.
