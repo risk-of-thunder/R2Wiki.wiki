@@ -30,7 +30,7 @@ Please check the sidebar for available pages!
 * [Importing AssetBundles & prefabs, Attaching components, Spawning objects(Requires volunteer)](https://github.com/risk-of-thunder/R2Wiki/wiki/Using-Scripts-with-Assetbundles)
 * [Skill creation & Customisation](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Skill-Creation-&-Adding-skills)
 * [Item creation & Customisation(Death & Paddywan)](https://github.com/risk-of-thunder/R2Wiki/wiki/Item-creation-&-Customisation)
-* [Custom Sounds - WWise](https://github.com/risk-of-thunder/R2Wiki/wiki/Wwise---Custom-Sounds-tutorial)
+* [Custom Sounds - WWise](https://github.com/risk-of-thunder/R2Wiki/wiki/Wwise---Custom-Sounds)
 * [Projectiles & Orbs(Requires volunteer)]()
 * [UI & 2D relative coordinates(paddywan)]()
 
