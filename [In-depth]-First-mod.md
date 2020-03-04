@@ -23,7 +23,7 @@ To begin your mod, copy and paste the below, substituting for your own names whe
     namespace MyUserName
     {
         [BepInDependency("com.bepis.r2api")]
-        [BepInPlugin("com.MyCompanyName.MyModName", "My Mod's Title", "1.0.0")]
+//change these        [BepInPlugin("com.MyCompanyName.MyModName", "My Mod's Title and if we see this exact name on Thunderstore we will deprecate your mod", "1.0.0")]
         public class MyModName:BaseUnityPlugin
         {
             public void Awake()
