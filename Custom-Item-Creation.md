@@ -1,24 +1,23 @@
-
-
 # Custom Item Creation
 ***A detailed tutorial on how to make custom items for Risk of Rain 2.***
 
 ## Table of Contents
 
-- ### [R2API]()
-	- #### [*ItemAPI*]()
-	- #### [*ItemDropAPI*]()
-	- #### [*ResourcesAPI*]()
-- ### [Unity]()
-- ### [C# BepinEx Plugin Code]()
+- ### [R2API](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Item-Creation#r2api-1)
+	- #### [*ItemAPI*](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Item-Creation#itemapi-1)
+	- #### [*ItemDropAPI*](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Item-Creation#itemdropapi-1)
+	- #### [*ResourcesAPI*](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Item-Creation#resourcesapi-1)
+- ### [Unity](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Item-Creation#unity-1)
+- ### [C# BepinEx Plugin Code](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Item-Creation#c-bepinex-plugin-code-1)
 ---
 ## [R2API](https://github.com/risk-of-thunder/R2API)
 **[R2API Wiki](https://github.com/risk-of-thunder/R2API/wiki)**
+
 Two R2API submodules will be detailed through this tutorial, with one only briefly covered :
 #### *Reminder about the R2API submodules :*
 For a submodule to be loaded at the start of the game, and thus be properly used by your plugin code, don't forget to declare at the top of your class heriting from **BaseUnityPlugin** : 
 The **`R2APISubmoduleDependency`** attribute, with, as parameters : the name of the submodules that you'll be using in your code. 
-***[A more complete example]() of that is available under the [C# BepinEx Plugin Code]() section.***
+***[A more complete example]() of that is available under the [C# BepinEx Plugin Code](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Item-Creation#c-bepinex-plugin-code-1) section.***
 
 #### [ItemAPI](https://github.com/risk-of-thunder/R2API/blob/master/R2API/ItemAPI.cs)
 allows for an easy way of adding custom items, equipments, buffs, and elite types to the game. We'll only focus on the item and equipment part of the submodule on this tutorial.
@@ -46,7 +45,7 @@ if (characterBody.inventory.GetItemCount(MyCustomItemIndex)  >  0)
 	// This player currently have my custom item in its inventory !
 }
 ```
-***[A more complete example]() of code, and how to define an ItemDef for your item, is available under the [C# BepinEx Plugin Code]() section.***
+***[A more complete example]() of code, and how to define an ItemDef for your item, is available under the [C# BepinEx Plugin Code](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Item-Creation#c-bepinex-plugin-code-1) section.***
 
 ***Please note that ItemAPI uses ItemDropAPI to add your item to the game item pool, so it also needs to be part of your `R2APISubmoduleDependency` attribute parameters !***
 
@@ -66,7 +65,7 @@ When an assetbundle is added to this API, a **modprefix** must come with it, for
 The path to the custom object provided then looks like this : **`@MyAssetBundle:Assets/Import/belt/belt.prefab`**
 
 In short, this API will allow us to load your custom icons, 3d models, and so on easily into the game by providing a distinguishable custom path.
-***[A more complete example]() on how to use this API is available under the [C# BepinEx Plugin Code]() section.***
+***[A more complete example]() on how to use this API is available under the [C# BepinEx Plugin Code](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Item-Creation#c-bepinex-plugin-code-1) section.***
 
 ## [Unity](https://unity.com)
 Risk of Rain 2 uses Unity Version **2018.3.14**, so let's [download that](https://download.unity3d.com/download_unity/d0e9f15437b1/Windows64EditorInstaller/UnitySetup64-2018.3.14f1.exe).
