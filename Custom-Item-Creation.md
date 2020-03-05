@@ -17,7 +17,7 @@ Two R2API submodules will be detailed through this tutorial, with one only brief
 #### *Reminder about the R2API submodules :*
 For a submodule to be loaded at the start of the game, and thus be properly used by your plugin code, don't forget to declare at the top of your class heriting from **BaseUnityPlugin** : 
 The **`R2APISubmoduleDependency`** attribute, with, as parameters : the name of the submodules that you'll be using in your code. 
-***[A more complete example]() of that is available under the [C# BepinEx Plugin Code](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Item-Creation#c-bepinex-plugin-code-1) section.***
+***A more complete example of that is available under the [C# BepinEx Plugin Code](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Item-Creation#c-bepinex-plugin-code-1) section.***
 
 #### [ItemAPI](https://github.com/risk-of-thunder/R2API/blob/master/R2API/ItemAPI.cs)
 allows for an easy way of adding custom items, equipments, buffs, and elite types to the game. We'll only focus on the item and equipment part of the submodule on this tutorial.
@@ -45,7 +45,7 @@ if (characterBody.inventory.GetItemCount(MyCustomItemIndex)  >  0)
 	// This player currently have my custom item in its inventory !
 }
 ```
-***[A more complete example]() of code, and how to define an ItemDef for your item, is available under the [C# BepinEx Plugin Code](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Item-Creation#c-bepinex-plugin-code-1) section.***
+***A more complete example of that is available under the [C# BepinEx Plugin Code](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Item-Creation#c-bepinex-plugin-code-1) section.***
 
 ***Please note that ItemAPI uses ItemDropAPI to add your item to the game item pool, so it also needs to be part of your `R2APISubmoduleDependency` attribute parameters !***
 
@@ -65,10 +65,10 @@ When an assetbundle is added to this API, a **modprefix** must come with it, for
 The path to the custom object provided then looks like this : **`@MyAssetBundle:Assets/Import/belt/belt.prefab`**
 
 In short, this API will allow us to load your custom icons, 3d models, and so on easily into the game by providing a distinguishable custom path.
-***[A more complete example]() on how to use this API is available under the [C# BepinEx Plugin Code](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Item-Creation#c-bepinex-plugin-code-1) section.***
+***A more complete example of that is available under the [C# BepinEx Plugin Code](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Item-Creation#c-bepinex-plugin-code-1) section.***
 
 ## [Unity](https://unity.com)
-Risk of Rain 2 uses Unity Version **2018.3.14**, so let's [download that](https://download.unity3d.com/download_unity/d0e9f15437b1/Windows64EditorInstaller/UnitySetup64-2018.3.14f1.exe).
+Risk of Rain 2 uses Unity Version **2018.3.14**, so let's [download that and install it](https://download.unity3d.com/download_unity/d0e9f15437b1/Windows64EditorInstaller/UnitySetup64-2018.3.14f1.exe).
 I did an **.unitypackage** out of my Rampage mod, that you can [download here](https://github.com/xiaoxiao921/ItemLib/blob/master/AssetBundle%20Example%20Project.unitypackage), it'll serve as a base for this part.
 
 Launch the editor and create a new project.
@@ -97,15 +97,16 @@ Now that we have our assetbundle, we can finally do the best part, the code. ;)
 
 - Clone / Download as zip the [boilerplate item solution]()
 - Open `CustomItem.sln`
+- The code is honestly pretty straight forward, though there is one thing to do still :
 
 #### Importing the assetbundle into the Visual Studio Project :
  - Right click the project name in the solution explorer 
  - Add 
  - Existing item 
  - Add the assetbundle
- ![embed resource](https://cdn.discordapp.com/attachments/594128947072204830/659874622917050378/unknown.png)
  - Properties of assetbundle
  - Select Embedded resource
+![embed resource](https://cdn.discordapp.com/attachments/594128947072204830/659874622917050378/unknown.png)
 
 Then, in the **`Assets.cs`** file, make sure that the namespace and the filename of the assetbundle is correctly set.
 ```csharp
