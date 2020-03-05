@@ -34,7 +34,7 @@ But what is a `CustomItem` / `CustomEquipment`?
   `ItemDef` / `EquipmentDef`are classes from the game code, they basically hold all the needed informations for the game to define an item or an equipment, its name, its tier, the text that will show up when you look at its logbook entry, and so on.
   `ItemDisplayRule` allows to define one rule, or multiple rules that will dictate where the item 3d model will show up on the survivors.
 
-Once the method is called, an **`ItemIndex`** will be returned by **ItemAPI** for you to use on your plugin code to do various checks, like if a player currently have your item and such.
+Once the method is called, an **`ItemIndex`** or an **`EquipmentIndex`** (depending on what you are doing) will be returned by **ItemAPI** for you to use on your plugin code to do various checks, like if a player currently have your item and such.
 ```csharp
 MyCustomItemIndex = ItemAPI.Add(customItem);
 
