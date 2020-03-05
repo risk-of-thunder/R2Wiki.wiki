@@ -95,7 +95,7 @@ Now that we have our assetbundle, we can finally do the best part, the code. ;)
 
 ### Building from source
 
-- Clone / Download as zip the [boilerplate item solution]()
+- Clone / Download as zip the [Boilerplate Item Solution](https://github.com/xiaoxiao921/CustomItem)
 - Open `CustomItem.sln`
 - The code is honestly pretty straight forward, though there is one thing to do still :
 
@@ -112,3 +112,5 @@ Then, in the **`Assets.cs`** file, make sure that the namespace and the filename
 ```csharp
 using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("CustomItem.Rampage_data"))
 ```
+
+You can now compile and test your plugin !
