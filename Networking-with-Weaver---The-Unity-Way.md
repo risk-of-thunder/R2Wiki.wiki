@@ -18,22 +18,8 @@ It's an alternative, and probably a better one compared to what we have with [Mi
 As its way easier to use and it's unity documented.
 
 - ### How to use
-	- Download the [archive](https://cdn.discordapp.com/attachments/562704639569428506/685298868342226957/UNetWeaver.zip) that contains the UNet Weaver.
-	- Extract it.
-	- Open a command terminal. `WIN+R cmd.exe`
-	- `cd "path/to/folder/where/Unity.UNetWeaver.exe/is"`
+	- Download the [archive](https://cdn.discordapp.com/attachments/562704639569428506/685606962712412200/UNetWeaver.zip) that contains the BepinEx Patcher UNet Weaver.
+	- Extract it in your `Risk of Rain 2\BepInEx\patchers` folder.
 
-Execute `Unity.UNetWeaver.exe ` with those arguments :
-1. string unityEngine => Path to UnityEngine.CoreModule.dll
-2. string unetDLL => Path to UnityEngine.Networking.dll
-3. string outputDirectory => Folder Path where your patched assembly will be copied to.
-4. string assembly => Path to the assembly.dll that need to be patched.
-5. string extraAssemblyPath => Path to a folder where all the dll dependencies needed for compiling your assembly are.
-
-Example :
-```bat
-Unity.UNetWeaver.exe "C:\LibsFolder\UnityEngine.CoreModule.dll" "C:\LibsFolder\UnityEngine.Networking.dll" "Patched" "NonPatched\MyPluginAssembly.dll" "C:\libsFolder"
-```
-
-If everything went correctly, your patched assembly will be in a folder called `Patched`.
+If everything went correctly, your assembly will be patched when loading the game.
 If you feel like it, you can see what the Weaver changed in your assembly by opening it with dnSpy and looking at the networking classes you had. New generated methods and fields should be in them.
