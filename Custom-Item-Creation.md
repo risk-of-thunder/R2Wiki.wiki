@@ -106,11 +106,12 @@ Now that we have our assetbundle, we can finally do the best part, the code. ;)
  - Add the assetbundle
  - Properties of assetbundle
  - Select Embedded resource
-![embed resource](https://cdn.discordapp.com/attachments/594128947072204830/659874622917050378/unknown.png)
+ 
+![embed resource](https://cdn.discordapp.com/attachments/575431803523956746/685275050542235713/unknown.png)
 
 Then, in the **`Assets.cs`** file, make sure that the namespace and the filename of the assetbundle is correctly set.
 ```csharp
-using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("CustomItem.Rampage_data"))
+using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("CustomItem.rampage"))
 ```
 
 You can now compile and test your plugin !
