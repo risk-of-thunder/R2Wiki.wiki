@@ -31,15 +31,15 @@ Please check the sidebar for available pages!
 * [Working with IL](https://github.com/risk-of-thunder/R2Wiki/wiki/Working-with-IL)
 * [Networking with Weaver - The Unity Way](https://github.com/risk-of-thunder/R2Wiki/wiki/Networking-with-Weaver---The-Unity-Way)
 * [Networking with MiniRPC](https://github.com/risk-of-thunder/R2Wiki/wiki/Networking-&-Multiplayer-mods-(MiniRPCLib))
-* [Importing AssetBundles & prefabs, Attaching components, Spawning objects(Requires volunteer)](https://github.com/risk-of-thunder/R2Wiki/wiki/Using-Scripts-with-Assetbundles)
-* [Projectiles & Orbs(Requires volunteer)]()
-* [UI & 2D relative coordinates(paddywan)]()
+* [Importing AssetBundles & prefabs, Attaching components](https://github.com/risk-of-thunder/R2Wiki/wiki/Using-Scripts-with-Assetbundles)
+* [(unwritten) UI & 2D relative coordinates(Crashaholic)]()
 
 ## References
+* [R2API Wiki](https://github.com/risk-of-thunder/R2API/wiki/)
 * [Tips & Tricks](https://github.com/risk-of-thunder/R2Wiki/wiki/Tips-and-Tricks) - A brief reference for accomplishing specific tasks
 * [Tooling](https://github.com/risk-of-thunder/R2Wiki/wiki/Tooling)
 * [Items&Equipments](https://github.com/risk-of-thunder/R2Wiki/wiki/Item-&-Equipment-IDs-and-Names)
-* [Outdated list of prefabs](https://github.com/risk-of-thunder/R2Wiki/wiki/Giant-list-of-Prefabs)
 * [Dumping assets](https://github.com/risk-of-thunder/R2Wiki/wiki/Dumping-the-Unity-Assets) / [Method 2](https://github.com/risk-of-thunder/R2Wiki/wiki/Asset-Extraction)
 * [Layers](https://github.com/risk-of-thunder/R2Wiki/wiki/Layers)
 * [Scene names](https://github.com/risk-of-thunder/R2Wiki/wiki/List-of-scene-names)
+* [Outdated list of prefabs](https://github.com/risk-of-thunder/R2Wiki/wiki/Giant-list-of-Prefabs)
