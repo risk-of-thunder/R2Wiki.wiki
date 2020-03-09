@@ -4,21 +4,23 @@ This wiki contains information and other resources to aid with modding Risk of R
 
 Please check the sidebar for available pages!
 
-## Starting Points
-
-* [Learn about BepInEx](https://github.com/risk-of-thunder/R2Wiki/wiki/BepInEx) - It is the primary mod loader
-* [BepInEx on Linux](https://github.com/risk-of-thunder/R2Wiki/wiki/Getting-BepInEx-Console-Working-on-Linux)
-* [Vanilla & Modded installs](https://github.com/risk-of-thunder/R2Wiki/wiki/Running-modded-and-unmodded-game-with-shortcuts)
-* [Create your first mod](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod) - build your first mod.
+## Installing Mods:
+* [How to install BepInEx](https://github.com/risk-of-thunder/R2Wiki/wiki/BepInEx) - It is the primary mod loader
 * [FAQ - Everything is on fire, help!](https://github.com/risk-of-thunder/R2Wiki/wiki/FAQ----Everything-is-on-fire,-help!)
+* [Vanilla & Modded installs](https://github.com/risk-of-thunder/R2Wiki/wiki/Running-modded-and-unmodded-game-with-shortcuts)
+* [BepInEx on Linux](https://github.com/risk-of-thunder/R2Wiki/wiki/Getting-BepInEx-Console-Working-on-Linux)
+
+## Starting Points for making mods
+
+* [Create your first mod](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod) - build your first mod.
+* [Using R2API's Submodules](https://github.com/risk-of-thunder/R2Wiki/wiki/Using-R2API's-Submodules) (or how to solve: "API isn't loaded")
 * [Tooling](https://github.com/risk-of-thunder/R2Wiki/wiki/Tooling) - Find out what people are using
+* [Viewing the game's code with DnSpy](https://github.com/risk-of-thunder/R2Wiki/wiki/Code-Analysis-with-DnSpy)
 
 ## Modding RoR2 In-Depth Tutorial
 
-* [Code Analysis with DnSpy](https://github.com/risk-of-thunder/R2Wiki/wiki/Code-Analysis-with-DnSpy)
-* [Debugging with DnSpy](https://github.com/risk-of-thunder/R2Wiki/wiki/Debugging-Your-Mods-With-dnSpy)
 * [Prefab Dump](https://github.com/risk-of-thunder/R2Wiki/wiki/Prefabs-and-reading-their-values)
-* [Unity & MonoBehaviour(Requires volunteer)](https://github.com/risk-of-thunder/R2Wiki/wiki/Unity-&-MonoBehaviour)
+* [Unity & MonoBehaviour](https://github.com/risk-of-thunder/R2Wiki/wiki/Unity-&-MonoBehaviour)
 * [Config files](https://github.com/risk-of-thunder/R2Wiki/wiki/Configuration)
 * [Console Commands](https://github.com/risk-of-thunder/R2Wiki/wiki/Console-Commands)
 * [Custom Character Creation](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Character-Creation)
@@ -27,11 +29,12 @@ Please check the sidebar for available pages!
 * [Custom Sounds - WWise](https://github.com/risk-of-thunder/R2Wiki/wiki/Wwise---Custom-Sounds)
 * [Event Hooks](https://github.com/risk-of-thunder/R2Wiki/wiki/Event-Hooks)
 * [Common Components & Events](https://github.com/risk-of-thunder/R2Wiki/wiki/Common-Components,-Events-&-Methods)
-* [Referencing private, internal, protected, readonly via Reflection](https://github.com/risk-of-thunder/R2Wiki/wiki/Referencing-private,-internal,-protected,-readonly-via-Reflection)
+* [Reflection: how to access private, internal, protected, and readonly](https://github.com/risk-of-thunder/R2Wiki/wiki/Referencing-private,-internal,-protected,-readonly-via-Reflection)
 * [Working with IL](https://github.com/risk-of-thunder/R2Wiki/wiki/Working-with-IL)
 * [Networking with Weaver - The Unity Way](https://github.com/risk-of-thunder/R2Wiki/wiki/Networking-with-Weaver---The-Unity-Way)
 * [Networking with MiniRPC](https://github.com/risk-of-thunder/R2Wiki/wiki/Networking-&-Multiplayer-mods-(MiniRPCLib))
 * [Importing AssetBundles & prefabs, Attaching components](https://github.com/risk-of-thunder/R2Wiki/wiki/Using-Scripts-with-Assetbundles)
+* [Debugging with DnSpy](https://github.com/risk-of-thunder/R2Wiki/wiki/Debugging-Your-Mods-With-dnSpy)
 * [(unwritten) UI & 2D relative coordinates(Crashaholic)]()
 
 ## References
