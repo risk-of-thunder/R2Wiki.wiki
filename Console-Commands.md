@@ -166,17 +166,16 @@ internal static bool TryParseBool(string input, out bool result)
     {
         return true;
     }
-    int val;
-    if(int.TryParse(input,out val))
+    if(int.TryParse(input,out int val))
     {
         result = val > 0 ? true : false;
         return true;
     }
     return false;
 }
+```
 * Float arguments. Some countries use a `,` instead of the American `.` (`1,5` versus `1.5`). Try and check if the argument was parsed correctly before inputting it raw into your code.
 
-```
 
 ## Naming convention
 
