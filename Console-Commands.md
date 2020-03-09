@@ -102,7 +102,7 @@ Do note at this point that this is fine when we are typing in expected values bu
 
 ## Error catchment
 
-There are reams of information on what to do with error catchment. I won't talk about that too much, just some basics on what I think is a good idea to do within a console command.
+There are reams of information on what to do with error catchment. This is a small dive into that.
 
 For more information a good place to start is [here](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/exceptions/)
 
@@ -174,13 +174,13 @@ internal static bool TryParseBool(string input, out bool result)
     }
     return false;
 }
-* Float arguments. Some countries use a `,` instead of the American `.`. Try and check if the argument was parsed correctly before inputting it raw into your code.
+* Float arguments. Some countries use a `,` instead of the American `.` (`1,5` versus `1.5`). Try and check if the argument was parsed correctly before inputting it raw into your code.
 
 ```
 
 ## Naming convention
 
-There is no agreed upon naming convention for console command names within the RoR2 modding community. The name of your command must be unique and make sense within the context of what the command is doing.
+There is no agreed upon naming convention for console command names within the Risk of Rain 2 modding community. The name of your command must be unique and make sense within the context of what the command is doing.
 
 A recommendation is to avoid conflicts is to use the initials of your mod, followed by an underscore followed by a descriptive name of the command.
 
