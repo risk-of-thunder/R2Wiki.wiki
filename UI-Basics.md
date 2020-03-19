@@ -12,9 +12,8 @@ Assuming you've setup your coding environment (if not, please follow [this guide
 
 ## From a glance...
 1. Hook onto `RoR2.HUD` (or any particular UI elements') `Awake` function and store the `HUD` root.
-1. Create a GameObject. Add a `RectTransform` component to it, and set `anchorMin`, `anchorMax`, `sizeDelta` and `anchoredPosition` accordingly.
+1. Create a GameObject. Add your new GameObject to the `HUD` root. Add a `RectTransform` component to it, and set `anchorMin`, `anchorMax`, `sizeDelta` and `anchoredPosition` accordingly.
 1. Add an `Image` component (load your sprite into `GetComponent<Image>().sprite`).
-1. Add your new GameObject to the `HUD` root.
 
 ## In-depth...
 ### Step 1
@@ -40,7 +39,7 @@ private void myFunc(On.RoR2.UI.HealthBar.orig_Awake orig, RoR2.UI.HealthBar self
 ```
 
 ### Step 2
-> Create a GameObject. Add a `RectTransform` component to it, and set `anchorMin`, `anchorMax`, `sizeDelta` and `anchoredPosition` accordingly.
+> Create a GameObject. Add your new GameObject to the `HUD` root. Add a `RectTransform` component to it, and set `anchorMin`, `anchorMax`, `sizeDelta` and `anchoredPosition` accordingly.
 
 **This step is really important**: it determines where the UI element is going to be and anchor it there. For now, understand this:
 - The anchor positions are ***normalized from 0 to 1***, and the bottom-left is `(0, 0)`, top-right is `(1, 1)`.
@@ -50,6 +49,7 @@ private void myFunc(On.RoR2.UI.HealthBar.orig_Awake orig, RoR2.UI.HealthBar self
 ```cs
 // I always keep it a habit to store the GameObject elsewhere
 GameObjectReference = new GameObject("GameObjectName");
+GameObjectReference.transform.SetParent(HUDroot.transform);
 GameObjectReference.AddComponent<RectTransform>();
 GameObjectReference.GetComponent<RectTransform>().anchorMin = Vector2.zero;
 GameObjectReference.GetComponent<RectTransform>().anchorMax = Vector2.one;
@@ -63,6 +63,10 @@ GameObjectReference.GetComponent<RectTransform>().anchoredPosition = Vector2.zer
 Creating `GameObject` with the name `GameObjectName`
 
 ![](https://cdn.discordapp.com/attachments/443014192899948545/690173620596768770/unknown.png)
+
+Adding it to the `HUD` root (typically a `Canvas`)
+
+![](https://cdn.discordapp.com/attachments/443014192899948545/690188956930932796/unknown.png)
 
 Adding a `RectTransform`
 
@@ -91,17 +95,6 @@ Adding a `Image` component
 Setting the sprite
 
 ![](https://cdn.discordapp.com/attachments/443014192899948545/690188096968327184/unknown.png)
-
-
-### Step 4
-> Add your new GameObject to the `HUD` root.
-
-
-```cs
-GameObjectReference.transform.SetParent(HUDroot.transform);
-```
-#### Unity Editor equivalent:
-![](https://cdn.discordapp.com/attachments/443014192899948545/690188956930932796/unknown.png)
 
 # Go further
 
