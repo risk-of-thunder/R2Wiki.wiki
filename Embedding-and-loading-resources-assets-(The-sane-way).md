@@ -49,7 +49,7 @@ This guide covers an alternative method to embedding resources in your plugin th
 
 4. Select Add Resource and choose existing file.
 
-https://github.com/Reinms/R2Wiki/blob/master/media/Embedding%20resources/Add%20resource%20options.PNG
+![](https://github.com/Reinms/R2Wiki/blob/master/media/Embedding%20resources/Add%20resource%20options.PNG)
 
 5. This opens a file explorer window, and it defaults to he properties folder, the file we dragged in should already be there. (Make sure, that you choose the appropriate file type here)
 
@@ -59,9 +59,128 @@ https://github.com/Reinms/R2Wiki/blob/master/media/Embedding%20resources/Add%20r
 7. It is a good idea to run a build on your project (even if it fails) at this point. That will force Visual Studio to generate the property that gives you access to your resource in script.
 
 # Using langage tokens
-- This gets its own section because it is very different from the others.
-- I am currently still working on an approach that is easy to use, and also automatically registers all defined tokens with a single function call.
-- I will update this once I have it working and tested.
+- The end result of this section will be that all strings defined in the resource strings that begin with `lang__` automatically get registered into the language tokens with a single function call.
+- There are two parts to this process: registering the strings, and generating compile time constants that can be used for the in game fields.
+
+## Registration
+- The easiest part. Simply call this function with no arguments.
+```cs
+static void RegisterLanguageTokens()
+{
+    // Point to the type we need and make sure it exists
+    Type type = typeof(Properties.Resources);
+    if( type == null ) throw new NullReferenceException( "Could not find the resources type" );
+
+    // Read all public, private, and internal static properties present in the resources class and loop through them.
+    PropertyInfo[] properties = type.GetProperties(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static );
+    for( Int32 i = 0; i < properties.Length; ++i )
+    {
+        var prop = properties[i];
+        // If it isn't a string property, skip it.
+        if( prop.PropertyType != typeof( String ) ) continue;
+
+        // If it is unnamed, or does not start with the proper text, skip it.
+        var propName = prop.Name;
+        if( String.IsNullOrEmpty( propName ) || !propName.StartsWith( "lang__" ) ) continue;
+
+        // Chop the starting marker off to get us the actual token, if it is empty after the chop skip it.
+        var langKey = propName.Substring(6);
+        if( String.IsNullOrEmpty( langKey ) ) continue;
+
+        // Get the value returned by calling that property, (it is static, so we give it null for the instance)
+        var langValue = (String)prop.GetValue(null);
+
+        // Use AssetPlus to register the token and the value to the language dictionary
+        R2API.AssetPlus.Languages.AddToken( langKey, langValue );
+    }
+}
+
+```
+
+## Generating the constants
+- To make sure autocomplete works on language tokens, we need to have a class that stores all of them as constant values. While you could do it by hand, that sounds like work. Luckily, we have a cool thing called TextTemplates.
+
+### What is a text template?
+- A text template is a form of automatically generated code, just like the Resources class we are using.
+- Using a text template, you are able to write code that writes more code for you.
+- What that means is, we could write a for loop that goes over a bunch of things and generates a line of code in its output file for every thing it goes over. Just 10 or so lines in a text template could save us the time of writing hundreds or thousands of lines.
+- They can get fairly tricky to write very quickly, but lucky for you I did all of that for you. If you are interested in learning more about them, give it a google search and see what you find.
+
+### Setting things up
+1. Navigate to your project in visual studio.
+2. Right click and go over to the add menu.
+3. Select New Item.
+4. Locate Text Template on the list (near the bottom)
+5. Click add.
+6. Find and open the new file created named "TextTemplate1.tt"
+7. Inside you will see a whole lot of weirdly formatted text. Just delete it all.
+8. Copy the code from the next section into that file and save.
+9. Rename "TextTemplate1.tt" to something more useful like "AutomaticTokens.tt"
+10. Right click on the .tt file and hit the "Run Custom Tool" button.
+11. You will need to hit that button whenever you add new tokens to your mod, yes not perfect, but it is better than typing it all out by hand.
+12. Proceed on to the next section named "Working with Language Tokens"
+
+### The code for the Text Template
+- Explaining how this works is well beyond the scope of this guide, so just copypaste it. If you really want to learn try google, or you could ask on discord.
+- I don't suggest playing with any of the spacing here, it is all intentionally the way it is to make sure the output class is formatted in a readable way.
+```cs
+<#@ template debug="true" hostspecific="true" language="C#" #>
+<#@ assembly name="System.Core" #>
+<#@ assembly name="System.Xml" #>
+<#@ import namespace="System.Xml" #>
+<#@ import namespace="System.IO" #>
+<#@ import namespace="System.Text" #>
+<#@ import namespace="System.Text.RegularExpressions" #>
+<#@ output extension=".cs" #>
+using System;
+
+namespace Properties
+{
+	public static class Tokens
+	{
+	<#
+		var regex = new Regex( @"static string lang__([a-zA-Z_0-9]*)", RegexOptions.Compiled );
+		var text = this.Host.ResolvePath("Properties\\Resources.Designer.cs");
+		var lines = File.ReadAllLines( text );
+		foreach( var line in lines )
+		{
+			var match = regex.Match( line );
+			if( match.Success )
+			{
+				Write( String.Format("\tpublic const String {0} = \"{0}\";\n\t", match.Groups[1].Value ) );
+			}
+		}
+
+	#>
+}
+}
+
+```
+
+## Working with language tokens
+1. Once you have finished the setup, you are done with the hard part. Open up the resources view (Double click "Resources.resx")
+2. In the upper left corner there is a dropdown that allows you to select the type of resource you are viewing. Select Strings on that list.
+3. Inside the window you have three columns: Name, Value, and Comment.
+- Comment is just there for you. You can write whatever you want to in there and there is no impact on code.
+- Name is the name you will enter to access the value in code. (You should have 'lang__' in front of whatever name you want it to be if you want the automatic stuff to work, you can also store other strings here that don't go to languages and access them through the Properties.Resources class.
+- Value is the string that is returned.
+7. Just enter your tokens into Name and the values into Value. Here is an example setup: 
+
+![](https://github.com/Reinms/R2Wiki/blob/master/media/Embedding%20resources/Capture.PNG)
+
+8. Once you've entered all your tokens and values, return to the "AutomaticTokens.tt" and hit Run custom tool.
+9. Hit the drop down to the left of the file to view the class it generated. If all went well it should look something like this:
+
+![](https://github.com/Reinms/R2Wiki/blob/master/media/Embedding%20resources/ExampleOutput.PNG)
+
+10. You are now done. See below for a quick code example for assigning the tokens in your code.
+
+```cs
+CharacterBody myCharacterBody = myCharacter.GetComponent<CharacterBody>();
+myCharacterBody.baseNameToken = Properties.Tokens.TOKEN_NAME_HERE;
+```
+
+
 
 # Loading Resources
 - Different types of resources will be loaded differently, so see the section for the type you want to load.
