@@ -88,15 +88,15 @@ static AssetBundle LoadAssetBundleResourcesProvider( String prefix, Byte[] resou
 {
 	//Check to make sure that the byte array supplied is not null, and throw an appropriate exception if they are.
     if( resourceBytes == null ) throw new ArgumentNullException( nameof( resourceBytes ) );
-	if( String.IsNullOrEmpty( prefix ) || !prefix.StartsWith( "@" ) ) throw new ArgumentException( "Invalid prefix format", nameof( prefix ) );
+    if( String.IsNullOrEmpty( prefix ) || !prefix.StartsWith( "@" ) ) throw new ArgumentException( "Invalid prefix format", nameof( prefix ) );
 
     //Actually load the bundle with a Unity function.
     var bundle = AssetBundle.LoadFromMemory(resourceBytes);
-	if( bundle == null ) throw new NullReferenceException( String.Format( "{0} did not resolve to an assetbundle.", nameof( resourceBytes ) ) );
+    if( bundle == null ) throw new NullReferenceException( String.Format( "{0} did not resolve to an assetbundle.", nameof( resourceBytes ) ) );
 	
-	// Create and register the provider.
-	var provider = new AssetBundleResourcesProvicer( prefix, bundle );
-	ResourcesAPI.AddProvider( provider );
+    // Create and register the provider.
+    var provider = new AssetBundleResourcesProvicer( prefix, bundle );
+    ResourcesAPI.AddProvider( provider );
 	
 	return bundle;
 }
@@ -118,14 +118,14 @@ Texture2D myTexture = Tools.LoadTexture2D( Properties.Resources.ASSETNAME );
 // The function code
 static Texture2D LoadTexture2D( Byte[] resourceBytes )
 {
-	//Check to make sure that the byte array supplied is not null, and throw an appropriate exception if they are.
+    //Check to make sure that the byte array supplied is not null, and throw an appropriate exception if they are.
     if( resourceBytes == null ) throw new ArgumentNullException( nameof( resourceBytes ) );
 	
-	//Create a temporary texture, then load the texture onto it.
-	var tempTex = new Texture2D( 128, 128, TextureFormat.RGBAFloat, false );
-	tempTex.LoadImage( resourceBytes, false );
+    //Create a temporary texture, then load the texture onto it.
+    var tempTex = new Texture2D( 128, 128, TextureFormat.RGBAFloat, false );
+    tempTex.LoadImage( resourceBytes, false );
 	
-	return tempTex;
+    return tempTex;
 }
 
 ```
@@ -144,11 +144,11 @@ UInt32 unloadingID = Tools.LoadSoundBank( Properties.Resources.ASSETNAME );
 // The function code
 static UInt32 LoadSoundBank( Byte[] resourceBytes )
 {
-	//Check to make sure that the byte array supplied is not null, and throw an appropriate exception if they are.
+    //Check to make sure that the byte array supplied is not null, and throw an appropriate exception if they are.
     if( resourceBytes == null ) throw new ArgumentNullException( nameof( resourceBytes ) );
 	
-	//Register the soundbank and return the ID
-	return R2API.AssetPlus.SoundBanks.Add( resourceBytes );
+    //Register the soundbank and return the ID
+    return R2API.AssetPlus.SoundBanks.Add( resourceBytes );
 }
 
 ```
