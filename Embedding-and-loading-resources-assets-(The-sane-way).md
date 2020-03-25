@@ -17,17 +17,44 @@ This guide covers an alternative method to embedding resources in your plugin th
 ## Initial setup
 
 1. Locate your project in visual studio solution explorer.
+
+![](https://github.com/Reinms/R2Wiki/blob/master/media/Embedding%20resources/Locate%20Project.PNG)
+
 2. Right click the project and select properties at the bottom.
+
+![](https://github.com/Reinms/R2Wiki/blob/master/media/Embedding%20resources/Select%20Properties.PNG)
+
 3. On the sidebar select Resources
+
+![](https://github.com/Reinms/R2Wiki/blob/master/media/Embedding%20resources/Select%20resources.PNG)
+
 4. Click the message in the center of the screen that says "Click here to create one."
+
+![](https://github.com/Reinms/R2Wiki/blob/master/media/Embedding%20resources/ClickThereToCreate.PNG)
+
 
 ## Adding a new resource
 
 1. Open file explorer and locate the file you would like to add.
+
+![](https://github.com/Reinms/R2Wiki/blob/master/media/Embedding%20resources/Locate%20in%20file%20explorer.PNG)
+
 2. Drag the file onto properties in your project.
+
+![](https://github.com/Reinms/R2Wiki/blob/master/media/Embedding%20resources/Drag%20file%20onto%20properties%20in%20your%20project.PNG)
+
 3. Return to the resources window (You can double click here to open it immediately)
+
+![](https://github.com/Reinms/R2Wiki/blob/master/media/Embedding%20resources/Click%20here%20to%20open%20fast.PNG)
+
 4. Select Add Resource and choose existing file.
+
+https://github.com/Reinms/R2Wiki/blob/master/media/Embedding%20resources/Add%20resource%20options.PNG
+
 5. This opens a file explorer window, and it defaults to he properties folder, the file we dragged in should already be there. (Make sure, that you choose the appropriate file type here)
+
+![](https://github.com/Reinms/R2Wiki/blob/master/media/Embedding%20resources/Select%20the%20resource.PNG)
+
 6. Select your resource and click open. That is it. Your resource is now embedded.
 7. It is a good idea to run a build on your project (even if it fails) at this point. That will force Visual Studio to generate the property that gives you access to your resource in script.
 
