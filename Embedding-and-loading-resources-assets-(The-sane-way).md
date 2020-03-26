@@ -134,23 +134,33 @@ static void RegisterLanguageTokens()
 <#@ output extension=".cs" #>
 using System;
 
-namespace Properties
+<#
+var namespaceRegex = new Regex( @"namespace ([a-zA-Z_\.0-9]*)", RegexOptions.Compiled );
+var propertyRegex = new Regex( @"static string lang__([a-zA-Z_0-9]*)", RegexOptions.Compiled );
+var text = this.Host.ResolvePath("Properties\\Resources.Designer.cs");
+var lines = File.ReadAllLines( text );
+foreach( var line in lines )
+{
+	var match = namespaceRegex.Match( line );
+	if( match.Success )
+	{
+		Write( String.Format( "namespace {0}\n", match.Groups[1].Value ) );
+		break;
+	}
+}
+#>
 {
 	public static class Tokens
 	{
 	<#
-		var regex = new Regex( @"static string lang__([a-zA-Z_0-9]*)", RegexOptions.Compiled );
-		var text = this.Host.ResolvePath("Properties\\Resources.Designer.cs");
-		var lines = File.ReadAllLines( text );
 		foreach( var line in lines )
 		{
-			var match = regex.Match( line );
+			var match = propertyRegex.Match( line );
 			if( match.Success )
 			{
 				Write( String.Format("\tpublic const String {0} = \"{0}\";\n\t", match.Groups[1].Value ) );
 			}
 		}
-
 	#>
 }
 }
@@ -393,13 +403,36 @@ using System.Reflection;
 using R2API;
 using UnityEngine;
 
-namespace Properties
+namespace [YourModsMainNamespace].Properties
 {
     /// <summary>
     /// A helper class for loading embedded resources into the game.
     /// </summary>
     public static class Tools
     {
+                /// <summary>
+        /// Call this to automatically register all the language tokens in your string resources through assetplus
+        /// </summary>
+        /// <param name="logToConsoleOnRegistration">Should the registered tokens be logged to console?</param>
+        public static void RegisterLanguageTokens()
+        {
+            Type type = typeof(Properties.Resources);
+            if( type == null ) throw new NullReferenceException( "Could not find the resources type" );
+
+            PropertyInfo[] properties = type.GetProperties(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static );
+            for( Int32 i = 0; i < properties.Length; ++i )
+            {
+                var prop = properties[i];
+                if( prop.PropertyType != typeof( String ) ) continue;
+                var propName = prop.Name;
+                if( String.IsNullOrEmpty( propName ) || !propName.StartsWith( "lang__" ) ) continue;
+                var langKey = propName.Substring(6);
+                if( String.IsNullOrEmpty( langKey ) ) continue;
+                var langValue = (String)prop.GetValue(null);
+                R2API.AssetPlus.Languages.AddToken( langKey, langValue );
+            }
+        }
+
         /// <summary>
         /// Loads an embedded asset bundle
         /// </summary>
