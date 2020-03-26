@@ -33,6 +33,7 @@ Please check the sidebar for available pages!
 * [Working with IL](https://github.com/risk-of-thunder/R2Wiki/wiki/Working-with-IL)
 * [Networking with Weaver - The Unity Way](https://github.com/risk-of-thunder/R2Wiki/wiki/Networking-with-Weaver---The-Unity-Way)
 * [Networking with MiniRPC](https://github.com/risk-of-thunder/R2Wiki/wiki/Networking-&-Multiplayer-mods-(MiniRPCLib))
+* [Embedding your resources for use in game](https://github.com/risk-of-thunder/R2Wiki/wiki/Embedding-and-loading-resources-(The-sane-way))
 * [Importing AssetBundles & prefabs, Attaching components](https://github.com/risk-of-thunder/R2Wiki/wiki/Using-Scripts-with-Assetbundles)
 * [Debugging with DnSpy](https://github.com/risk-of-thunder/R2Wiki/wiki/Debugging-Your-Mods-With-dnSpy)
 * [Adding UI elements to your mod](https://github.com/risk-of-thunder/R2Wiki/wiki/UI-Basics)
