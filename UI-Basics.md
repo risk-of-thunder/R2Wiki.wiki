@@ -38,6 +38,14 @@ private void myFunc(On.RoR2.UI.HealthBar.orig_Awake orig, RoR2.UI.HealthBar self
 }
 ```
 
+Don't forget to unhook `OnDestroy`!
+```cs
+private void OnDestroy()
+{
+    On.RoR2.UI.HealthBar.Awake -= myFunc;
+}
+```
+
 ### Step 2
 > Create a GameObject. Add your new GameObject to the `HUD` root. Add a `RectTransform` component to it, and set `anchorMin`, `anchorMax`, `sizeDelta` and `anchoredPosition` accordingly.
 
