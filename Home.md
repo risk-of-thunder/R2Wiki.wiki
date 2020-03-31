@@ -15,7 +15,7 @@ Please check the sidebar for available pages!
 * [Create your first mod](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod) - build your first mod.
 * [Using R2API's Submodules](https://github.com/risk-of-thunder/R2Wiki/wiki/Using-R2API's-Submodules) (or how to solve: "API isn't loaded")
 * [Tooling](https://github.com/risk-of-thunder/R2Wiki/wiki/Tooling) - Find out what people are using
-* [Viewing the game's code with DnSpy](https://github.com/risk-of-thunder/R2Wiki/wiki/Code-Analysis-with-DnSpy)
+* [Viewing the game's code with dnSpy](https://github.com/risk-of-thunder/R2Wiki/wiki/Code-Analysis-with-dnSpy)
 
 ## Modding RoR2 In-Depth Tutorial
 
@@ -35,7 +35,7 @@ Please check the sidebar for available pages!
 * [Networking with MiniRPC](https://github.com/risk-of-thunder/R2Wiki/wiki/Networking-&-Multiplayer-mods-(MiniRPCLib))
 * [Embedding your resources for use in game](https://github.com/risk-of-thunder/R2Wiki/wiki/Embedding-and-loading-resources-(The-sane-way))
 * [Importing AssetBundles & prefabs, Attaching components](https://github.com/risk-of-thunder/R2Wiki/wiki/Using-Scripts-with-Assetbundles)
-* [Debugging with DnSpy](https://github.com/risk-of-thunder/R2Wiki/wiki/Debugging-Your-Mods-With-dnSpy)
+* [Debugging with dnSpy](https://github.com/risk-of-thunder/R2Wiki/wiki/Debugging-Your-Mods-With-dnSpy)
 * [Adding UI elements to your mod](https://github.com/risk-of-thunder/R2Wiki/wiki/UI-Basics)
 
 ## References
