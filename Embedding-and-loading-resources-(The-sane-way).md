@@ -89,6 +89,9 @@ static void RegisterLanguageTokens()
 
         // Get the value returned by calling that property, (it is static, so we give it null for the instance)
         var langValue = (String)prop.GetValue(null);
+        
+        // Replace all instances of a literal \n with Environment.NewLine
+        langValue = langValue.Replace( @"\n", Environment.NewLine );
 
         // Use AssetPlus to register the token and the value to the language dictionary
         R2API.AssetPlus.Languages.AddToken( langKey, langValue );
@@ -188,6 +191,7 @@ foreach( var line in lines )
 ![](https://github.com/Reinms/R2Wiki/blob/master/media/Embedding%20resources/ExampleOutput.PNG)
 
 10. You are now done. See below for a quick code example for assigning the tokens in your code.
+11. Note that there is no ability to use the newline or other special characters in the value section. I have added some code to the registration that manually replaces any instances of \n with Environment.NewLine.
 
 ```cs
 CharacterBody myCharacterBody = myCharacter.GetComponent<CharacterBody>();
@@ -417,7 +421,6 @@ namespace [YourModsMainNamespace].Properties
                 /// <summary>
         /// Call this to automatically register all the language tokens in your string resources through assetplus
         /// </summary>
-        /// <param name="logToConsoleOnRegistration">Should the registered tokens be logged to console?</param>
         public static void RegisterLanguageTokens()
         {
             Type type = typeof(Properties.Resources);
@@ -433,6 +436,7 @@ namespace [YourModsMainNamespace].Properties
                 var langKey = propName.Substring(6);
                 if( String.IsNullOrEmpty( langKey ) ) continue;
                 var langValue = (String)prop.GetValue(null);
+                langValue = langValue.Replace( @"\n", Environment.NewLine );
                 R2API.AssetPlus.Languages.AddToken( langKey, langValue );
             }
         }
