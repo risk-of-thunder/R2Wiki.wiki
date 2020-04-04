@@ -11,7 +11,7 @@
 ## Step 1 : Setting up your file
 
 Using Visual Studio, create a new project.
-It will be a Visual C# Class Library (.NET Standard)
+It will be a C# Class Library (.NET Standard)
 
 ## Step 2 : Beginning Code
 
