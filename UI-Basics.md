@@ -21,7 +21,7 @@ Assuming you've setup your coding environment (if not, please follow [this guide
 
 Let's say I'm creating a mod for the health bar: I want to hook onto the health bar component's `Awake` function.
 ```cs
-private GameObject HUDroot = null;
+private Transform HUDroot = null;
 
 private void Awake()
 {
@@ -57,7 +57,7 @@ private void OnDestroy()
 ```cs
 // I always keep it a habit to store the GameObject elsewhere
 GameObjectReference = new GameObject("GameObjectName");
-GameObjectReference.transform.SetParent(HUDroot.transform);
+GameObjectReference.transform.SetParent(HUDroot);
 GameObjectReference.AddComponent<RectTransform>();
 GameObjectReference.GetComponent<RectTransform>().anchorMin = Vector2.zero;
 GameObjectReference.GetComponent<RectTransform>().anchorMax = Vector2.one;
