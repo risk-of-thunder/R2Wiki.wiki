@@ -1,182 +1,5 @@
-{| class="wikitable"
-|+ Equipment
-! Index
-! Code Name
-! Real Name
-! Tier
-|-
-
-| 00
-| CommandMissile
-| Disposable Missile Launcher
-| Normal
-|-
-| 01
-| Saw
-| Saw
-| Normal
-|-
-| 02
-| Fruit
-| Foreign Fruit
-| Normal
-|-
-| 03
-| Meteor
-| Glowing Meteorite
-| Lunar
-|-
-| 04
-| SoulJar
-| Jar of Souls
-| Normal
-|-
-| 05
-| AffixRed
-| Ifrit's Distinction
-| Normal
-|-
-| 06
-| AffixBlue
-| Silence Between Two Strikes
-| Normal
-|-
-| 07
-| AffixYellow
-|
-| Normal
-|-
-| 08
-| AffixGold
-| Coven of Gold
-| Normal
-|-
-| 09
-| AffixWhite
-| Her Biting Embrace
-| Normal
-|-
-| 10
-| AffixPoison
-| N'kuhana's Retort
-| Normal
-|-
-| 11
-| Blackhole
-| Primordial Cube
-| Normal
-|-
-| 12
-| GhostGun
-| Reaper's Remorse
-| Normal
-|-
-| 13
-| CritOnUse
-| Ocular HUD
-| Normal
-|-
-| 14
-| DroneBackup
-| The Back-up
-| Normal
-|-
-| 15
-| OrbitalLaser
-| EQUIPMENT_ORBITALLASER_NAME
-| Normal
-|-
-| 16
-| BFG
-| Preon Accumulator
-| Normal
-|-
-| 17
-| Enigma
-| EQUIPMENT_ENIGMA_NAME
-| Normal
-|-
-| 18
-| Jetpack
-| Milky Chrysalis
-| Normal
-|-
-| 19
-| Lightning
-| Royal Capacitor
-| Normal
-|-
-| 20
-| GoldGat
-| The Crowdfunder
-| Normal
-|-
-| 21
-| PassiveHealing
-| Gnarled Woodsprite
-| Normal
-|-
-| 22
-| LunarPotion
-| EQUIPMENT_LUNARPOTION_NAME
-| Normal
-|-
-| 23
-| BurnNearby
-| Helfire Tincture
-| Lunar
-|-
-| 24
-| SoulCorruptor
-| EQUIPMENT_SOULCORRUPTOR_NAME
-| Normal
-|-
-| 25
-| Scanner
-| Radar Scanner
-| Normal
-|-
-| 26
-| CrippleWard
-| Effigy of Grief
-| Lunar
-|-
-| 27
-| Gateway
-| Eccentric Vase
-| Normal
-|-
-| 28
-| Tonic
-| Spinel Tonic
-| Lunar
-|-
-| 29
-| QuestVolatileBattery
-| Fuel Array
-| Normal
-|-
-| 30
-| Cleanse
-| Blast Shower
-| Normal
-|-
-| 31
-| FireBallDash
-| Volcanic Egg
-| Normal
-|-
-| 32
-| AffixHaunted
-| Spectral Circlet
-| Normal
-|-
-| 33
-| GainArmor
-| Jade Elephant
-| Normal
-|-
-|}
+To update this page, here is a script that automate the whole process :
+https://gist.github.com/xiaoxiao921/2e4c0546c54baade2631d243b46a71ba
 
 {| class="wikitable"
 |+ Items
@@ -187,71 +10,70 @@
 ! Tags
 |-
 
-| 00
+| 0
 | Syringe
 | Soldier's Syringe
 | White
 | Damage
 |-
-| 01
+| 1
 | Bear
 | Tougher Times
 | White
 | Utility
 |-
-| 02
+| 2
 | Behemoth
 | Brilliant Behemoth
 | Red
 | Damage
 |-
-| 03
+| 3
 | Missile
-| ATG Missile Mk. 1
+| AtG Missile Mk. 1
 | Green
 | Damage
 |-
-| 04
+| 4
 | ExplodeOnDeath
 | Will-o'-the-wisp
 | Green
-| Damage
+| Damage, OnKillEffect
 |-
-| 05
+| 5
 | Dagger
 | Ceremonial Dagger
 | Red
-| Damage
+| Damage, OnKillEffect, AIBlacklist
 |-
-| 06
+| 6
 | Tooth
 | Monster Tooth
 | White
-| Healing
+| Healing, OnKillEffect
 |-
-| 07
+| 7
 | CritGlasses
 | Lens-Maker's Glasses
 | White
 | Damage
 |-
-| 08
+| 8
 | Hoof
 | Paul's Goat Hoof
 | White
 | Utility
 |-
-| 09
+| 9
 | Feather
 | Hopoo Feather
 | Green
-| Utility
+| Utility, AIBlacklist
 |-
 | 10
 | AACannon
-| AA Cannon
+| ITEM_AACANNON_NAME
 | No Tier
-|
 |-
 | 11
 | ChainLightning
@@ -261,7 +83,7 @@
 |-
 | 12
 | PlasmaCore
-| Plasma Core
+| ITEM_PLASMACORE_NAME
 | No Tier
 | Damage
 |-
@@ -275,19 +97,19 @@
 | Icicle
 | Frost Relic
 | Red
-| Damage
+| Damage, OnKillEffect
 |-
 | 15
 | GhostOnKill
 | Happiest Mask
 | Red
-| Utility, Damage
+| Utility, Damage, OnKillEffect
 |-
 | 16
 | Mushroom
 | Bustling Fungus
 | White
-| Healing
+| Healing, AIBlacklist
 |-
 | 17
 | Crowbar
@@ -323,7 +145,7 @@
 | FallBoots
 | H3AD-5T v2
 | Red
-| Utility, Damage
+| Utility, Damage, AIBlacklist
 |-
 | 23
 | CooldownOnCrit
@@ -335,7 +157,7 @@
 | WardOnLevel
 | Warbanner
 | White
-| Utility, Damage
+| Utility, AIBlacklist
 |-
 | 25
 | Phasing
@@ -359,7 +181,7 @@
 | TempestOnKill
 | ITEM_TEMPESTONKILL_NAME
 | No Tier
-| Utility
+| Utility, OnKillEffect
 |-
 | 29
 | PersonalShield
@@ -371,7 +193,7 @@
 | EquipmentMagazine
 | Fuel Cell
 | Green
-| Utility
+| Utility, EquipmentRelated
 |-
 | 31
 | NovaOnHeal
@@ -389,13 +211,13 @@
 | Infusion
 | Infusion
 | Green
-| Utility, Healing
+| Utility, Healing, OnKillEffect
 |-
 | 34
 | WarCryOnCombat
-|
+| ITEM_WARCRYONCOMBAT_NAME
 | No Tier
-|
+| Damage
 |-
 | 35
 | Clover
@@ -413,7 +235,7 @@
 | Bandolier
 | Bandolier
 | Green
-| Utility
+| Utility, OnKillEffect
 |-
 | 38
 | BounceNearby
@@ -425,7 +247,7 @@
 | IgniteOnKill
 | Gasoline
 | White
-| Damage
+| Damage, OnKillEffect
 |-
 | 40
 | PlantOnHit
@@ -437,13 +259,13 @@
 | StunChanceOnHit
 | Stun Grenade
 | White
-| Utility
+| Utility, AIBlacklist
 |-
 | 42
 | Firework
 | Bundle of Fireworks
 | White
-| Damage
+| Damage, AIBlacklist
 |-
 | 43
 | LunarDagger
@@ -461,13 +283,12 @@
 | MageAttunement
 | ITEM_MAGEATTUNEMENT_NAME
 | No Tier
-|
 |-
 | 46
 | WarCryOnMultiKill
 | Berzerker's Pauldron
 | Green
-| Damage
+| Damage, OnKillEffect
 |-
 | 47
 | BoostHp
@@ -497,7 +318,7 @@
 | Talisman
 | Soulbound Catalyst
 | Red
-| Utility
+| Utility, OnKillEffect, EquipmentRelated
 |-
 | 52
 | Knurl
@@ -533,7 +354,7 @@
 | SprintBonus
 | Energy Drink
 | White
-| Utility
+| Utility, SprintRelated
 |-
 | 58
 | SecondarySkillMagazine
@@ -551,19 +372,19 @@
 | TreasureCache
 | Rusted Key
 | White
-| Utility
+| Utility, AIBlacklist
 |-
 | 61
 | BossDamageBonus
 | Armor-Piercing Rounds
 | White
-| Damage
+| Damage, AIBlacklist
 |-
 | 62
 | SprintArmor
 | Rose Buckler
 | Green
-| Utility
+| Utility, SprintRelated
 |-
 | 63
 | IceRing
@@ -605,13 +426,13 @@
 | HeadHunter
 | Wake of Vultures
 | Red
-| Utility, Damage
+| Utility, Damage, AIBlacklist, OnKillEffect
 |-
 | 70
 | KillEliteFrenzy
 | Brainstalks
 | Red
-| Utility
+| Utility, AIBlacklist, OnKillEffect
 |-
 | 71
 | RepeatHeal
@@ -623,19 +444,17 @@
 | Ghost
 | ITEM_GHOST_NAME
 | No Tier
-|
 |-
 | 73
 | HealthDecay
 | ITEM_HEALTHDECAY_NAME
 | No Tier
-|
 |-
 | 74
 | AutoCastEquipment
 | Gesture of the Drowned
 | Lunar
-| Utility
+| Utility, EquipmentRelated
 |-
 | 75
 | IncreaseHealing
@@ -647,25 +466,24 @@
 | JumpBoost
 | Wax Quail
 | Green
-| Utility
+| Utility, SprintRelated
 |-
 | 77
 | DrizzlePlayerHelper
 | ITEM_DRIZZLEPLAYERHELPER_NAME
 | No Tier
-|
 |-
 | 78
 | ExecuteLowHealthElite
 | Old Guillotine
-| White
-| Damage
+| Green
+| Damage, AIBlacklist
 |-
 | 79
 | EnergizedOnEquipmentUse
 | War Horn
 | Green
-| Damage
+| Damage, EquipmentRelated
 |-
 | 80
 | BarrierOnOverHeal
@@ -677,25 +495,25 @@
 | TonicAffliction
 | Tonic Affliction
 | No Tier
-| Utility
+| Cleansable
 |-
 | 82
 | TitanGoldDuringTP
 | Halcyon Seed
 | Boss
-| Utility
+| Utility, WorldUnique
 |-
 | 83
 | SprintWisp
 | Little Disciple
 | Boss
-| Damage
+| Damage, SprintRelated
 |-
 | 84
 | BarrierOnKill
 | Topaz Brooch
 | White
-| Utility, Healing
+| Utility, Healing, OnKillEffect
 |-
 | 85
 | ArmorReductionOnHit
@@ -707,7 +525,7 @@
 | TPHealingNova
 | Lepton Daisy
 | Green
-| Healing
+| Healing, AIBlacklist
 |-
 | 87
 | NearbyDamageBonus
@@ -725,7 +543,6 @@
 | MonsoonPlayerHelper
 | ITEM_MONSOONPLAYERHELPER_NAME
 | No Tier
-|
 |-
 | 90
 | Thorns
@@ -779,5 +596,247 @@
 | LunarTrinket
 | Beads of Fealty
 | Lunar
+|-
+| 99
+| InvadingDoppelganger
+| ITEM_INVADINGDOPPELGANGER_NAME
+| No Tier
+|-
+| 100
+| CutHp
+| ITEM_CUTHP_NAME
+| No Tier
+|-
+| 101
+| ArtifactKey
+| Artifact Key
+| Boss
+| WorldUnique
+|-
+| 102
+| ArmorPlate
+| Repulsion Armor Plate
+| White
+| Utility
+|-
+| 103
+| Squid
+| Squid Polyp
+| Green
+| Damage, AIBlacklist
+|-
+| 104
+| DeathMark
+| Death Mark
+| Green
+| Damage
+|-
+| 105
+| Plant
+| Interstellar Desk Plant
+| Red
+| Healing
+|-
+| 106
+| Incubator
+| Ancestral Incubator
+| No Tier
+| Utility, OnKillEffect
+|-
+| 107
+| FocusConvergence
+| Focused Convergence
+| Lunar
+| Utility, AIBlacklist
+|-
+| 108
+| BoostAttackSpeed
+| ITEM_BOOSTATTACKSPEED_NAME
+| No Tier
+| Damage
+|
+|}
+
+{| class="wikitable"
+|+ Equipment! Index
+! Code Name
+! Real Name
+! Tier
+|-
+
+| 0
+| CommandMissile
+| Disposable Missile Launcher
+| Normal
+|-
+| 1
+| Fruit
+| Foreign Fruit
+| Normal
+|-
+| 2
+| Meteor
+| Glowing Meteorite
+| Lunar
+|-
+| 3
+| SoulJar
+| Jar of Souls
+| Normal
+|-
+| 4
+| AffixRed
+| Ifrit's Distinction
+| Normal
+|-
+| 5
+| AffixBlue
+| Silence Between Two Strikes
+| Normal
+|-
+| 6
+| AffixYellow
+|
+| Normal
+|-
+| 7
+| AffixGold
+| Coven of Gold
+| Normal
+|-
+| 8
+| AffixWhite
+| Her Biting Embrace
+| Normal
+|-
+| 9
+| AffixPoison
+| N'kuhana's Retort
+| Normal
+|-
+| 10
+| Blackhole
+| Primordial Cube
+| Normal
+|-
+| 11
+| GhostGun
+| Reaper's Remorse
+| Normal
+|-
+| 12
+| CritOnUse
+| Ocular HUD
+| Normal
+|-
+| 13
+| DroneBackup
+| The Back-up
+| Normal
+|-
+| 14
+| OrbitalLaser
+| EQUIPMENT_ORBITALLASER_NAME
+| Normal
+|-
+| 15
+| BFG
+| Preon Accumulator
+| Normal
+|-
+| 16
+| Enigma
+| EQUIPMENT_ENIGMA_NAME
+| Normal
+|-
+| 17
+| Jetpack
+| Milky Chrysalis
+| Normal
+|-
+| 18
+| Lightning
+| Royal Capacitor
+| Normal
+|-
+| 19
+| GoldGat
+| The Crowdfunder
+| Normal
+|-
+| 20
+| PassiveHealing
+| Gnarled Woodsprite
+| Normal
+|-
+| 21
+| LunarPotion
+| EQUIPMENT_LUNARPOTION_NAME
+| Normal
+|-
+| 22
+| BurnNearby
+| Helfire Tincture
+| Lunar
+|-
+| 23
+| SoulCorruptor
+| EQUIPMENT_SOULCORRUPTOR_NAME
+| Normal
+|-
+| 24
+| Scanner
+| Radar Scanner
+| Normal
+|-
+| 25
+| CrippleWard
+| Effigy of Grief
+| Lunar
+|-
+| 26
+| Gateway
+| Eccentric Vase
+| Normal
+|-
+| 27
+| Tonic
+| Spinel Tonic
+| Lunar
+|-
+| 28
+| QuestVolatileBattery
+| Fuel Array
+| Normal
+|-
+| 29
+| Cleanse
+| Blast Shower
+| Normal
+|-
+| 30
+| FireBallDash
+| Volcanic Egg
+| Normal
+|-
+| 31
+| AffixHaunted
+| Spectral Circlet
+| Normal
+|-
+| 32
+| GainArmor
+| Jade Elephant
+| Normal
+|-
+| 33
+| Saw
+| Sawmerang
+| Normal
+|-
+| 34
+| Recycle
+| Recycler
+| Normal
 |
 |}
