@@ -54,7 +54,7 @@ public class BuffDef
 
 `name`, `iconPath` and `buffColor` are compulsary when creating a BuffDef for your buff to work. The rest can be ignored if you do not want to specifically set them.
 
-Once the method is called, an **`BuffIndex`** will be returned by **ItemAPI** for you to use on your elsewhere in your plugin code.
+Once the method is called a **`BuffIndex`** will be returned by **ItemAPI** for you to use on your elsewhere in your plugin code.
 
 ```csharp
 MyCustomBuffIndex = ItemAPI.Add(buffIndex);
@@ -62,23 +62,24 @@ MyCustomBuffIndex = ItemAPI.Add(buffIndex);
 
 ## Using the buff
 
-There are two things you need to use the buff in real game. 1) add the buff to a character, 2) write logic that changes behaviour based on presence of the buff
+There are two things you need to use the buff in real game. 1) add the buff to a character, 2) write logic that changes behaviour based on presence of the buff.  
 
-#### Adding the buff
+#### Adding the buff  
 
-You need to decide how you want to apply your buff. Triggers could be anything you like: upon leveling up, upon interacting with a teleporter or chest, upon killing an enemy, whatever. So long as you can access the `CharacterBody` of the character you wish to give buff, if you can think of it you can use it as a trigger.
+You need to decide how you want to apply your buff. Triggers could be anything you like: upon levelling up, upon interacting with a teleporter or a chest, upon killing an enemy, whatever. So long as you can access the `CharacterBody` of the character you wish to give buff, if you can think of it you can use it as a trigger.  
 
-So create a hook in location you wish to trigger your buff and then call one of two methods on the `CharacterBody`
+So create a hook in location you wish to trigger your buff and then call one of two methods on the `CharacterBody` using the custom buff index we already created above:  
 
-Using the custom buff index we already created above you add the buff using `charBody.AddBuff(MyCustomBuffIndex)`
-or if you want your buff to expire `charBody.AddTimedBuff(MyCustomBuffIndex, duration)`
+`charBody.AddBuff(MyCustomBuffIndex)`  
+or  
+`charBody.AddTimedBuff(MyCustomBuffIndex, duration)`  
 
-#### Using the buff
+#### Using the buff  
 
 Now that your character has the buff you need to make it do something. Similar to adding the buff you need to hook into a location in which you can check whether the character has a buff and then do your logic.
 
 ```csharp
-if (characterBody.GetBuffCount(MyCustomItemIndex)  >  0)
+if (characterBody.HasBuff(MyCustomItemIndex))
 {
 	// This character has the custom buff
 	// Do something
