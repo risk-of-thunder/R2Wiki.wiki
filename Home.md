@@ -31,7 +31,7 @@ Please check the sidebar for available pages!
 * [Common Components & Events](https://github.com/risk-of-thunder/R2Wiki/wiki/Common-Components,-Events-&-Methods)
 * [Reflection: how to access private, internal, protected, and readonly](https://github.com/risk-of-thunder/R2Wiki/wiki/Referencing-private,-internal,-protected,-readonly-via-Reflection)
 * [Working with IL](https://github.com/risk-of-thunder/R2Wiki/wiki/Working-with-IL)
-* [Networking with Weaver - The Unity Way](https://github.com/risk-of-thunder/R2Wiki/wiki/Networking-with-Weaver---The-Unity-Way)
+* [Networking with Weaver: The Unity Way](https://github.com/risk-of-thunder/R2Wiki/wiki/Networking-with-Weaver:-The-Unity-Way)
 * [Networking with MiniRPC](https://github.com/risk-of-thunder/R2Wiki/wiki/Networking-&-Multiplayer-mods-(MiniRPCLib))
 * [Embedding your resources for use in game](https://github.com/risk-of-thunder/R2Wiki/wiki/Embedding-and-loading-resources-(The-sane-way))
 * [Importing AssetBundles & prefabs, Attaching components](https://github.com/risk-of-thunder/R2Wiki/wiki/Using-Scripts-with-Assetbundles)
