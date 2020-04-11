@@ -1,26 +1,72 @@
 # Networking with Weaver - The Unity Way
 
-***A detailed tutorial on how to use the UNetWeaver Utility for networking properly your mods.***
+ *A detailed tutorial on how to use the UNetWeaver Utility for networking properly your mods.*
 
-## Table of Contents
-
-- ### [UNetWeaver](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Item-Creation#r2api-1)
-
-	- #### [*What is this ?*](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Item-Creation#itemapi-1)
-
-	- #### [*How to use*](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Item-Creation#itemdropapi-1)
 ---
 ## UNetWeaver
 
-- ### What is this ?
+### What is this?
 
-Ever wanted to use in your BepinEx plugin the [usual networking stuff used by Unity users](https://docs.unity3d.com/2018.3/Documentation/Manual/UNetActions.html) ? 
-Now you can ! Using this utility from the [Unity code repository](https://github.com/Unity-Technologies/UnityCsReference/blob/2018.3/Extensions/Networking/Weaver/) itself, with some modifications, you'll be able to use it outside the Unity Editor on such [class](https://gist.github.com/xiaoxiao921/2aed4cdac1352a41e087908a51cf27ec) of your plugin for example.
+Ever wanted to use in your BepinEx plugin the [usual networking stuff used by Unity users](https://docs.unity3d.com/2018.3/Documentation/Manual/UNetActions.html) ?
+Now you can! Using this utility from the [Unity code repository](https://github.com/Unity-Technologies/UnityCsReference/blob/2018.3/Extensions/Networking/Weaver/) itself, with some modifications, you'll be able to use it outside the Unity Editor on such [class](https://gist.github.com/xiaoxiao921/2aed4cdac1352a41e087908a51cf27ec) of your plugin for example.
 
 It's an alternative, and probably a better one compared to what we have with [MiniRpcLib](https://thunderstore.io/package/wildbook/MiniRpcLib/) and [NetLib](https://thunderstore.io/package/Rein/NetLib/).
 As its way easier to use and it's unity documented.
 
-- ### How to patch
+### How to Implement
+The simplest example of networking is to simply send a message to the console of all users.
+```cs
+[BepInPlugin("com.networktest","ifISeethisInTechSupportIwillBerateYou","0.0.1")]
+[R2API.Utils.R2APISubmoduleDependency(nameof(CommandHelper), nameof(PrefabAPI))]
+class MyPluginClass : BaseUnityPlugin
+{
+
+    private static GameObject CentralNetworkObject;
+    private static MyNetworkComponent ExampleComponent;
+
+    public void Awake()
+    {
+        CentralNetworkObject = new GameObject("somethingUnique");
+        CentralNetworkObject.AddComponent<NetworkIdentity>();
+        CentralNetworkObject = CentralNetworkObject.InstantiateClone("somethingUniqueButDifferent");
+        ExampleComponent = CentralNetworkObject.AddComponent<MyNetworkComponent>();
+
+        CommandHelper.AddToConsoleWhenReady(); //To register our test command.
+    }
+
+    // ExecuteOnServer as a concommand flag makes sure it's always exectuted on the... you guessed it, server.
+    [ConCommand(commandName = "test_networkLog", flags = ConVarFlags.ExecuteOnServer, helpText = "Logs a network message.")]
+    private static void CCNetworkLog(ConCommandArgs args)
+    {
+        if (NetworkServer.active)
+        {
+            //Before we can Invoke our NetworkMessage, we need to make sure our centralized networkobject is spawned.
+            NetworkServer.Spawn(CentralNetworkObject);
+            foreach (NetworkUser user in NetworkUser.readOnlyInstancesList)
+            {
+                ExampleComponent.Invoke(user, string.Join(" ", args.userArgs));
+            }
+        }
+    }
+
+}
+internal class MyNetworkComponent : NetworkBehaviour
+{
+    public void Invoke(NetworkUser user, string msg)
+    {
+        TargetLog(user.connectionToClient, msg);
+    }
+
+    // And this is the atribute that makes the weaver figure it out.
+    [TargetRpc]
+    private void TargetLog(NetworkConnection target, string msg)
+    {
+        Debug.Log(msg);
+    }
+}
+```
+
+### How to patch
 
 1. **As a Patcher.**
 
