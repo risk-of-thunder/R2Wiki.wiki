@@ -50,6 +50,7 @@ class MyPluginClass : BaseUnityPlugin
     }
 
 }
+//Important to note that these classes can't be nested.
 internal class MyNetworkComponent : NetworkBehaviour
 {
     public void Invoke(NetworkUser user, string msg)
