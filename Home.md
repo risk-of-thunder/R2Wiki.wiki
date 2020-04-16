@@ -46,4 +46,3 @@ Please check the sidebar for available pages!
 * [Dumping assets](https://github.com/risk-of-thunder/R2Wiki/wiki/Dumping-the-Unity-Assets) / [Method 2](https://github.com/risk-of-thunder/R2Wiki/wiki/Asset-Extraction)
 * [Layers](https://github.com/risk-of-thunder/R2Wiki/wiki/Layers)
 * [Scene names](https://github.com/risk-of-thunder/R2Wiki/wiki/List-of-scene-names)
-* [Outdated list of prefabs](https://github.com/risk-of-thunder/R2Wiki/wiki/Giant-list-of-Prefabs)
