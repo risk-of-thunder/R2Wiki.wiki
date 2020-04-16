@@ -5,9 +5,6 @@ The Prefab Asset acts as a template from which you can create new Prefab instanc
 
 RoR2 isn't an exception and uses Prefabs to load most of its game objects, from bodies of all entities (classes, monsters...) to projectiles, skills and so on.
 
-### Exported list of Prefabs
-[Giant List of Prefabs](https://github.com/risk-of-thunder/R2Wiki/wiki/Giant-list-of-Prefabs)
-
 ## Getting the values of the Prefabs
 Below is an already made .dll BepInEx plugin that will find all the Bodies Prefabs in the game and put their info in a /Bodys folder.
 
