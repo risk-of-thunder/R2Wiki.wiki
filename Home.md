@@ -42,6 +42,7 @@ Please check the sidebar for available pages!
 * [R2API Wiki](https://github.com/risk-of-thunder/R2API/wiki/)
 * [Tips & Tricks](https://github.com/risk-of-thunder/R2Wiki/wiki/Tips-and-Tricks) - A brief reference for accomplishing specific tasks
 * [Tooling](https://github.com/risk-of-thunder/R2Wiki/wiki/Tooling)
+* [Resources Paths](https://github.com/risk-of-thunder/R2Wiki/wiki/Resources-Paths)
 * [Items&Equipments](https://github.com/risk-of-thunder/R2Wiki/wiki/Item-&-Equipment-IDs-and-Names)
 * [Dumping assets](https://github.com/risk-of-thunder/R2Wiki/wiki/Dumping-the-Unity-Assets) / [Method 2](https://github.com/risk-of-thunder/R2Wiki/wiki/Asset-Extraction)
 * [Layers](https://github.com/risk-of-thunder/R2Wiki/wiki/Layers)
