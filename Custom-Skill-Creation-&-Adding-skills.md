@@ -1,17 +1,13 @@
-This page contains all current knowledge about creating new skills for the game.
-
-**Why**
-To enable modders to not have to hook existing skills and allow the addition of an unlimited amount of skills for new characters.
-
-**How**
 This walk-through assumes you know how to make a mod and implement it using BepInEx, if not go to [[In depth] First mod](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod)
 
 ### Step 1: Preparation Code
 To begin your mod, copy and paste the below, substituting for your own names where suitable.
 ```cs
+using System;
 using BepInEx;
 using EntityStates;
 using R2API;
+using R2API.AssetPlus;
 using R2API.Utils;
 using RoR2;
 using RoR2.Skills;
@@ -19,22 +15,31 @@ using UnityEngine;
 
 namespace MyNameSpace
 {
-    [R2APISubmoduleDependency(nameof(LoadoutAPI))]
-    [BepInDependency("com.bepis.r2api", BepInDependency.DependencyFlags.HardDependency)]
-    [BepInPlugin("com.MyName.MyModName", "MyModName", "1.0.0")]
-    public class BanditMod : BaseUnityPlugin
+    [BepInDependency("com.bepis.r2api")]
+    [BepInPlugin(
+        "com.MyName.IHerebyGrantPermissionToDeprecateMyModFromThunderstoreBecauseIHaveNotChangedTheName",
+        "IHerebyGrantPermissionToDeprecateMyModFromThunderstoreBecauseIHaveNotChangedTheName",
+        "1.0.0")]
+    [R2APISubmoduleDependency(nameof(LoadoutAPI), nameof(SurvivorAPI), nameof(AssetPlus))]
+    public class ExamplePlugin : BaseUnityPlugin
     {
         public void Awake()
         {
-            GameObject gameObject = myCharacter;
-            //myCharacter should either be Resources.Load<GameObject>("prefabs/characterbodies/BanditBody"); or BodyCatalog.FindBodyIndex("BanditBody");
-            //Example: GameObject gameObject = Resources.Load<GameObject>("prefabs/characterbodies/BanditBody");
-            SurvivorDef item = new SurvivorDef
+            // myCharacter should either be
+            // Resources.Load<GameObject>("prefabs/characterbodies/BanditBody");
+            // or BodyCatalog.FindBodyIndex("BanditBody");
+            var myCharacter = Resources.Load<GameObject>("prefabs/characterbodies/BanditBody");
+
+            // If you're confused about the language tokens, they're the proper way to add any strings used by the game.
+            // We use AssetPlus API for that
+            Languages.AddToken("MYBANDIT_DESCRIPTION", "The description of my survivor" + Environment.NewLine);
+
+            var mySurvivorDef = new SurvivorDef
             {
                 //We're finding the body prefab here,
-                bodyPrefab = gameObject,
+                bodyPrefab = myCharacter,
                 //Description
-                descriptionToken = "im bandit",
+                descriptionToken = "MYBANDIT_DESCRIPTION",
                 //Display 
                 displayPrefab = Resources.Load<GameObject>("Prefabs/Characters/BanditDisplay"),
                 //Color on select screen
@@ -42,14 +47,15 @@ namespace MyNameSpace
                 //Unlockable name
                 unlockableName = "",
             };
-            SurvivorAPI.AddSurvivor(item);
+            SurvivorAPI.AddSurvivor(mySurvivorDef);
 
-            //If you're confused about the language tokens, they're the proper way to add skill names and descriptions.
-            R2API.AssetPlus.Languages.AddToken("CHARACTERNAME_SKILLSLOT_SKILLNAME_NAME", "The name of this skill");
-            R2API.AssetPlus.Languages.AddToken("CHARACTERNAME_SKILLSLOT_SKILLNAME_DESCRIPTION", "The description of this skill.");
+            // If you're confused about the language tokens, they're the proper way to add any strings used by the game.
+            // We use AssetPlus API for that
+            Languages.AddToken("CHARACTERNAME_SKILLSLOT_SKILLNAME_NAME", "The name of this skill");
+            Languages.AddToken("CHARACTERNAME_SKILLSLOT_SKILLNAME_DESCRIPTION", "The description of this skill.");
 
-            SkillDef mySkillDef = ScriptableObject.CreateInstance<SkillDef>();
-            mySkillDef.activationState = new SerializableEntityStateType(typeof(EntityStates.Example));
+            var mySkillDef = ScriptableObject.CreateInstance<SkillDef>();
+            mySkillDef.activationState = new SerializableEntityStateType(typeof(MyNameSpace.EntityStates.ExampleState));
             mySkillDef.activationStateMachineName = "Weapon";
             mySkillDef.baseMaxStock = 1;
             mySkillDef.baseRechargeInterval = 0f;
@@ -73,27 +79,29 @@ namespace MyNameSpace
             LoadoutAPI.AddSkillDef(mySkillDef);
             //This adds our skilldef. If you don't do this, the skill will not work.
 
+            var skillLocator = myCharacter.GetComponent<SkillLocator>();
+
             //Note; if your character does not originally have a skill family for this, use the following:
-            //component.special = gameObject.AddComponent<GenericSkill>();
-            //SkillFamily newFamily = ScriptableObject.CreateInstance<SkillFamily>();
-            //SkillAPI.AddSkillFamily(newFamily);
-            //component.special.SetFieldValue("_skillFamily", newFamily);
-            //SkillFamily skillFamily = component.special.skillFamily;
+            //skillLocator.special = gameObject.AddComponent<GenericSkill>();
+            //var newFamily = ScriptableObject.CreateInstance<SkillFamily>();
+            //LoadoutAPI.AddSkillFamily(newFamily);
+            //skillLocator.special.SetFieldValue("_skillFamily", newFamily);
+            //var specialSkillFamily = skillLocator.special.skillFamily;
 
-
-            SkillLocator component = gameObject.GetComponent<SkillLocator>();
+            
             //Note; you can change component.primary to component.secondary , component.utility and component.special
-            SkillFamily skillFamily = component.primary.skillFamily;
+            var skillFamily = skillLocator.primary.skillFamily;
 
-            //If this is an alternate skill, copy this code and remove the //.
-            //Array.Resize(ref skillFamily.variants, skillFamily.variants.Length + 1);
-            //skillFamily.variants[skillFamily.variants.Length - 1] = new SkillFamily.Variant
-            //{
-            //    skillDef = mySkillDef,
-            //    unlockableName = "",
-            //    viewableNode = new ViewablesCatalog.Node(mySkillDef.skillNameToken, false, null)
-            //
-            //};
+            //If this is an alternate skill, use this code.
+            // Here, we add our skill as a variant to the exisiting Skill Family.
+            Array.Resize(ref skillFamily.variants, skillFamily.variants.Length + 1);
+            skillFamily.variants[skillFamily.variants.Length - 1] = new SkillFamily.Variant
+            {
+                skillDef = mySkillDef,
+                unlockableName = "",
+                viewableNode = new ViewablesCatalog.Node(mySkillDef.skillNameToken, false, null)
+            
+            };
 
             //If this is the default/first skill, copy this code and remove the //,
             //skillFamily.variants[0] = new SkillFamily.Variant
@@ -136,172 +144,7 @@ using UnityEngine;
 
 namespace MyNameSpace.EntityStates
 {
-    public class Example : BaseState
-    {
-        public float baseDuration = 0.5f;
-        private float duration;
-        public GameObject effectPrefab = Resources.Load<GameObject>("prefabs/effects/impacteffects/Hitspark");
-        public GameObject hitEffectPrefab = Resources.Load<GameObject>("prefabs/effects/impacteffects/critspark");
-        public GameObject tracerEffectPrefab = Resources.Load<GameObject>("prefabs/effects/tracers/tracerbanditshotgun");
-        public override void OnEnter()
-        {
-            base.OnEnter();
-            this.duration = this.baseDuration / base.attackSpeedStat;
-            Ray aimRay = base.GetAimRay();
-            base.StartAimMode(aimRay, 2f, false);
-            //Plays an animation
-            base.PlayAnimation("Gesture, Override", "FireShotgun", "FireShotgun.playbackRate", this.duration * 1.1f);
-            if (base.isAuthority)
-            {
-                new BulletAttack
-                {
-                    owner = base.gameObject,
-                    weapon = base.gameObject,
-                    origin = aimRay.origin,
-                    aimVector = aimRay.direction,
-                    minSpread = 0f,
-                    maxSpread = base.characterBody.spreadBloomAngle,
-                    bulletCount = 1U,
-                    procCoefficient = 1f,
-                    damage = 2.5f, //250%
-                    force = 3,
-                    falloffModel = BulletAttack.FalloffModel.DefaultBullet,
-                    tracerEffectPrefab = this.tracerEffectPrefab,
-                    hitEffectPrefab = this.hitEffectPrefab,
-                    isCrit = base.RollCrit(),
-                    HitEffectNormal = false,
-                    stopperMask = LayerIndex.world.mask,
-                    smartCollision = true,
-                    maxDistance = 300f
-                }.Fire();
-            }
-        }
-        public override void OnExit()
-        {
-            base.OnExit();
-        }
-        public override void FixedUpdate()
-        {
-            base.FixedUpdate();
-            if (base.fixedAge >= this.duration && base.isAuthority)
-            {
-                this.outer.SetNextStateToMain();
-                return;
-            }
-        }
-
-        public override InterruptPriority GetMinimumInterruptPriority()
-        {
-            return InterruptPriority.Skill;
-        }
-    }
-}
-```
-
-### Example
-
-Our code ends up as:
-```cs
-using BepInEx;
-using EntityStates;
-using R2API;
-using R2API.Utils;
-using RoR2;
-using RoR2.Skills;
-using UnityEngine;
-
-namespace MyNameSpace
-{
-    [R2APISubmoduleDependency(nameof(LoadoutAPI))]
-    [BepInDependency("com.bepis.r2api", BepInDependency.DependencyFlags.HardDependency)]
-    [BepInPlugin("com.MyName.MyModName", "MyModName", "1.0.0")]
-    public class BanditMod : BaseUnityPlugin
-    {
-        public void Awake()
-        {
-            GameObject gameObject = myCharacter;
-            //myCharacter should either be Resources.Load<GameObject>("prefabs/characterbodies/BanditBody"); or BodyCatalog.FindBodyIndex("BanditBody");
-            //Example: GameObject gameObject = Resources.Load<GameObject>("prefabs/characterbodies/BanditBody");
-            SurvivorDef item = new SurvivorDef
-            {
-                //We're finding the body prefab here,
-                bodyPrefab = gameObject     ,
-                //Description
-                descriptionToken = "im bandit",
-                //Display 
-                displayPrefab = Resources.Load<GameObject>("Prefabs/Characters/BanditDisplay"),
-                //Color on select screen
-                primaryColor = new Color(0.8039216f, 0.482352942f, 0.843137264f),
-                //Unlockable name
-                unlockableName = "",
-            };
-            SurvivorAPI.AddSurvivor(item);
-
-            //If you're confused about the language tokens, they're the proper way to add skill names and descriptions.
-            R2API.AssetPlus.Languages.AddToken("CHARACTERNAME_SKILLSLOT_SKILLNAME_NAME", "The name of this skill");
-            R2API.AssetPlus.Languages.AddToken("CHARACTERNAME_SKILLSLOT_SKILLNAME_DESCRIPTION", "The description of this skill.");
-
-            SkillDef mySkillDef = ScriptableObject.CreateInstance<SkillDef>();
-            mySkillDef.activationState = new SerializableEntityStateType(typeof(EntityStates.Example));
-            mySkillDef.activationStateMachineName = "Weapon";
-            mySkillDef.baseMaxStock = 1;
-            mySkillDef.baseRechargeInterval = 0f;
-            mySkillDef.beginSkillCooldownOnSkillEnd = true;
-            mySkillDef.canceledFromSprinting = true;
-            mySkillDef.fullRestockOnAssign = true;
-            mySkillDef.interruptPriority = InterruptPriority.Any;
-            mySkillDef.isBullets = true;
-            mySkillDef.isCombatSkill = false;
-            mySkillDef.mustKeyPress = false;
-            mySkillDef.noSprint = true;
-            mySkillDef.rechargeStock = 1;
-            mySkillDef.requiredStock = 1;
-            mySkillDef.shootDelay = 0.5f;
-            mySkillDef.stockToConsume = 1;
-            mySkillDef.icon = Resources.Load<Sprite>("NotAnActualPath");
-            mySkillDef.skillDescriptionToken = "CHARACTERNAME_SKILLSLOT_SKILLNAME_DESCRIPTION";
-            mySkillDef.skillName = "CHARACTERNAME_SKILLSLOT_SKILLNAME_NAME";
-            mySkillDef.skillNameToken = "CHARACTERNAME_SKILLSLOT_SKILLNAME_NAME";
-
-            LoadoutAPI.AddSkillDef(mySkillDef);
-            //This adds our skilldef. If you don't do this, the skill will not work.
-
-            //Note; if your character does not originally have a skill family for this, use the following:
-            //component.special = gameObject.AddComponent<GenericSkill>();
-            //SkillFamily newFamily = ScriptableObject.CreateInstance<SkillFamily>();
-            //SkillAPI.AddSkillFamily(newFamily);
-            //component.special.SetFieldValue("_skillFamily", newFamily);
-            //SkillFamily skillFamily = component.special.skillFamily;
-
-          
-            SkillLocator component = gameObject.GetComponent<SkillLocator>();
-            //Note; you can change component.primary to component.secondary , component.utility and component.special
-            SkillFamily skillFamily = component.primary.skillFamily;
-
-            //If this is an alternate skill, copy this code and remove the //.
-            //Array.Resize(ref skillFamily.variants, skillFamily.variants.Length + 1);
-            //skillFamily.variants[skillFamily.variants.Length - 1] = new SkillFamily.Variant
-            //{
-            //    skillDef = mySkillDef,
-            //    unlockableName = "",
-            //    viewableNode = new ViewablesCatalog.Node(mySkillDef.skillNameToken, false, null)
-            //
-            //};
-
-            //If this is the default/first skill, copy this code and remove the //,
-            //skillFamily.variants[0] = new SkillFamily.Variant
-            //{
-            //    skillDef = mySkillDef,
-            //    unlockableName = "",
-            //    viewableNode = new ViewablesCatalog.Node(mySkillDef.skillNameToken, false, null)
-            //};
-        }
-    }
-}
-
-namespace MyNameSpace.EntityStates
-{
-    public class Example : BaseState
+    public class ExampleState : BaseSkillState
     {
         public float baseDuration = 0.5f;
         private float duration;
@@ -327,7 +170,7 @@ namespace MyNameSpace.EntityStates
                     maxSpread = base.characterBody.spreadBloomAngle,
                     bulletCount = 1U,
                     procCoefficient = 1f,
-                    damage = 2.5f, //250%
+                    damage = base.characterBody.damage,
                     force = 3,
                     falloffModel = BulletAttack.FalloffModel.DefaultBullet,
                     tracerEffectPrefab = this.tracerEffectPrefab,
