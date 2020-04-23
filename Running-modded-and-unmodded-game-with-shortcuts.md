@@ -5,7 +5,7 @@ This guide requires you to have BepInEx installed.
 
 **Do the following:**
 
-1. Go to Risk of Rain 2 installation folder (`<steam directory>\SteamApps\common\Risk of Rain 2`) an delete `doorstop_config.ini`.
+1. Go to Risk of Rain 2 installation folder (`<steam directory>\SteamApps\common\Risk of Rain 2`) and delete `doorstop_config.ini`.
 
 2. Add Risk of Rain 2 shortcut to Steam.
 
