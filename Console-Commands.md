@@ -39,7 +39,7 @@ In your main mod `public void Awake()` method you just need to add this little s
 ```csharp
 public void Awake(){
     ...
-    R2API.Utils.AddToConsoleWhenReady();
+    R2API.Utils.CommandHelper.AddToConsoleWhenReady();
     ...
 }		
 ```
