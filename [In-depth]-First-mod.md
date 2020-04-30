@@ -17,8 +17,7 @@ It will be a C# Class Library (.NET Standard)
 
 To begin your mod, copy and paste the below, substituting for your own names where suitable.
 ***
-
-
+    using BepInEx;
 
     namespace MyUserName
     {
