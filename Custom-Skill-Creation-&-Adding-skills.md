@@ -136,7 +136,7 @@ This requires a variable in the skill `float totalDuration`. In this example we 
 
 `GetMinimumInterruptPriority()` controls which skills get a priority over others. When a skill is called if it has the same or higher priority it calls `OnExit()` in the canceled skill function and calls its own `OnEnter()`. Skills with lower priority do nothing while the skill is running. `GetMinimumInterruptPriority()` **needs** to contain `return InterruptPriority.yourpriority;`
 
-Our example turns into:
+Our SkillState class is now:
 ```cs
 using EntityStates;
 using RoR2;
