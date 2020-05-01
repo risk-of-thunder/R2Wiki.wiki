@@ -17,6 +17,6 @@ namespace YourNameSpace
 }
 ```
 However, since typos are easy to make consider using the `nameof()` function to have your IDE check if it's a valid name.
-For example: `R2APISubmoduleDependency(nameof(SurvivorAPI))]`. Notice how there's no explicit string in there anymore.
+For example: `[R2APISubmoduleDependency(nameof(SurvivorAPI))]`. Notice how there's no explicit string in there anymore.
 
 Consider checking out the [R2API wiki](https://github.com/risk-of-thunder/R2API/wiki) for more detailed information about it's submodules.
