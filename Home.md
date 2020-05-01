@@ -19,8 +19,8 @@ Please check the sidebar for available pages!
 
 ## Modding RoR2 In-Depth Tutorial
 
-* [Prefab Dump](https://github.com/risk-of-thunder/R2Wiki/wiki/Prefabs-and-reading-their-values)
-* [Unity & MonoBehaviour](https://github.com/risk-of-thunder/R2Wiki/wiki/Unity-&-MonoBehaviour)
+* [UNITY : What are prefabs - And how to dump them](https://github.com/risk-of-thunder/R2Wiki/wiki/Prefabs-and-reading-their-values)
+* [UNITY : MonoBehaviour](https://github.com/risk-of-thunder/R2Wiki/wiki/Unity-&-MonoBehaviour)
 * [Config files](https://github.com/risk-of-thunder/R2Wiki/wiki/Configuration)
 * [Console Commands](https://github.com/risk-of-thunder/R2Wiki/wiki/Console-Commands)
 * [Custom Character Creation](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Character-Creation)
@@ -43,7 +43,7 @@ Please check the sidebar for available pages!
 * [Tips & Tricks](https://github.com/risk-of-thunder/R2Wiki/wiki/Tips-and-Tricks) - A brief reference for accomplishing specific tasks
 * [Tooling](https://github.com/risk-of-thunder/R2Wiki/wiki/Tooling)
 * [Resources Paths](https://github.com/risk-of-thunder/R2Wiki/wiki/Resources-Paths)
-* [Items&Equipments](https://github.com/risk-of-thunder/R2Wiki/wiki/Item-&-Equipment-IDs-and-Names)
+* [Items & Equipments IDs and Names](https://github.com/risk-of-thunder/R2Wiki/wiki/Item-&-Equipment-IDs-and-Names)
 * [Dumping assets](https://github.com/risk-of-thunder/R2Wiki/wiki/Dumping-the-Unity-Assets) / [Method 2](https://github.com/risk-of-thunder/R2Wiki/wiki/Asset-Extraction)
 * [Layers](https://github.com/risk-of-thunder/R2Wiki/wiki/Layers)
 * [Scene names](https://github.com/risk-of-thunder/R2Wiki/wiki/List-of-scene-names)
