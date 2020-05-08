@@ -6,6 +6,7 @@
 * NOTE: This tutorial will not showcase all the advanced features Wwise offers such as randomness, 3d audio, and other features. Only importing an audio and getting it to play via script.
 
 ### Process:
+[The Whole process in video format more indepth up to the coding part](https://www.youtube.com/watch?v=K0r6fIu-Rxg)
 * Launch wwise v2018.1.8.6907 and create / open project.
 * To import a new audio, use Project > Import Audio Files > Select your audio file and hit import.
 After importing it should appear in the hierarchy as seen below.
