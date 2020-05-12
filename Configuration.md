@@ -170,7 +170,7 @@ After finishing that tutorial you should have code which looks similar to below:
 
 1) Make sure your project is set up correctly. All references are resolved, all necessary using statements are already entered at top of file. If you have any red underlines, as always, you can click on them then press `Ctrl + .` to see if Visual Studio can find a resolution to the error.
 
-2) Add ConfigWrapper field to your mod.
+2) Add ConfigEntry field to your mod.
 
 ```csharp
     namespace ConfigurationTutorial
@@ -193,7 +193,7 @@ After finishing that tutorial you should have code which looks similar to below:
     }
 ```
 
-3) Call `Config.Wrap<T>()` in awake method and assign value to your ConfigWrapper
+3) Call `Config.Bind<T>()` in awake method and assign value to your ConfigWrapper
 
 ```csharp
     namespace ConfigurationTutorial
