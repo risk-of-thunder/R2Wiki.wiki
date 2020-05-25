@@ -55,7 +55,7 @@ namespace MyNameSpace
             Languages.AddToken("CHARACTERNAME_SKILLSLOT_SKILLNAME_DESCRIPTION", "The description of this skill.");
 
             var mySkillDef = ScriptableObject.CreateInstance<SkillDef>();
-            mySkillDef.activationState = new SerializableEntityStateType(typeof(MyNameSpace.EntityStates.ExampleState));
+            mySkillDef.activationState = new SerializableEntityStateType(typeof(MyNameSpace.MyEntityStates.ExampleState));
             mySkillDef.activationStateMachineName = "Weapon";
             mySkillDef.baseMaxStock = 1;
             mySkillDef.baseRechargeInterval = 0f;
@@ -142,7 +142,7 @@ using EntityStates;
 using RoR2;
 using UnityEngine;
 
-namespace MyNameSpace.EntityStates
+namespace MyNameSpace.MyEntityStates
 {
     public class ExampleState : BaseSkillState
     {
