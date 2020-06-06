@@ -7,6 +7,7 @@
 
 ### Process:
 [The Whole process in video format more indepth up to the coding part.](https://www.youtube.com/watch?v=K0r6fIu-Rxg)
+^!DISCLAIMER! Dont actually make the game parameter "Volume_Master" or your sounds will go way too quiet with master slider. delete if you already made it but keep Volume_SFX.
 * Launch wwise v2018.1.8.6907 and create / open project.
 * To import a new audio, use Project > Import Audio Files > Select your audio file and hit import.
 After importing it should appear in the hierarchy as seen below.
