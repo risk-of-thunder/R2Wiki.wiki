@@ -23,7 +23,7 @@ A: If the mod's readme contains no instructions, then you need to drag and drop 
 Q: How can I be sure my install works?
 A: When you start Risk of Rain 2, a console/command prompt should appear. If there is a red wall of text, then something is wrong and, hopefully, we can solve that once we get to the common errors.
 
-Q: I run Linux , can I still run Bepinex?
+Q: I run Linux, can I still run Bepinex?
 A: Yes but there are a few more steps you need to take. Link to how [here](https://github.com/risk-of-thunder/R2Wiki/wiki/Getting-BepInEx-Console-Working-on-Linux).
 
 ### Installation part 2
