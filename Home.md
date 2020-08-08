@@ -37,6 +37,7 @@ Please check the sidebar for available pages!
 * [Importing AssetBundles & prefabs, Attaching components](https://github.com/risk-of-thunder/R2Wiki/wiki/Using-Scripts-with-Assetbundles)
 * [Debugging with dnSpy](https://github.com/risk-of-thunder/R2Wiki/wiki/Debugging-Your-Mods-With-dnSpy)
 * [Adding UI elements to your mod](https://github.com/risk-of-thunder/R2Wiki/wiki/UI-Basics)
+* [Extracting vanilla character assets and importing them to Blender](https://github.com/KingEnderBrine/-RoR2-BlenderScripts/wiki)
 
 ## References
 * [R2API Wiki](https://github.com/risk-of-thunder/R2API/wiki/)
