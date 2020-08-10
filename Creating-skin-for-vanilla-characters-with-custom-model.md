@@ -1,4 +1,3 @@
-# Creating skin for vanilla characters with custom model
 ## Description
 This guide will describe a process of creating a mod that will add a skin with a custom model into `RiskOfRain 2`.
 I will not go deep into describing everything. So, before reading this you should be familiar with:
