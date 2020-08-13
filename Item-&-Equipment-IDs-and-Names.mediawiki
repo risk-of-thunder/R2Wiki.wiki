@@ -20,7 +20,7 @@ https://gist.github.com/xiaoxiao921/2e4c0546c54baade2631d243b46a71ba
 | Bear
 | Tougher Times
 | White
-| Utility
+| Utility, BrotherBlacklist
 |-
 | 2
 | Behemoth
@@ -537,7 +537,7 @@ https://gist.github.com/xiaoxiao921/2e4c0546c54baade2631d243b46a71ba
 | LunarUtilityReplacement
 | Strides of Heresy
 | Lunar
-| Utility
+| Utility, AIBlacklist
 |-
 | 89
 | MonsoonPlayerHelper
@@ -584,7 +584,7 @@ https://gist.github.com/xiaoxiao921/2e4c0546c54baade2631d243b46a71ba
 | LunarPrimaryReplacement
 | Visions of Heresy
 | Lunar
-| Damage
+| Damage, AIBlacklist
 |-
 | 97
 | NovaOnLowHealth
@@ -654,11 +654,83 @@ https://gist.github.com/xiaoxiao921/2e4c0546c54baade2631d243b46a71ba
 | ITEM_BOOSTATTACKSPEED_NAME
 | No Tier
 | Damage
+|-
+| 109
+| AdaptiveArmor
+| ITEM_ADAPTIVEARMOR_NAME
+| No Tier
+| Utility
+|-
+| 110
+| CaptainDefenseMatrix
+| Defensive Microbots
+| Red
+| Utility, WorldUnique
+|-
+| 111
+| FireballsOnHit
+| Molten Perforator
+| Boss
+| Damage
+|-
+| 112
+| BleedOnHitAndExplode
+| Shatterspleen
+| Boss
+| Damage
+|-
+| 113
+| SiphonOnLowHealth
+| Mired Urn
+| Boss
+| Healing
+|-
+| 114
+| MonstersOnShrineUse
+| Defiant Gouge
+| Lunar
+| Utility, AIBlacklist
+|-
+| 115
+| RandomDamageZone
+| Mercurial Rachis
+| Lunar
+| Utility
+|-
+| 116
+| ScrapWhite
+| Item Scrap, White
+| White
+| WorldUnique, Scrap
+|-
+| 117
+| ScrapGreen
+| Item Scrap, Green
+| Green
+| WorldUnique, Scrap
+|-
+| 118
+| ScrapRed
+| Item Scrap, Red
+| Red
+| WorldUnique, Scrap
+|-
+| 119
+| ScrapYellow
+| Item Scrap, Yellow
+| Boss
+| WorldUnique, Scrap
+|-
+| 120
+| LunarBadLuck
+| Purity
+| Lunar
+| Utility
 |
 |}
-
 {| class="wikitable"
-|+ Equipment! Index
+|+ Equipment
+! Index
 ! Code Name
 ! Real Name
 ! Tier
@@ -837,6 +909,21 @@ https://gist.github.com/xiaoxiao921/2e4c0546c54baade2631d243b46a71ba
 | 34
 | Recycle
 | Recycler
+| Normal
+|-
+| 35
+| LifestealOnHit
+| Super Massive Leech
+| Normal
+|-
+| 36
+| TeamWarCry
+| Gorag's Opus
+| Normal
+|-
+| 37
+| DeathProjectile
+| Forgive Me Please
 | Normal
 |
 |}
