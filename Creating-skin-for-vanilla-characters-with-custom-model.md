@@ -135,7 +135,9 @@ namespace SkinTest
                         mesh = Resources.Load<Mesh>("@SkinTest:Assets/Resources/LumberJack.mesh"),
                         renderer = renderers[2]
                     }
-                }
+                },
+                ProjectileGhostReplacements = new SkinDef.ProjectileGhostReplacement[0],
+                MinionSkinReplacements = new SkinDef.MinionSkinReplacement[0]
             };
 
             //Adding new skin to a character's skin controller
