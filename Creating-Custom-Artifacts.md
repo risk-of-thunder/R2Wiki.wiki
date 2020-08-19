@@ -9,7 +9,7 @@
             Transmutation.smallIconSelectedSprite = LoadoutAPI.CreateSkinIcon(Color.gray, Color.white, Color.white, Color.white);
             artifactStructs.Add(new artifactStruct() { regDef = Transmutation, InitFunc = TransmutationInit });
 
- ArtifactCatalog.getAdditionalEntries += (list) =>
+            ArtifactCatalog.getAdditionalEntries += (list) =>
             {
             list.Add(Transmutation);
             }
