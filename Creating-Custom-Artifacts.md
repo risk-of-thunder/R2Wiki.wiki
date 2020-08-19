@@ -1,4 +1,5 @@
-`
+` 
+
         ArtifactDef Transmutation = ScriptableObject.CreateInstance<ArtifactDef>();
 
         public void Awake()
