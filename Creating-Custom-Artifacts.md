@@ -8,7 +8,6 @@
             Transmutation.descriptionToken = "Get a randomized loadout every level";
             Transmutation.smallIconDeselectedSprite = LoadoutAPI.CreateSkinIcon(Color.white, Color.white, Color.white, Color.white);
             Transmutation.smallIconSelectedSprite = LoadoutAPI.CreateSkinIcon(Color.gray, Color.white, Color.white, Color.white);
-            artifactStructs.Add(new artifactStruct() { regDef = Transmutation, InitFunc = TransmutationInit });
 
             ArtifactCatalog.getAdditionalEntries += (list) =>
             {
