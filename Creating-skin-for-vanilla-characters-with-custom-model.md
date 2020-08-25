@@ -52,6 +52,405 @@ Then select this file and set `Build Action` property to `Embedded resource`
 
 I will provide the code snippet for how to add the skin with some commentaries.
 
+# Renderers
+In the example code, there is an array of renderers. Here are the tables for vanilla survivors with mesh names and renderer indices.
+<details>
+    <summary>Survivor tables</summary>
+<details>
+    <summary>Commando</summary>
+    <table>
+       <thead>
+           <tr>
+               <th>Renderer index</th>
+               <th>Mesh name</th>
+           </tr>
+       </thead>
+       <tbody
+           <tr>
+               <td>0</td>
+               <td>GunMesh.001</td>
+           </tr>
+           <tr>
+               <td>1</td>
+               <td>GunMesh</td>
+           </tr>
+           <tr>
+               <td>2</td>
+               <td>CommandoMesh</td>
+           </tr>
+       </tbody>
+   </table>
+</details>
+<details>
+    <summary>Engi</summary>
+    <table>
+       <thead>
+           <tr>
+               <th>Renderer index</th>
+               <th>Mesh name</th>
+           </tr>
+       </thead>
+       <tbody
+           <tr>
+               <td>0</td>
+               <td>Distortion</td>
+           </tr>
+           <tr>
+               <td>1</td>
+               <td>Jet</td>
+           </tr>
+           <tr>
+               <td>2</td>
+               <td>Distortion</td>
+           </tr>
+           <tr>
+               <td>3</td>
+               <td>Jet</td>
+           </tr>
+           <tr>
+               <td>4</td>
+               <td>EngiMesh</td>
+           </tr>
+           <tr>
+               <td>5</td>
+               <td>SprintDust</td>
+           </tr>
+       </tbody>
+   </table>
+</details>
+<details>
+    <summary>Huntress</summary>
+    <table>
+       <thead>
+           <tr>
+               <th>Renderer index</th>
+               <th>Mesh name</th>
+           </tr>
+       </thead>
+       <tbody
+           <tr>
+               <td>0</td>
+               <td>BowString</td>
+           </tr>
+           <tr>
+               <td>1</td>
+               <td>BowMesh</td>
+           </tr>
+           <tr>
+               <td>2</td>
+               <td>Quad</td>
+           </tr>
+           <tr>
+               <td>3</td>
+               <td>Quad</td>
+           </tr>
+           <tr>
+               <td>4</td>
+               <td>Flash</td>
+           </tr>
+           <tr>
+               <td>5</td>
+               <td>Quad</td>
+           </tr>
+           <tr>
+               <td>6</td>
+               <td>Quad</td>
+           </tr>
+           <tr>
+               <td>7</td>
+               <td>Quad</td>
+           </tr>
+           <tr>
+               <td>8</td>
+               <td>Quad</td>
+           </tr>
+           <tr>
+               <td>9</td>
+               <td>Quad</td>
+           </tr>
+           <tr>
+               <td>10</td>
+               <td>HuntressMesh</td>
+           </tr>
+           <tr>
+               <td>11</td>
+               <td>HuntressScarfMesh</td>
+           </tr>
+       </tbody>
+   </table>
+</details>
+<details>
+    <summary>Mage</summary>
+    <table>
+       <thead>
+           <tr>
+               <th>Renderer index</th>
+               <th>Mesh name</th>
+           </tr>
+       </thead>
+       <tbody
+           <tr>
+               <td>0</td>
+               <td>Jets, Right</td>
+           </tr>
+           <tr>
+               <td>1</td>
+               <td>Jets, Left</td>
+           </tr>
+           <tr>
+               <td>2</td>
+               <td>Fire</td>
+           </tr>
+           <tr>
+               <td>3</td>
+               <td>JetsL</td>
+           </tr>
+           <tr>
+               <td>4</td>
+               <td>JetsR</td>
+           </tr>
+           <tr>
+               <td>5</td>
+               <td>FireRing</td>
+           </tr>
+           <tr>
+               <td>6</td>
+               <td>MageCapeMesh</td>
+           </tr>
+           <tr>
+               <td>7</td>
+               <td>MageMesh</td>
+           </tr>
+       </tbody>
+   </table>
+</details>
+<details>
+    <summary>Merc</summary>
+    <table>
+       <thead>
+           <tr>
+               <th>Renderer index</th>
+               <th>Mesh name</th>
+           </tr>
+       </thead>
+       <tbody
+           <tr>
+               <td>0</td>
+               <td>ContractingEnergy</td>
+           </tr>
+           <tr>
+               <td>1</td>
+               <td>FireEmission</td>
+           </tr>
+           <tr>
+               <td>2</td>
+               <td>BrightRing</td>
+           </tr>
+           <tr>
+               <td>3</td>
+               <td>MercMesh</td>
+           </tr>
+           <tr>
+               <td>4</td>
+               <td>MercSwordMesh</td>
+           </tr>
+       </tbody>
+   </table>
+</details>
+<details>
+    <summary>Toolbot</summary>
+    <table>
+       <thead>
+           <tr>
+               <th>Renderer index</th>
+               <th>Mesh name</th>
+           </tr>
+       </thead>
+       <tbody
+           <tr>
+               <td>0</td>
+               <td>GenericFootstepDust</td>
+           </tr>
+           <tr>
+               <td>1</td>
+               <td>SparkEmitter</td>
+           </tr>
+           <tr>
+               <td>2</td>
+               <td>GenericFootstepDust</td>
+           </tr>
+           <tr>
+               <td>3</td>
+               <td>SparkEmitter</td>
+           </tr>
+           <tr>
+               <td>4</td>
+               <td>RebarMesh</td>
+           </tr>
+           <tr>
+               <td>5</td>
+               <td>ToolbotMesh</td>
+           </tr>
+       </tbody>
+   </table>
+</details>
+<details>
+    <summary>Treebot</summary>
+    <table>
+       <thead>
+           <tr>
+               <th>Renderer index</th>
+               <th>Mesh name</th>
+           </tr>
+       </thead>
+       <tbody
+           <tr>
+               <td>0</td>
+               <td>TreebotBotMesh</td>
+           </tr>
+           <tr>
+               <td>1</td>
+               <td>TreebotFlowerMesh</td>
+           </tr>
+           <tr>
+               <td>2</td>
+               <td>TreebotLeafletMesh</td>
+           </tr>
+           <tr>
+               <td>3</td>
+               <td>TreebotRootMesh</td>
+           </tr>
+           <tr>
+               <td>4</td>
+               <td>Debris</td>
+           </tr>
+           <tr>
+               <td>5</td>
+               <td>Dust</td>
+           </tr>
+           <tr>
+               <td>6</td>
+               <td>Roots</td>
+           </tr>
+       </tbody>
+   </table>
+</details>
+<details>
+    <summary>Loader</summary>
+    <table>
+       <thead>
+           <tr>
+               <th>Renderer index</th>
+               <th>Mesh name</th>
+           </tr>
+       </thead>
+       <tbody
+           <tr>
+               <td>0</td>
+               <td>LoaderMechMesh</td>
+           </tr>
+           <tr>
+               <td>1</td>
+               <td>PilotFemaleFoldedOverJumpsuit</td>
+           </tr>
+           <tr>
+               <td>2</td>
+               <td>PilotFemaleMesh</td>
+           </tr>
+       </tbody>
+   </table>
+</details>
+<details>
+    <summary>Croco</summary>
+    <table>
+       <thead>
+           <tr>
+               <th>Renderer index</th>
+               <th>Mesh name</th>
+           </tr>
+       </thead>
+       <tbody
+           <tr>
+               <td>0</td>
+               <td>Goo</td>
+           </tr>
+           <tr>
+               <td>1</td>
+               <td>Goo</td>
+           </tr>
+           <tr>
+               <td>2</td>
+               <td>CrocoMesh</td>
+           </tr>
+           <tr>
+               <td>3</td>
+               <td>CrocoSpineMesh</td>
+           </tr>
+       </tbody>
+   </table>
+</details>
+<details>
+    <summary>Captain</summary>
+    <table>
+       <thead>
+           <tr>
+               <th>Renderer index</th>
+               <th>Mesh name</th>
+           </tr>
+       </thead>
+       <tbody
+           <tr>
+               <td>0</td>
+               <td>Captain</td>
+           </tr>
+           <tr>
+               <td>1</td>
+               <td>CaptainHat</td>
+           </tr>
+           <tr>
+               <td>2</td>
+               <td>CaptainChestArmor</td>
+           </tr>
+           <tr>
+               <td>3</td>
+               <td>CaptainCoat</td>
+           </tr>
+           <tr>
+               <td>4</td>
+               <td>CaptainGunArm</td>
+           </tr>
+           <tr>
+               <td>5</td>
+               <td>CaptainHead</td>
+           </tr>
+           <tr>
+               <td>6</td>
+               <td>CaptainUndercoat</td>
+           </tr>
+       </tbody>
+   </table>
+</details>
+<details>
+    <summary>EngiTurret (both variants)</summary>
+    <table>
+       <thead>
+           <tr>
+               <th>Renderer index</th>
+               <th>Mesh name</th>
+           </tr>
+       </thead>
+       <tbody
+           <tr>
+               <td>0</td>
+               <td>EngiTurretMesh</td>
+           </tr>
+       </tbody>
+   </table>
+</details>
+</details>
+
+# Example code
+
 ```
 using BepInEx;
 using R2API;
