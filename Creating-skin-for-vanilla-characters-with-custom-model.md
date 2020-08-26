@@ -62,21 +62,25 @@ In the example code, there is an array of renderers. Here are the tables for van
        <thead>
            <tr>
                <th>Renderer index</th>
-               <th>Mesh name</th>
+               <th>Renderer object name</th>
+               <th>Renderer type</th>
            </tr>
        </thead>
        <tbody
            <tr>
                <td>0</td>
                <td>GunMesh.001</td>
+               <td>MeshRenderer</td>
            </tr>
            <tr>
                <td>1</td>
                <td>GunMesh</td>
+               <td>MeshRenderer</td>
            </tr>
            <tr>
                <td>2</td>
                <td>CommandoMesh</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
        </tbody>
    </table>
@@ -87,33 +91,40 @@ In the example code, there is an array of renderers. Here are the tables for van
        <thead>
            <tr>
                <th>Renderer index</th>
-               <th>Mesh name</th>
+               <th>Renderer object name</th>
+               <th>Renderer type</th>
            </tr>
        </thead>
        <tbody
            <tr>
                <td>0</td>
                <td>Distortion</td>
+               <td>ParticleSystemRenderer</td>
            </tr>
            <tr>
                <td>1</td>
                <td>Jet</td>
+               <td>ParticleSystemRenderer</td>
            </tr>
            <tr>
                <td>2</td>
                <td>Distortion</td>
+               <td>ParticleSystemRenderer</td>
            </tr>
            <tr>
                <td>3</td>
                <td>Jet</td>
+               <td>ParticleSystemRenderer</td>
            </tr>
            <tr>
                <td>4</td>
                <td>EngiMesh</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
            <tr>
                <td>5</td>
                <td>SprintDust</td>
+               <td>ParticleSystemRenderer</td>
            </tr>
        </tbody>
    </table>
@@ -124,57 +135,70 @@ In the example code, there is an array of renderers. Here are the tables for van
        <thead>
            <tr>
                <th>Renderer index</th>
-               <th>Mesh name</th>
+               <th>Renderer object name</th>
+               <th>Renderer type</th>
            </tr>
        </thead>
        <tbody
            <tr>
                <td>0</td>
                <td>BowString</td>
+               <td>LineRenderer</td>
            </tr>
            <tr>
                <td>1</td>
                <td>BowMesh</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
            <tr>
                <td>2</td>
                <td>Quad</td>
+               <td>MeshRenderer</td>
            </tr>
            <tr>
                <td>3</td>
                <td>Quad</td>
+               <td>MeshRenderer</td>
            </tr>
            <tr>
                <td>4</td>
                <td>Flash</td>
+               <td>ParticleSystemRenderer</td>
            </tr>
            <tr>
                <td>5</td>
                <td>Quad</td>
+               <td>MeshRenderer</td>
            </tr>
            <tr>
                <td>6</td>
                <td>Quad</td>
+               <td>MeshRenderer</td>
            </tr>
            <tr>
                <td>7</td>
                <td>Quad</td>
+               <td>MeshRenderer</td>
            </tr>
            <tr>
                <td>8</td>
                <td>Quad</td>
+               <td>MeshRenderer</td>
            </tr>
            <tr>
                <td>9</td>
                <td>Quad</td>
+               <td>MeshRenderer</td>
            </tr>
            <tr>
                <td>10</td>
                <td>HuntressMesh</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
            <tr>
                <td>11</td>
                <td>HuntressScarfMesh</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
        </tbody>
    </table>
@@ -185,41 +209,50 @@ In the example code, there is an array of renderers. Here are the tables for van
        <thead>
            <tr>
                <th>Renderer index</th>
-               <th>Mesh name</th>
+               <th>Renderer object name</th>
+               <th>Renderer type</th>
            </tr>
        </thead>
        <tbody
            <tr>
                <td>0</td>
                <td>Jets, Right</td>
+               <td>MeshRenderer</td>
            </tr>
            <tr>
                <td>1</td>
                <td>Jets, Left</td>
+               <td>MeshRenderer</td>
            </tr>
            <tr>
                <td>2</td>
                <td>Fire</td>
+               <td>ParticleSystemRenderer</td>
            </tr>
            <tr>
                <td>3</td>
                <td>JetsL</td>
+               <td>MeshRenderer</td>
            </tr>
            <tr>
                <td>4</td>
                <td>JetsR</td>
+               <td>MeshRenderer</td>
            </tr>
            <tr>
                <td>5</td>
                <td>FireRing</td>
+               <td>ParticleSystemRenderer</td>
            </tr>
            <tr>
                <td>6</td>
                <td>MageCapeMesh</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
            <tr>
                <td>7</td>
                <td>MageMesh</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
        </tbody>
    </table>
@@ -230,29 +263,35 @@ In the example code, there is an array of renderers. Here are the tables for van
        <thead>
            <tr>
                <th>Renderer index</th>
-               <th>Mesh name</th>
+               <th>Renderer object name</th>
+               <th>Renderer type</th>
            </tr>
        </thead>
        <tbody
            <tr>
                <td>0</td>
                <td>ContractingEnergy</td>
+               <td>ParticleSystemRenderer</td>
            </tr>
            <tr>
                <td>1</td>
                <td>FireEmission</td>
+               <td>ParticleSystemRenderer</td>
            </tr>
            <tr>
                <td>2</td>
                <td>BrightRing</td>
+               <td>ParticleSystemRenderer</td>
            </tr>
            <tr>
                <td>3</td>
                <td>MercMesh</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
            <tr>
                <td>4</td>
                <td>MercSwordMesh</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
        </tbody>
    </table>
@@ -263,33 +302,40 @@ In the example code, there is an array of renderers. Here are the tables for van
        <thead>
            <tr>
                <th>Renderer index</th>
-               <th>Mesh name</th>
+               <th>Renderer object name</th>
+               <th>Renderer type</th>
            </tr>
        </thead>
        <tbody
            <tr>
                <td>0</td>
                <td>GenericFootstepDust</td>
+               <td>ParticleSystemRenderer</td>
            </tr>
            <tr>
                <td>1</td>
                <td>SparkEmitter</td>
+               <td>ParticleSystemRenderer</td>
            </tr>
            <tr>
                <td>2</td>
                <td>GenericFootstepDust</td>
+               <td>ParticleSystemRenderer</td>
            </tr>
            <tr>
                <td>3</td>
                <td>SparkEmitter</td>
+               <td>ParticleSystemRenderer</td>
            </tr>
            <tr>
                <td>4</td>
                <td>RebarMesh</td>
+               <td>MeshRenderer</td>
            </tr>
            <tr>
                <td>5</td>
                <td>ToolbotMesh</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
        </tbody>
    </table>
@@ -300,37 +346,45 @@ In the example code, there is an array of renderers. Here are the tables for van
        <thead>
            <tr>
                <th>Renderer index</th>
-               <th>Mesh name</th>
+               <th>Renderer object name</th>
+               <th>Renderer type</th>
            </tr>
        </thead>
        <tbody
            <tr>
                <td>0</td>
                <td>TreebotBotMesh</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
            <tr>
                <td>1</td>
                <td>TreebotFlowerMesh</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
            <tr>
                <td>2</td>
                <td>TreebotLeafletMesh</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
            <tr>
                <td>3</td>
                <td>TreebotRootMesh</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
            <tr>
                <td>4</td>
                <td>Debris</td>
+               <td>ParticleSystemRenderer</td>
            </tr>
            <tr>
                <td>5</td>
                <td>Dust</td>
+               <td>ParticleSystemRenderer</td>
            </tr>
            <tr>
                <td>6</td>
                <td>Roots</td>
+               <td>ParticleSystemRenderer</td>
            </tr>
        </tbody>
    </table>
@@ -341,21 +395,25 @@ In the example code, there is an array of renderers. Here are the tables for van
        <thead>
            <tr>
                <th>Renderer index</th>
-               <th>Mesh name</th>
+               <th>Renderer object name</th>
+               <th>Renderer type</th>
            </tr>
        </thead>
        <tbody
            <tr>
                <td>0</td>
                <td>LoaderMechMesh</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
            <tr>
                <td>1</td>
                <td>PilotFemaleFoldedOverJumpsuit</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
            <tr>
                <td>2</td>
                <td>PilotFemaleMesh</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
        </tbody>
    </table>
@@ -366,25 +424,30 @@ In the example code, there is an array of renderers. Here are the tables for van
        <thead>
            <tr>
                <th>Renderer index</th>
-               <th>Mesh name</th>
+               <th>Renderer object name</th>
+               <th>Renderer type</th>
            </tr>
        </thead>
        <tbody
            <tr>
                <td>0</td>
                <td>Goo</td>
+               <td>MeshRenderer</td>
            </tr>
            <tr>
                <td>1</td>
                <td>Goo</td>
+               <td>ParticleSystemRenderer</td>
            </tr>
            <tr>
                <td>2</td>
                <td>CrocoMesh</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
            <tr>
                <td>3</td>
                <td>CrocoSpineMesh</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
        </tbody>
    </table>
@@ -395,37 +458,74 @@ In the example code, there is an array of renderers. Here are the tables for van
        <thead>
            <tr>
                <th>Renderer index</th>
-               <th>Mesh name</th>
+               <th>Renderer object name</th>
+               <th>Renderer type</th>
            </tr>
        </thead>
        <tbody
            <tr>
                <td>0</td>
                <td>Captain</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
            <tr>
                <td>1</td>
                <td>CaptainHat</td>
+               <td>MeshRenderer</td>
            </tr>
            <tr>
                <td>2</td>
                <td>CaptainChestArmor</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
            <tr>
                <td>3</td>
                <td>CaptainCoat</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
            <tr>
                <td>4</td>
                <td>CaptainGunArm</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
            <tr>
                <td>5</td>
                <td>CaptainHead</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
            <tr>
                <td>6</td>
                <td>CaptainUndercoat</td>
+               <td>SkinnedMeshRenderer</td>
+           </tr>
+       </tbody>
+   </table>
+</details>
+<details>
+    <summary>CommandoCopy</summary>
+    <table>
+       <thead>
+           <tr>
+               <th>Renderer index</th>
+               <th>Renderer object name</th>
+               <th>Renderer type</th>
+           </tr>
+       </thead>
+       <tbody
+           <tr>
+               <td>0</td>
+               <td>GunMesh.001</td>
+               <td>MeshRenderer</td>
+           </tr>
+           <tr>
+               <td>1</td>
+               <td>GunMesh</td>
+               <td>MeshRenderer</td>
+           </tr>
+           <tr>
+               <td>2</td>
+               <td>CommandoMesh</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
        </tbody>
    </table>
@@ -436,13 +536,15 @@ In the example code, there is an array of renderers. Here are the tables for van
        <thead>
            <tr>
                <th>Renderer index</th>
-               <th>Mesh name</th>
+               <th>Renderer object name</th>
+               <th>Renderer type</th>
            </tr>
        </thead>
        <tbody
            <tr>
                <td>0</td>
                <td>EngiTurretMesh</td>
+               <td>SkinnedMeshRenderer</td>
            </tr>
        </tbody>
    </table>
