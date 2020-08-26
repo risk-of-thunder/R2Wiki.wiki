@@ -500,7 +500,7 @@ namespace SkinTest
             var bodyPrefab = survivorDef.bodyPrefab;
 
             //Getting necessary components
-            var renderers = bodyPrefab.GetComponentsInChildren<Renderer>();            
+            var renderers = bodyPrefab.GetComponentsInChildren<Renderer>(true);            
             var skinController = bodyPrefab.GetComponentInChildren<ModelSkinController>();
             var mdl = skinController.gameObject;
 
