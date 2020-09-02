@@ -16,24 +16,22 @@ It will be a C# Class Library (.NET Standard)
 ## Step 2 : Beginning Code
 
 To begin your mod, copy and paste the below, substituting for your own names where suitable.
-***
-    using BepInEx;
+```c#
+using BepInEx;
 
-    namespace MyUserName
+namespace MyUserName
+{
+    [BepInDependency("com.bepis.r2api")]
+    //Change these
+    [BepInPlugin("com.MyCompanyName.MyModName", "My Mod's Title and if we see this exact name on Thunderstore we will deprecate your mod", "1.0.0")]
+    public class MyModName : BaseUnityPlugin
     {
-        [BepInDependency("com.bepis.r2api")]
-        //Change these
-        [BepInPlugin("com.MyCompanyName.MyModName", "My Mod's Title and if we see this exact name on Thunderstore we will deprecate your mod", "1.0.0")]
-        public class MyModName:BaseUnityPlugin
+        public void Awake()
         {
-            public void Awake()
-            {
-            }
         }
     }
-
-
-***
+}
+```
 
 
 ## Step 3 : Setting up your project
@@ -75,10 +73,12 @@ Now, back in our Visual Studio file, we can begin modding.
 `Awake()` is a function that is called when the game begins, this means that all of the code in between the following two curly brackets will run when the game starts.
 
 Test this out:
-    public void Awake()
-    {
-        Chat.AddMessage("Loaded MyModName!");
-    }
+```c#
+public void Awake()
+{
+    Chat.AddMessage("Loaded MyModName!");
+}
+```
 
 ## Step 7
 
@@ -93,32 +93,32 @@ Alright, now you know all the basics, let's start modding.
 A "Hook" is basically a piece of code that tells BepInEx where we want our mod to start executing, in this case it's the Huntress's ArrowRain Function (or whatever you found with dnSpy)
 
 A very basic hook goes as follows:
-
-    On.[Function you want to edit] += (orig,self) =>
-    {
-        // [The code you want to run]
-        orig(self);
-    };
-
+```c#
+On.[Function you want to edit] += (orig,self) =>
+{
+    // [The code you want to run]
+    orig(self);
+};
+```
 'orig' is the original function in the game, if you don't want to outright replace the function, you need to call orig(self) at the end of your function, or at the start if you want to run after it!
 
 'self' allows you to access member variables, with dnSpy, these are the variables you see at the very bottom of the file, that aren't in any particular function.
 
 So, Our code will be 
+```c#
+public void Awake()
+{
+    Chat.AddMessage("Loaded MyModName!");
+    On.EntityStates.Huntress.ArrowRain.OnEnter += (orig, self) =>
+    {
+        // [The code we want to run]
 
-        public void Awake()
-        {
-            Chat.AddMessage("Loaded MyModName!");
-            On.EntityStates.Huntress.ArrowRain.OnEnter += (orig, self) =>
-            {
-                // [The code we want to run]
-
-                // Call the original function (orig)
-                // on the object it's normally called on (self)
-                orig(self);
-            };
-        }
-
+        // Call the original function (orig)
+        // on the object it's normally called on (self)
+        orig(self);
+    };
+}
+```
 ## Step 9 : Editing Values
 
 Alright, now we know where to put code that we want to run when a huntress uses Arrow Rain!
