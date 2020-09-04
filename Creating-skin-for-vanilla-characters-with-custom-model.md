@@ -152,12 +152,12 @@ In the example code, there is an array of renderers. Here are the tables for van
            </tr>
            <tr>
                <td>2</td>
-               <td>Quad</td>
+               <td>Quad 1</td>
                <td>MeshRenderer</td>
            </tr>
            <tr>
                <td>3</td>
-               <td>Quad</td>
+               <td>Quad 2</td>
                <td>MeshRenderer</td>
            </tr>
            <tr>
@@ -167,27 +167,27 @@ In the example code, there is an array of renderers. Here are the tables for van
            </tr>
            <tr>
                <td>5</td>
-               <td>Quad</td>
+               <td>Quad Cluster 1</td>
                <td>MeshRenderer</td>
            </tr>
            <tr>
                <td>6</td>
-               <td>Quad</td>
+               <td>Quad Cluster 2</td>
                <td>MeshRenderer</td>
            </tr>
            <tr>
                <td>7</td>
-               <td>Quad</td>
+               <td>Quad Cluster 3</td>
                <td>MeshRenderer</td>
            </tr>
            <tr>
                <td>8</td>
-               <td>Quad</td>
+               <td>Quad Cluster 4</td>
                <td>MeshRenderer</td>
            </tr>
            <tr>
                <td>9</td>
-               <td>Quad</td>
+               <td>Quad Cluster 5</td>
                <td>MeshRenderer</td>
            </tr>
            <tr>
