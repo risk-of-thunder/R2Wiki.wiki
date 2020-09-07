@@ -115,7 +115,12 @@ NOTE - if you copy these DLLs into `libs/`, do NOT add Risk of Rain DLLs to vers
 
 VSCode can auto-generate a "build" task for a .NET project that runs `dotnet build` or `dotnet msbuild`.
 
-TODO - write a better note about this.
+Go to `Terminal > Run Build Task`:
+- click dialog "No build task found. Configure Build Task ..."
+- "Create tasks.json" from template (VSCode will auto-generate a `tasks.json`)
+- Select `.NET Core` since this project builds via `dotnet`.
+
+You can see VSCode has filled out a tasks.json file that defines a build command that calls `dotnet build` with some additional arguments. This build task can now be run with `ctrl + shift + b` every time you want to build the project.
 
 ## Building Directly with `dotnet`
 
@@ -141,6 +146,23 @@ The target will now be under `bin/Release`.
 
 See: [Build Events](https://github.com/risk-of-thunder/R2Wiki/wiki/Build-Events) page that describes workflows while using Visual Studio.
 
-Visual Studio Code also supports tasks that can make e.g. copying the result DLL to your BepInEx/plugins folder automated after running builds.
+Visual Studio Code also supports tasks that can be added in `.vscode/tasks.json`
 
-TODO - write a few notes on custom VSCode tasks (although they are fairly straightforward to set up).
+## Copy result DLL to BepInEx directory
+
+Create a directory in your `BepInEx/plugins` directory to store your plugin, e.g. `SamplePlugin/`.
+
+Then add the following to your the tasks list in tasks.json for this project, adjusting paths as necessary:
+
+```json
+        {
+            "label": "deploy",
+            "command": "Copy-Item",
+            "type": "shell",
+            "args": [
+                "SamplePlugin/bin/Debug/netstandard2.0/SamplePlugin.dll",
+                "D:/Program Files (x86)/Steam/steamapps/common/Risk of Rain 2/BepInEx/plugins/SamplePlugin/"
+            ],
+            "group": "build"
+        }
+```
