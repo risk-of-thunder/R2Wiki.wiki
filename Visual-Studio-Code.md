@@ -137,8 +137,10 @@ D:\Mods\SamplePlugin > dotnet msbuild /p:Configuration=Release
 
 The target will now be under `bin/Release`.
 
-# Tooling
+# Build Events
 
-See: [Tooling](https://github.com/risk-of-thunder/R2Wiki/wiki/Tooling) page that describes workflow while using Visual Studio.
+See: [Build Events](https://github.com/risk-of-thunder/R2Wiki/wiki/Build-Events) page that describes workflows while using Visual Studio.
+
+Visual Studio Code also supports tasks that can make e.g. copying the result DLL to your BepInEx/plugins folder automated after running builds.
 
 TODO - write a few notes on custom VSCode tasks (although they are fairly straightforward to set up).
