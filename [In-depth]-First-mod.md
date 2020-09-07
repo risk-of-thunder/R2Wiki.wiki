@@ -51,6 +51,22 @@ In here, select 'UnityEngine', 'UnityEngine.Networking', 'UnityEngine.CoreModule
 
 Finally, click "OK", this will apply your references (May take quite a while, be patient.)
 
+#### Adding References
+
+If you're new to C#, adding references to DLLs will add XML lines in the `.csproj` file for your project that look like this:
+```xml
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>C:\Program Files (x86)\Steam\steamapps\common\Risk of Rain 2\BepInEx\core\0Harmony.dll</HintPath>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>C:\Program Files (x86)\Steam\steamapps\common\Risk of Rain 2_Data\Managed\Assembly-CSharp.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+```
+
+These lines can be added manually to the `.csproj` file (which is required if not using Visual Studio), and the `HintPath` directives can be relative instead of absolute (e.g. `..\libs\0Harmony.dll`), which makes collaborating on mods with others easier.
+
 ## Step 4 : Using ...
 
 At the very top of your file, before the namespace, add a few empty lines.
