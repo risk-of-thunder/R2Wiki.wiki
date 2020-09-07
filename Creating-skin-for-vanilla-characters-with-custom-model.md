@@ -502,35 +502,6 @@ In the example code, there is an array of renderers. Here are the tables for van
    </table>
 </details>
 <details>
-    <summary>CommandoCopy</summary>
-    <table>
-       <thead>
-           <tr>
-               <th>Renderer index</th>
-               <th>Renderer object name</th>
-               <th>Renderer type</th>
-           </tr>
-       </thead>
-       <tbody
-           <tr>
-               <td>0</td>
-               <td>GunMesh.001</td>
-               <td>MeshRenderer</td>
-           </tr>
-           <tr>
-               <td>1</td>
-               <td>GunMesh</td>
-               <td>MeshRenderer</td>
-           </tr>
-           <tr>
-               <td>2</td>
-               <td>CommandoMesh</td>
-               <td>SkinnedMeshRenderer</td>
-           </tr>
-       </tbody>
-   </table>
-</details>
-<details>
     <summary>EngiTurret (both variants)</summary>
     <table>
        <thead>
