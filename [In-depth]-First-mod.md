@@ -1,5 +1,5 @@
 ### Requirements
-* - Visual Studio
+* - Visual Studio / [Visual Studio Code](https://github.com/risk-of-thunder/R2Wiki/wiki/Visual-Studio-Code)
 * - dnSpy
 * - RoR2
 * - BepInEx
