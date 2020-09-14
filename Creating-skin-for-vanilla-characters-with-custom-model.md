@@ -535,6 +535,7 @@ using UnityEngine;
 
 namespace SkinTest
 {
+    [NetworkCompatibility(CompatibilityLevel.NoNeedForSync)]
     [R2APISubmoduleDependency(nameof(PrefabAPI), nameof(LoadoutAPI), nameof(SurvivorAPI), nameof(ResourcesAPI))]
     [BepInDependency("com.bepis.r2api")]
     [BepInPlugin(
