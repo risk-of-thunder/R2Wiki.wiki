@@ -2,7 +2,7 @@
 This guide will describe a process of creating a mod that will add a skin with a custom model into `RiskOfRain 2`.
 I will not go deep into describing everything. So, before reading this you should be familiar with:
 
-* [How to create simple mod](https://github.com/risk-of-thunder/R2Wiki/wiki/Baby's-First-Mod)
+* How to create a simple mod ([boilerplate project](https://github.com/risk-of-thunder/R2Wiki/wiki/Baby's-First-Mod) | [manual project creation](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod))
 * How to work in Blender.
 * Unity
 
@@ -28,7 +28,7 @@ You should be able to move bones in pose mode and mesh will be distorted as you 
 ![](https://cdn.discordapp.com/attachments/706089456855154778/742381050600357989/AppliedWeights.jpg)
 
 ## Unity
-First of all, you need to use the `2018.4.16f` version of Unity, otherwise, the game will not be able to load your Assetundle.
+First of all, you need to use the [`2018.4.16f` version of Unity](https://download.unity3d.com/download_unity/e6e9ca02b32a/Windows64EditorInstaller/UnitySetup64-2018.4.16f1.exe), otherwise, the game will not be able to load your Assetundle.
 
 Create a new Unity project, drag the Blender file into assets. Open the imported asset, select mesh, and press ctrl+d it will duplicate mesh into its own asset, so you can build AssetBundle without excessive things from the Blender file. You can do the same thing with the material, or create new in Unity.
 Should be looking something like this
@@ -43,7 +43,7 @@ Select what you need for AssetBundle and drag it to the AssetBundles window, cre
 Switch to the `Build` tab and press the build button. This will create AssetBundle in `{YourUnityProject}\AssetBundles\StandaloneWindows` folder.
 
 ## Visual studio
-Create/use a boilerplate project.
+Create/[use a boilerplate](https://github.com/risk-of-thunder/R2Wiki/wiki/Baby's-First-Mod) visual studio project.
 Drag and drop your AssetBundle file into the project.
 
 ![](https://cdn.discordapp.com/attachments/706089456855154778/742381035773231184/ImportAssetBundle.jpg)
