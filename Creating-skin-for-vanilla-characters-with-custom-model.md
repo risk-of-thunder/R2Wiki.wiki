@@ -17,7 +17,7 @@ As you can see, the model I have chosen not fit into Commando's armature
 
 ![](https://cdn.discordapp.com/attachments/706089456855154778/742381040806395954/ImportModel.jpg)
 
-I have distorted the model a bit and changed armature's pose because the model is in T-pose.
+I have distorted the model a bit and changed the armature's pose because the model is in T-pose.
 
 ![](https://cdn.discordapp.com/attachments/706089456855154778/742381045990817912/MatchMeshWithArmature.jpg)
 
@@ -28,13 +28,15 @@ You should be able to move bones in pose mode and mesh will be distorted as you 
 ![](https://cdn.discordapp.com/attachments/706089456855154778/742381050600357989/AppliedWeights.jpg)
 
 ## Unity
-Create a new Unity project, drag Blender file into assets. Open imported asset, select mesh, and press ctrl+d it will duplicate mesh into its own asset, so you can build AssetBundle without excessive things from blender file. You can do the same thing with the material, or create new in Unity.
+First of all, you need to use the `2018.4.16f` version of Unity, otherwise, the game will not be able to load your Assetundle.
+
+Create a new Unity project, drag the Blender file into assets. Open the imported asset, select mesh, and press ctrl+d it will duplicate mesh into its own asset, so you can build AssetBundle without excessive things from the Blender file. You can do the same thing with the material, or create new in Unity.
 Should be looking something like this
 
 ![](https://cdn.discordapp.com/attachments/706089456855154778/742381037618855937/ImportIntoUnity.jpg)
 
 Now enable `AssetBundle Browser` package, and open `AssetBundles` window (In top panel: Window -> AssetBundle Browser).
-Select what you need for AssetBundle and drag it to AssetBundles window, create 1 AssetBundle
+Select what you need for AssetBundle and drag it to the AssetBundles window, create 1 AssetBundle
 
 ![](https://cdn.discordapp.com/attachments/706089456855154778/742381029003886592/DragAndDropAssets.jpg)
 
