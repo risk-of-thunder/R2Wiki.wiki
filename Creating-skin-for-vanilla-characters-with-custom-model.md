@@ -533,6 +533,7 @@ using System;
 using System.Reflection;
 using UnityEngine;
 
+//Change `SkinTest` to your project name
 namespace SkinTest
 {
     [NetworkCompatibility(CompatibilityLevel.NoNeedForSync)]
