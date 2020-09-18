@@ -286,11 +286,13 @@ static Texture2D LoadTexture2D( Byte[] resourceBytes )
     if( resourceBytes == null ) throw new ArgumentNullException( nameof( resourceBytes ) );
 	
     //Create a temporary texture, then load the texture onto it.
-    var tempTex = new Texture2D( 128, 128, TextureFormat.RGBAFloat, false );
+    var tempTex = new Texture2D( 128, 128, TextureFormat.RGBA32, false );
     tempTex.LoadImage( resourceBytes, false );
 	
     return tempTex;
 }
+
+If you recieve an error that your images are a bitmap instead of a byte[], remove the .png from their filenames.
 
 ```
 
