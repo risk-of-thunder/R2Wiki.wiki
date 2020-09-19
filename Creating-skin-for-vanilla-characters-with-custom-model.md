@@ -30,7 +30,7 @@ You should be able to move bones in pose mode and mesh will be distorted as you 
 ## Unity
 First of all, you need to use the [`2018.4.16f` version of Unity](https://download.unity3d.com/download_unity/e6e9ca02b32a/Windows64EditorInstaller/UnitySetup64-2018.4.16f1.exe), otherwise, the game will not be able to load your Assetundle.
 
-Create a new Unity project, drag the Blender file into assets. Open the imported asset, select mesh, and press ctrl+d it will duplicate mesh into its own asset, so you can build AssetBundle without excessive things from the Blender file. You can do the same thing with the material, or create new in Unity.
+Create a new Unity project, drag the Blender file into assets. Open the imported asset, select mesh, and press ctrl+d it will duplicate mesh into its asset, so you can build AssetBundle without excessive things from the Blender file. You can do the same thing with the material, or create new in Unity.
 Should be looking something like this
 
 ![](https://cdn.discordapp.com/attachments/706089456855154778/742381037618855937/ImportIntoUnity.jpg)
@@ -538,9 +538,13 @@ using UnityEngine;
 //Change `SkinTest` to your project name
 namespace SkinTest
 {
+    //Marks mod as client-side
     [NetworkCompatibility(CompatibilityLevel.NoNeedForSync)]
-    [R2APISubmoduleDependency(nameof(PrefabAPI), nameof(LoadoutAPI), nameof(SurvivorAPI), nameof(ResourcesAPI))]
+    //Requests `R2API` submodules
+    [R2APISubmoduleDependency(nameof(PrefabAPI), nameof(LoadoutAPI), nameof(SurvivorAPI), nameof(ResourcesAPI), nameof(LanguageAPI))]
+    //Adds dependency to `R2API`
     [BepInDependency("com.bepis.r2api")]
+    //Definition of a mod
     [BepInPlugin(
         //The GUID should be a unique ID for this plugin, which is human readable (as it is used in places like the config). Java package notation is commonly used, which is "com.[your name here].[your plugin name here]"
         "com.MyName.IHerebyGrantPermissionToDeprecateMyModFromThunderstoreBecauseIHaveNotChangedTheName",
@@ -549,6 +553,7 @@ namespace SkinTest
         //The version number just specifies what version the plugin is.
         "1.0.0")]
 
+    //Rename `SkinTest` to match your .cs file name
     public class SkinTest : BaseUnityPlugin
     {
         private void Awake()
@@ -557,7 +562,7 @@ namespace SkinTest
             using (var assetStream = Assembly.GetExecutingAssembly().GetManifestResourceStream("SkinTest.lumberjackskin"))
             {
                 var MainAssetBundle = AssetBundle.LoadFromStream(assetStream);
-                //This string value will be used as a part of resource path. Prefferably it shoudl be mod name
+                //This string value will be used as a part of resource path. Replace `@SkinTest` with your name prefferably it should be `@{mod name}`
                 ResourcesAPI.AddProvider(new AssetBundleResourcesProvider("@SkinTest", MainAssetBundle));
             }
 
@@ -568,6 +573,11 @@ namespace SkinTest
 
                 AddLumberJackSkin();
             };
+
+            //Adding language token, so every time game sees `LUMBERJACK_SKIN` it will be replaced with `Lumberjack`
+            //You can also use `LanguageAPI.Add("TOKEN", "Value", "Language")` to add localization for specific language
+            //For example `LanguageAPI.Add("LUMBERJACK_SKIN", "Дровосек", "RU")`
+            LanguageAPI.Add("LUMBERJACK_SKIN", "Lumberjack");
         }
 
         private void AddLumberJackSkin()
@@ -583,36 +593,58 @@ namespace SkinTest
 
             var skin = new LoadoutAPI.SkinDefInfo
             {
+                //Icon for your skin in the game, it can be any image, or you can use `LoadoutAPI.CreateSkinIcon` to easily create an icon that looks similar to the icons in the game.
                 Icon = LoadoutAPI.CreateSkinIcon(Color.black, Color.white, new Color(0.5F, 0.3F, 0), Color.white),
+                //Replace `LumberJackCommando` with your skin name that can be used to access it through the code
                 Name = "LumberJackCommando",
+                //Replace `LUMBERJACK_SKIN` with your token
                 NameToken = "LUMBERJACK_SKIN",
                 RootObject = mdl,
                 //Defining skins that will be applyed before our.
+                //Default skin index - 0, Monsoon skin index - 1
+                //Or you can use `BaseSkins = Array.Empty<SkinDef>(),` if you don't want to add base skin
                 //Because we will replace only Commando mesh, but not his pistols we have to use base skin.
                 BaseSkins = new SkinDef[] { skinController.skins[0] },
+                //Name of achievement after which skin will be unlocked
+                //Leave that field empty if you want skin to be always available 
                 UnlockableName = "",
+                //This is used to disable/enable some gameobjects in body prefab.
                 GameObjectActivations = new SkinDef.GameObjectActivation[0],
-                //Here we define that Commando mesh will use our material, also other materials can be replaced.
+                //This is used to define which material should be used on a specific renderer.
+                //Only one material per renderer(mesh) is can be used
                 RendererInfos = new CharacterModel.RendererInfo[]
                 {
+                    //To add another material replacement simply copy past this block right after and add `,` after the first one.
                     new CharacterModel.RendererInfo
                     {
+                        //Loading material from AssetBundle replace "@SkinTest:Assets/Resources/matLumberJack.mat" with your value.
+                        //It should be in this format `{provider name}:{path to asset in unity}`
+                        //To get path to asset you can right click on your asset in Unity and select `Copy path` option
                         defaultMaterial = Resources.Load<Material>("@SkinTest:Assets/Resources/matLumberJack.mat"),
+                        //Should mesh cast shadows
                         defaultShadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On,
+                        //Should mesh be ignored by overlays. For example shield outline from `Personal Shield Generator`
                         ignoreOverlays = false,
+                        //Which renderer(mesh) to replace.
+                        //Index you need can be found here: https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-skin-for-vanilla-characters-with-custom-model#renderers
                         renderer = renderers[2]
                     }
                 },
-                //Here we define that Commando mesh will be replaced by our mesh, also other meshes can be replaced.
+                //This is used to define which mesh should be used on a specific renderer.
                 MeshReplacements = new SkinDef.MeshReplacement[]
                 {
+                    //To add another mesh replacement simply copy past this block right after and add `,` after the first one.
                     new SkinDef.MeshReplacement
                     {
+                        //Loading mesh from AssetBundle look at material replacement commentary to learn about how value should be changed.
                         mesh = Resources.Load<Mesh>("@SkinTest:Assets/Resources/LumberJack.mesh"),
+                        //Index you need can be found here: https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-skin-for-vanilla-characters-with-custom-model#renderers
                         renderer = renderers[2]
                     }
                 },
+                //You probably don't need to touch this line
                 ProjectileGhostReplacements = new SkinDef.ProjectileGhostReplacement[0],
+                //This is used to add skins for minions e.g. EngiTurrets
                 MinionSkinReplacements = new SkinDef.MinionSkinReplacement[0]
             };
 
