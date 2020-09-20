@@ -35,7 +35,7 @@ Should be looking something like this
 
 ![](https://cdn.discordapp.com/attachments/706089456855154778/742381037618855937/ImportIntoUnity.jpg)
 
-Now enable `AssetBundle Browser` package, and open `AssetBundles` window (In top panel: Window -> AssetBundle Browser).
+Now install `AssetBundle Browser` package (In top panel: Window -> Package Manager), and open `AssetBundles` window (In top panel: Window -> AssetBundle Browser).
 Select what you need for AssetBundle and drag it to the AssetBundles window, create 1 AssetBundle
 
 ![](https://cdn.discordapp.com/attachments/706089456855154778/742381029003886592/DragAndDropAssets.jpg)
