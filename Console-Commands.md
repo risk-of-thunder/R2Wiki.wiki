@@ -20,7 +20,7 @@ So command follows this general format:
 
 e.g. if we have a command called `give_item` which takes 3 arguments in order args[0]=partial itemname, args[1]=count, args[2]=playerIndex (this is a real example from DebugToolkit, simplified for sake of tutorial)
 
-`give_item behemoth 10 0` will give 10 of brilliant behemothto player at index 0 (this is usually the host).
+`give_item behemoth 10 0` will give 10 of brilliant behemoth to player at index 0 (this is usually the host).
 
 ## CommandHelper
 
