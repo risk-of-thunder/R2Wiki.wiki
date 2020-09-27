@@ -46,5 +46,5 @@ Please check the sidebar for available pages!
 * [Resources Paths](https://github.com/risk-of-thunder/R2Wiki/wiki/Resources-Paths)
 * [Items & Equipments IDs and Names](https://github.com/risk-of-thunder/R2Wiki/wiki/Item-&-Equipment-IDs-and-Names)
 * [Dumping assets](https://github.com/risk-of-thunder/R2Wiki/wiki/Dumping-the-Unity-Assets) / [Method 2](https://github.com/risk-of-thunder/R2Wiki/wiki/Asset-Extraction)
-* [Layers](https://github.com/risk-of-thunder/R2Wiki/wiki/Layers)
+* [Layers](https://github.com/risk-of-thunder/R2Wiki/wiki/Layers-&-collisions)
 * [Scene names](https://github.com/risk-of-thunder/R2Wiki/wiki/List-of-scene-names)
