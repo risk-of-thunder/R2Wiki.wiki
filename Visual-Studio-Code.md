@@ -22,6 +22,8 @@ Open this folder in VSCode, and open a Terminal. We will use the `dotnet` CLI to
 D:\Mods\SamplePlugin > dotnet new sln
 
 D:\Mods\SamplePlugin > dotnet new classlib -o SamplePlugin
+
+D:\Mods\SamplePlugin > dotnet sln add .\SamplePlugin\SamplePlugin.csproj
 ```
 
 After running these commands, your directory should look like this:
