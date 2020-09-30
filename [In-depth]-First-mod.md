@@ -67,6 +67,9 @@ If you're new to C#, adding references to DLLs will add XML lines in the `.cspro
 
 These lines can be added manually to the `.csproj` file, and the `HintPath` directives can be relative instead of absolute (e.g. `..\libs\0Harmony.dll`), which makes collaborating on mods with others easier.
 
+**If you cannot add a Reference due to the button not being available, please make sure you have .NET Desktop Development installed from the Visual Studio Installer under Workloads**
+[Image showing the install. ](https://i.imgur.com/6rkVz7I.png)
+
 ## Step 4 : Using ...
 
 At the very top of your file, before the namespace, add a few empty lines.
