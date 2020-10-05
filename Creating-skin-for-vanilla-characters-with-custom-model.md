@@ -524,6 +524,46 @@ In the example code, there is an array of renderers. Here are the tables for van
        </tbody>
    </table>
 </details>
+<h3>Non released characters</h3>
+<details>
+    <summary>Bandit</summary>
+    <table>
+       <thead>
+           <tr>
+               <th>Renderer index</th>
+               <th>Renderer object name</th>
+               <th>Renderer type</th>
+           </tr>
+       </thead>
+       <tbody
+           <tr>
+               <td>0</td>
+               <td>BanditPistolMeshHip</td>
+               <td>MeshRenderer</td>
+           </tr>
+           <tr>
+               <td>1</td>
+               <td>BanditShotgunMesh</td>
+               <td>MeshRenderer</td>
+           </tr>
+           <tr>
+               <td>2</td>
+               <td>BanditPistolMeshHand</td>
+               <td>MeshRenderer</td>
+           </tr>
+           <tr>
+               <td>3</td>
+               <td>BanditCoatMesh</td>
+               <td>SkinnedMeshRenderer</td>
+           </tr>
+           <tr>
+               <td>4</td>
+               <td>BanditMesh</td>
+               <td>SkinnedMeshRenderer</td>
+           </tr>
+       </tbody>
+   </table>
+</details>
 </details>
 
 # Example code
