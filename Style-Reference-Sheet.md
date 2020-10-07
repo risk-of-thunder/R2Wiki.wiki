@@ -22,4 +22,4 @@ And they looks like this:
 
 This [link](http://digitalnativestudios.com/textmeshpro/docs/rich-text/) showcases the Rich Text from TextMesh Pro, it shows every other form of customization available to the Developer and you are not limited to the preset Styles Hopoo created. 
 
-You can also see live previews in your browser [here: https://xuerian.github.io/RoR2LanguageEditor/](https://xuerian.github.io/RoR2LanguageEditor/)
+You can also see live previews in your browser here: [https://xuerian.github.io/RoR2LanguageEditor/](https://xuerian.github.io/RoR2LanguageEditor/)
