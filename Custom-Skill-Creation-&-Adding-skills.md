@@ -104,7 +104,7 @@ namespace MyNameSpace
             };
             
             //Note; if your character does not originally have a skill family for this, use the following:
-            //skillyFamily.variants = new SkillFamily.Variant[1]; // substitute 1 for the number of skill variants you are implementing
+            //skillFamily.variants = new SkillFamily.Variant[1]; // substitute 1 for the number of skill variants you are implementing
 
             //If this is the default/first skill, copy this code and remove the //,
             //skillFamily.variants[0] = new SkillFamily.Variant
