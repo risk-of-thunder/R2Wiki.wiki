@@ -1,11 +1,9 @@
 # Foreword
-[Credits to r/riskofrainmods wiki for contributions](https://www.reddit.com/r/riskofrainmods/) & to everyone who adds revisions thereafter.
-
 **If you do not like to read then skip to downloading the mod manager, you can always refer back to this if you're stuck**
 
 Reading mod descriptions and doing research on issues is recommended if you want a pleasant modding experience. If you think you can skip doing these to save time now, you may end up spending time troubleshooting all because you missed something simple like single player only, not compatible with X, etc. 
 
-This guide assumes that you are familiar with basic Windows OS use such as the file and folder systems and with the file system of your own computer. It also assumes you know how to download and install programs and unzip archive files. If you lack a program to extract archive files, We recommend [7zip](http://www.7-zip.org/download.html) for this task. 
+This guide assumes that you are familiar with basic Windows OS use such as the file and folder systems and with the file system of your own computer. It also assumes you know how to download and install programs and unzip archive files. 
 
 **Note: You can still play Vanilla Risk of Rain 2 by launching via steam, riskofrain2.exe, a shortcut or clicking "Start Vanilla" inside a mod manager.**
 
@@ -37,7 +35,7 @@ Installing mods on r2modman is very simple once you have created and selected a 
 
 OR
 
-- Browse [Thunderstore](https://thunderstore.io/) and click "Install with Mod Manager", confirm "open r2modman?"(Tick the box for always allow if you never want to see the prompt again) and you're done.
+- Browse [Thunderstore](https://thunderstore.io/) and click "Install with Mod Manager", confirm "open r2modman?" (Tick the box for always allow if you never want to see the prompt again) and you're done.
 
 If you we're wondering what "Dependencies" are well.. To simplify it all mods are generally reliant on libraries which contain features for mods to utilize, thus these mods are dependent on them. All mods are dependent on BepEx(Allows execution of custom code in RoR2) and R2API(Full of all the basic features required to make mods) by default.
 
@@ -87,7 +85,7 @@ Remember to "Save changes" when you are done.
 3. Click on the "Locations" tab.
 4. Click "Browse profile folder"
 5. Navigate to "\BepInEx\config"
-6. Open the appropriate config for the mod you wish to configure with an appropriate text editor(We recommend [Notepad++](https://notepad-plus-plus.org/)).
+6. Open the appropriate config for the mod you wish to configure with any text editor.
 
 Remember to save when you are done.
 
