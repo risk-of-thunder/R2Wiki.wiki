@@ -83,20 +83,6 @@ You're on the modding wiki right now! Go click around and see some stuff. I'd re
 #### Where do I ask my development related questions?
 In the [modding server]( https://discord.gg/5MbXZvd)'s development channel, #development. Don't forget people might be a little busy but they usually respond quickly.
 
-#### Can we make custom items/survivors/maps?
-Sort of? Custom items can be made with [ItemLib](https://github.com/xiaoxiao921/ItemLib/), there is one map mod out so far but it goes around some mechanics of the game and someone managed to import one survivor.
-     Aside from [ItemLib](https://github.com/xiaoxiao921/ItemLib/), I don't think adding custom survivors has been documented. As for the map you can check out how [Risk of Ridiculous](https://github.com/x753/Risk-of-Ridiculous) adds a custom map.
-
-#### Can we edit models? Light colo(u)rs?
-Yes , see #disunity on the [modding discord server]( https://discord.gg/5MbXZvd), you might also be able to do without it if you're at least 250% smarter than me
-
-#### Bepinex doesn't load my mod!
-Make sure you add it as a dependency (Check top of boilerplate) and that you are not using a namespace that another mod uses
-
-#### My hook doesn't call the original function
-For an On. hook : Did you correctly call orig(self, args)
-     For an IL. hook : It's most likely crashing , ask @paddywan#6762 the [modding discord server]( https://discord.gg/5MbXZvd)'s #development channel, they're the resident IL wizard.
-
 ## Thunderstore
 
 #### The site is blocked and I can't download anything
