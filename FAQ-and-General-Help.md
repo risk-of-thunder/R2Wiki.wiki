@@ -2,6 +2,43 @@ Hi there, and welcome to the faq page. Thank you for taking your time reading th
 
 Before anything, please remember that the team running this Discord server and the mod developers are doing this in their free time and for free. Please be respectful :smile:
 
+## General
+
+#### I'm on console how can I use these mods?
+
+I am dearly sorry but currently there is no mod support for console. This would require considerable effort from hopoo and an agreement with each platform similar to what bethesda has, If you really want this on console then ask the Developers:
+
+- [Official Risk of Rain Twitter](https://twitter.com/RiskOfRain)
+- [Dev Team Member "Hopoo's" Twitter](https://twitter.com/the_hopoo)
+- [HopooGames's Twitter](https://twitter.com/HopooGames)
+- HopooGames's email: contact@hopoogames.com
+
+#### What do the Risk of Rain Developers think about modding, do they support it?
+
+They've made an official statement [here](https://steamcommunity.com/games/632360/announcements/detail/2536008342705603109) and have spoken about it in an interview with Woolie [here](https://www.youtube.com/watch?v=j0Mpqfl3L50). They haven't popped in to say hello to the modding discord nor do they provide an official modding API but they do support the modding community by trying not to break mods when updating the game and altering the code to make it more convenient for modders to slot in their mods. Their long term goal as stated in the interview is to stop mods breaking after every update.
+
+#### Why can't I play Prismatic trials?
+
+The Developers have asked that modded users stay out of prismatic trials since modded players likely have a different gameplay experience from vanilla players thus shouldn't get leaderboard placement.
+
+#### Can I still play modded with my vanilla friends?
+
+Yes you can by using the [Unmodded Version](https://thunderstore.io/package/frostycpu/UnmoddedVersion/) mod, however this limits you to client-side and sever-side/host mods. Mods that add completely new characters, enemies, skills, etc will not work.
+
+#### Will mods affect my ability to play vanilla?
+
+##### With a mod manager
+
+You can still play vanilla Risk of Rain 2 by launching via steam, "Risk of Rain 2.exe", a shortcut or clicking "Start Vanilla" inside a mod manager.
+
+##### Without a mod manager
+
+[You can still play vanilla Risk of Rain 2 if you set up your shortcuts appropriately using this guide.](https://github.com/risk-of-thunder/R2Wiki/wiki/Running-modded-and-unmodded-game-with-shortcuts)
+
+#### How do I configure my mods?
+
+Configs are located in /bepinex/config and can be opened with any text editor.
+
 ## Installation
 
 #### What do I need to play with mods?
@@ -57,23 +94,6 @@ Both of you need the same mod installation , alternatively you can install an ID
 
 #### How do I unlock every character after installing a survivor mod?
 This is due to a badly installed R2API , probably missing the monomod part
-
-## General
-
-#### What do the Risk of Rain 2 devs think about modding? Do they support it?
-They've made an official statement [here](https://steamcommunity.com/games/632360/announcements/detail/2536008342705603109). Though they haven't popped in to say hello to the modding server nor supported the modding community in any way, yet.
-
-#### Why can't I play quickplay/Prismatic trials?
-As eluded to just above , the developers asked that modded users stay out of these two.
-
-#### Do I risk anything if I find a way to?
-As of now , not really. Once Prismatic Trials become a real thing with rewards? Probably. But do know that we do not condone this and will not help you in doing so.
-
-#### Can I still play modded with my friends?
-Of course , all you need is an ID spoofing mod like this one https://thunderstore.io/package/baekhorangi/SteamBuildID/ if someone doesn't want to install mods for some reason. For the best results everyone in your lobby should also have the same mods as you to remove some lag/desync issues that may occur.
-
-#### How do I configure my mods?
-Configs are located in /bepinex/config and can be opened with any text editor.
 
 ## Development
 
