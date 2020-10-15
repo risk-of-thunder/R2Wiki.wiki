@@ -4,20 +4,22 @@ This wiki contains information and other resources to aid with modding Risk of R
 
 Please check the sidebar for available pages!
 
-## Installing Mods:
+## Installing Mods
+
+* [FAQ and General Help](https://github.com/risk-of-thunder/R2Wiki/wiki/FAQ-and-General-Help)
+* [Beginners Guide](https://github.com/risk-of-thunder/R2Wiki/wiki/Beginner's-Guide-for-Modding-Risk-of-Rain-2)
 * [How to install BepInEx](https://github.com/risk-of-thunder/R2Wiki/wiki/BepInEx) - It is the primary mod loader
-* [FAQ - Everything is on fire, help!](https://github.com/risk-of-thunder/R2Wiki/wiki/FAQ----Everything-is-on-fire,-help!)
 * [Vanilla & Modded installs](https://github.com/risk-of-thunder/R2Wiki/wiki/Running-modded-and-unmodded-game-with-shortcuts)
 * [BepInEx on Linux](https://github.com/risk-of-thunder/R2Wiki/wiki/Getting-BepInEx-Console-Working-on-Linux)
 
-## Starting Points for making mods
+## Beginner Mod Development Tutorials
 
 * [Create your first mod](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod) - build your first mod.
 * [Using R2API's Submodules](https://github.com/risk-of-thunder/R2Wiki/wiki/Using-R2API's-Submodules) (or how to solve: "API isn't loaded")
 * [Tooling](https://github.com/risk-of-thunder/R2Wiki/wiki/Tooling) - Find out what people are using
 * [Viewing the game's code with dnSpy](https://github.com/risk-of-thunder/R2Wiki/wiki/Code-Analysis-with-dnSpy)
 
-## Modding RoR2 In-Depth Tutorial
+## In-Depth/Advanced Mod Development Tutorials
 
 * [UNITY : What are prefabs - And how to dump them](https://github.com/risk-of-thunder/R2Wiki/wiki/Prefabs-and-reading-their-values)
 * [UNITY : MonoBehaviour](https://github.com/risk-of-thunder/R2Wiki/wiki/Unity-&-MonoBehaviour)
