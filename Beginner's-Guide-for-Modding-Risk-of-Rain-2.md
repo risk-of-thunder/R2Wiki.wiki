@@ -47,6 +47,10 @@ To disable all your mods rename the winhttp.dll in your Risk Of Rain 2 folder to
 
 [You can set up steam shortcuts to play both vanilla and modded by following this Guide!](https://github.com/risk-of-thunder/R2Wiki/wiki/Running-modded-and-unmodded-game-with-shortcuts).
 
+### Mod Configuration
+
+While some mods may have configuration in-game most have configuration files stored in "\BepInEx\config", You can alter the settings in these files with a text editor.
+
 # Mod Manager
 
 You can install mods [manually](https://github.com/risk-of-thunder/R2Wiki/wiki/FAQ----Everything-is-on-fire,-help!), but it will cause you and developers great pain in the long run so for the sake of everyone's sanity we implore you to use one. There are four managers that you can choose from currently. Three are for windows and one is for Linux. For now we will focus on [r2modman](https://thunderstore.io/package/ebkr/r2modman/) until the other managers are more feature complete and this guide can be generalized or expanded. 
