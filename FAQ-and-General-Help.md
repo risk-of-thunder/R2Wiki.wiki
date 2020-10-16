@@ -1,3 +1,4 @@
+## Foreword
 Hi there, and welcome to the faq page. Thank you for taking your time reading this. In here you will hopefully find answers to your questions. If you're still looking for an answer or further details on a specific question, please do not be afraid to ask in the [modding discord server]( https://discord.gg/5MbXZvd) in the channel #tech-support-read-faq.
 
 Before anything, please remember that the team running this Discord server and the mod developers are doing this in their free time and for free. Please be respectful :smile:
@@ -35,34 +36,34 @@ You can still play vanilla Risk of Rain 2 by launching via steam, "Risk of Rain 
 
 [You can still play vanilla Risk of Rain 2 if you set up your shortcuts appropriately using this guide.](https://github.com/risk-of-thunder/R2Wiki/wiki/Running-modded-and-unmodded-game-with-shortcuts)
 
+#### What mods should I get?
+
+Have a quick google or ask around on the discord's. There will be some varied opinions on what are the best mods and recommend mods but guides and some suggestions should help. Just open up the Thunderstore and start looking. Compile a list of what looks interesting, and if you still feel stuck, post that list to the Discord for more feedback.
+
+#### Haven't played in a good while, what's new?
+
+Look on Thunderstore sorting by last updated.
+
 #### How do I configure my mods?
 
-Configs are located in /bepinex/config and can be opened with any text editor.
+Configs are located in "\BepInEx\config" and can be opened with any text editor.
+
+#### I have no config files in "\BepInEx\config" how do I get them?
+
+You must launch the game with mods at least once for it to generate any configuration files so.. do that!
+
+#### I think I broke my config file. How can I fix it?
+
+Simply delete the config file and launch the game with mods again, It will generate a fresh copy for you to edit.
 
 ## Installation
 
-#### What do I need to play with mods?
-Most mods require BepInEx and R2API, both of which can be found in the [Thunderstore](https://thunderstore.io/). Some mods might require other mods or libraries to work. You can see this in the "This mod requires the following mods to function" section.
+#### How do I get started with mods?
 
-#### How do I install BepInEx and R2API?
-Once you've downloaded both BepInEx and R2API, you need to access your Risk of Rain 2 folder. Once there, open the BepInExPack archive. In there, you will find another folder named BepInExPack that contains 3 files. You will need those 3 files in the Risk of Rain 2 directory. To install R2API, open the archive and drag & drop the two folders (monomod and plugins) in the BepInEx folder.
-Alternatively, you can follow the instructions on in this [video]( https://wholesome-and-non-lewd.loli.graphics/IM9BpXdSJC8NroJH.mp4)
-
-You can also use one of the mod managers available on the [Thunderstore](https://thunderstore.io/)
-
-#### How do I install/update a mod?
-If the mod's readme contains no instructions, then you need to drag and drop the .dll file into /BepInEx/plugins. Other than that, follow what the readme says. To update just replace the old files with the new ones.
+[Please use the Beginners Guide](https://github.com/risk-of-thunder/R2Wiki/wiki/Beginner's-Guide-for-Modding-Risk-of-Rain-2).
 
 #### How can I be sure my install works?
 When you start Risk of Rain 2, a console/command prompt should appear. If there is a red wall of text, then something is wrong and, hopefully, we can solve that once we get to the common errors.
-
-#### I run Linux, can I still run Bepinex?
-Yes but there are a few more steps you need to take. Link to how [here](https://github.com/risk-of-thunder/R2Wiki/wiki/Getting-BepInEx-Console-Working-on-Linux).
-
-#### Is there a quick way to disable mods?
-You want to disable a single mod: Remove the .dll from the plugins folder
-     You want to disable all your mods: Rename the winhttp.dll in your Risk Of Rain 2 folder to winhttp.dll.dis. Should you want the mods back, you just rename the file back to winhttp.dll.
-     You can set up steam shortcuts to play both vanilla and modded by following this [guide](https://github.com/risk-of-thunder/R2Wiki/wiki/Running-modded-and-unmodded-game-with-shortcuts).
 
 ## Common errors
 
