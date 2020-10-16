@@ -5,7 +5,47 @@ Reading mod descriptions and doing research on issues is recommended if you want
 
 This guide assumes that you are familiar with basic Windows OS use such as the file and folder systems and with the file system of your own computer. It also assumes you know how to download and install programs and unzip archive files. 
 
-**Note: You can still play Vanilla Risk of Rain 2 by launching via steam, riskofrain2.exe, a shortcut or clicking "Start Vanilla" inside a mod manager.**
+# Manual Installation - Not Recommended - Average user please skip to [Mod Manager Section](#Mod-Manager)
+
+## Installation
+
+Most mods require [BepInEx (The Modloader)](https://thunderstore.io/package/tristanmcpherson/R2API/) and [R2API](https://thunderstore.io/package/tristanmcpherson/R2API/) typically, both of which can be found on the [Thunderstore](https://thunderstore.io/). Some mods might require other mods or libraries to work which can be seen in the "This mod requires the following mods to function" section of [Thunderstore](https://thunderstore.io/) but we shall focus on these two for your manual installation.
+
+### BepInEx
+
+1. Go to the [Thunderstore download page](https://thunderstore.io/package/ebkr/r2modman/).
+2. Click "Manual Download"
+3. Navigate to "SteamLibrary\steamapps\common\Risk of Rain 2".
+3. Extract the contents of the downloaded .zip to the "Risk of Rain 2" folder.
+
+[If you are installing on Linux please use this guide.](https://github.com/risk-of-thunder/R2Wiki/wiki/Getting-BepInEx-Console-Working-on-Linux)
+
+### R2API
+
+1. Go to the [Thunderstore download page](https://thunderstore.io/package/tristanmcpherson/R2API/).
+2. Click "Manual Download"
+3. Navigate to "SteamLibrary\steamapps\common\Risk of Rain 2\BepEx".
+3. Extract the contents of the downloaded .zip to the "BepInEx" folder.
+
+### Mod Installation & Updating
+
+**Installation**
+
+1. Firstly check the "This mod requires the following mods to function" section of the mods Thunderstore page and ensure you have all the required mods, if not then download those in addition to the mod.
+1. Navigate to "SteamLibrary\steamapps\common\Risk of Rain 2\BepEx\Plugins".
+2. Extract contents of the downloaded mods .zip to the "Plugins" folder (If the mod's README.md/Thunderstore page contains instructions for a different install location please install there instead).
+
+**Updating**
+
+For updating mods repeat the same process as Installation and overwrite the existing files.
+
+### Disabling Mods
+
+To disable a single mod you must remove the .dll from the Plugins folder.
+
+To disable all your mods rename the winhttp.dll in your Risk Of Rain 2 folder to winhttp.dll.dis. Should you want the mods back, you just rename the file back to winhttp.dll.
+
+[You can set up steam shortcuts to play both vanilla and modded by following this Guide!](https://github.com/risk-of-thunder/R2Wiki/wiki/Running-modded-and-unmodded-game-with-shortcuts).
 
 # Mod Manager
 
@@ -88,14 +128,6 @@ Remember to "Save changes" when you are done.
 6. Open the appropriate config for the mod you wish to configure with any text editor.
 
 Remember to save when you are done.
-
-**Wait.. I have no config files???**
-
-Ah yes, You must launch the game with mods at least once for it to generate any configuration files so.. do that!
-
-**I think I broke my config file. How can I fix it?**
-
-Simply delete the config file and launch the game with mods again, It will generate a fresh copy for you to edit.
 
 ***
 
