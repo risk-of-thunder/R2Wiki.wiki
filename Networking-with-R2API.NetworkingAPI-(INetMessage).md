@@ -58,7 +58,7 @@ public class SyncSomething : INetMessage
 Now you must know what values must sync. In this example, we will play a sound on a player character for the clients. That means I need the `CharacterBody` of the player character. You need to send the `NetworkInstanceId` of the `CharacterBody.gameObject`. For the sake of demonstration, let's sync a bunch of useless stuff.
 
 ## Step 5: Declare the variables then code in `Serialize` and `Deserialize`
-Now we know that we will sync the `Vector3 position` and the `NetworkInstanceId netId` of the `CharacterBody.gameObject`. Declare them in the class that implemented the interface.
+Now we know that we will sync the `Vector3 position`, the useless `int number` and the `NetworkInstanceId netId` of the `CharacterBody.gameObject`. Declare them in the class that implemented the interface.
 ```c#
 public class SyncSomething : INetMessage
 {
