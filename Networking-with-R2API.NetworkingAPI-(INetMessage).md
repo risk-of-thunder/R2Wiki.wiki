@@ -216,6 +216,7 @@ namespace MyNamespace.Something
     
     // some other classes...
 }
+```
 
 ## Step 8: Calling the class to trigger a sync
 Let's imagine we have a method where only the server fires the code.
