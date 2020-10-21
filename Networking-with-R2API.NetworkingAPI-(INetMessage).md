@@ -127,7 +127,7 @@ public class SyncSomething : INetMessage
 }
 ```
 
-## Implement the logic in `OnReceived`
+## Step 6: Implement the logic in `OnReceived`
 You put the logic in `OnReceived`. The receiver will fire this method after deserializing. You can use the declared variables like normal. Here is a sample code.
 ```c#
     public class SyncSomething : INetMessage
@@ -170,7 +170,7 @@ You put the logic in `OnReceived`. The receiver will fire this method after dese
 }
 ```
 
-## Code in the Constructors of the class
+## Step 7: Code in the Constructors of the class
 The constructors are also required for registering your Network Message and for actually using it. You need to make two: one with no arguments, and one with all the arguments based on the declared variables.
 ```c#
 public class SyncSomething : INetMessage
@@ -196,7 +196,7 @@ public class SyncSomething : INetMessage
 
 And with that, you should have a working `INetMessage` class.
 
-## Register your Network Message
+## Step 9: Register your Network Message
 You need to register your `INetMessage` first before actually using it. You can do this in your mod plugin's `Awake`.
 ```c#
 // some usings...
@@ -217,7 +217,7 @@ namespace MyNamespace.Something
     // some other classes...
 }
 
-## Calling the class to trigger a sync
+## Step 9: Calling the class to trigger a sync
 Let's imagine we have a method where only the server fires the code.
 ```c#
 // Somewhere...
@@ -235,5 +235,5 @@ public void PlaySoundInServer(CharacterBody body)
 }
 ```
 
-## Pat yourself in the back
+## Step 10: Pat yourself in the back
 You managed to sync that random sound... or whatever! Check the console for errors if it fails to sync in-game. Logs will extremely help you.
