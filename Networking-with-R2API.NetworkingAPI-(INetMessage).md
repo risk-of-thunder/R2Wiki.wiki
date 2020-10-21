@@ -196,7 +196,7 @@ public class SyncSomething : INetMessage
 
 And with that, you should have a working `INetMessage` class.
 
-## Step 9: Register your Network Message
+## Step 8: Register your Network Message
 You need to register your `INetMessage` first before actually using it. You can do this in your mod plugin's `Awake`.
 ```c#
 // some usings...
@@ -218,7 +218,7 @@ namespace MyNamespace.Something
 }
 ```
 
-## Step 8: Calling the class to trigger a sync
+## Step 9: Calling the class to trigger a sync
 Let's imagine we have a method where only the server fires the code.
 ```c#
 // Somewhere...
@@ -236,5 +236,5 @@ public void PlaySoundInServer(CharacterBody body)
 }
 ```
 
-## Step 9: Pat yourself in the back
+## Step 10: Pat yourself in the back
 You managed to sync that random sound... or whatever! Check the console for errors if it fails to sync in-game. Logs will extremely help you.
