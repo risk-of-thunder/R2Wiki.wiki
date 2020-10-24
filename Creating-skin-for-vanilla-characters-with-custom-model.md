@@ -8,6 +8,9 @@ I will not go deep into describing everything. So, before reading this you shoul
 ## WARNING
 Before making a skin mod it is recommended to backup your profile. There were some cases where people's logbook was wiped out during the development process.
 
+## Video guide
+Now there is a video guide (https://youtu.be/NzrVKDw-vq4) which covers how to create skin mod without opening the visual studio and writing any code, I recommend you to check it out.
+
 ## Ripping assets
 First of all, you need to import a character asset from the game to Blender. About how to do that you can read [here](https://github.com/KingEnderBrine/-RoR2-BlenderScripts/wiki)
 
