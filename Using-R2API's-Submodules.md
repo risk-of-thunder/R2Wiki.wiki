@@ -7,7 +7,7 @@ Using R2API.Utils;
 
 namespace YourNameSpace
 {
-    [R2APISubmoduleDependency("api1name","apiname2")]//You would replace api1name with smomthing like "SurvivorAPI".
+    [R2APISubmoduleDependency("api1name","apiname2")]//You would replace api1name with something like "SurvivorAPI".
     [BepInPlugin(GUID, Name, Version)]
     [BepInDependency(R2API.R2API.PluginGUID)]//This isn't necessary for the request for submodules, but you are dependent on R2API otherwise you wouldn't request a R2API submodule..
     public class YourPlugin: BaseUnityPlugin
