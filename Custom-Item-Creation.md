@@ -68,7 +68,7 @@ In short, this API will allow us to load your custom icons, 3d models, and so on
 ***A more complete example of that is available under the [C# BepinEx Plugin Code](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Item-Creation#c-bepinex-plugin-code-1) section.***
 
 ## [Unity](https://unity.com)
-Risk of Rain 2 uses Unity Version **2018.3.14**, so let's [download that and install it](https://download.unity3d.com/download_unity/d0e9f15437b1/Windows64EditorInstaller/UnitySetup64-2018.3.14f1.exe).
+Risk of Rain 2 uses Unity Version **2018.4.16**, so let's [download that and install it](https://download.unity3d.com/download_unity/e6e9ca02b32a/Windows64EditorInstaller/UnitySetup64-2018.4.16f1.exe).
 I did an **.unitypackage** out of my Rampage mod, that you can [download here](https://github.com/xiaoxiao921/ItemLib/blob/master/AssetBundle%20Example%20Project.unitypackage), it'll serve as a base for this part.
 
 Launch the editor and create a new project.
