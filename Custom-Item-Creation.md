@@ -73,6 +73,9 @@ I did an **.unitypackage** out of my Rampage mod, that you can [download here](h
 
 Launch the editor and create a new project.
 Once that done, double click the **.unitypackage**, it should make a popup, every files should be checked by default, press **Import**, once its imported, you should see various new files in your **Assets/** folder.
+
+Click on `Window` -> `PackageManager` and search for `AssetBundleBrowser` and install it, if not already done so.
+
 Let's start with the **Import/** folder.
 As you can see when going into the **Import/belt/** folder, a prefab called is already configured to be included in a future **exampleitemmod assetbundle** :
 
