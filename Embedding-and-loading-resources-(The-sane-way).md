@@ -259,7 +259,7 @@ static AssetBundle LoadAssetBundleResourcesProvider( String prefix, Byte[] resou
     if( bundle == null ) throw new NullReferenceException( String.Format( "{0} did not resolve to an assetbundle.", nameof( resourceBytes ) ) );
 	
     // Create and register the provider.
-    var provider = new AssetBundleResourcesProvicer( prefix, bundle );
+    var provider = new AssetBundleResourcesProvider( prefix, bundle );
     ResourcesAPI.AddProvider( provider );
 	
 	return bundle;
