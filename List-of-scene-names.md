@@ -14,7 +14,9 @@ All scene names and their respective in-game English titles (from `SceneCatalog`
 | wispgraveyard  | Scorched Acres     |
 | dampcavesimple | Abyssal Depths     |
 | shipgraveyard  | Siren's Call       |
+| rootjungle     | Sundered Grove     |
 | skymeadow      | Sky Meadow         |
+| moon           | Commencement       |
 
 ### Hidden Realms (`Intermission`)
 
@@ -33,7 +35,10 @@ All scene names and their respective in-game English titles (from `SceneCatalog`
 
 | Base Name    | Description           |
 | ------------ | --------------------- |
+| splash       | _Intro Cutscene_      |
 | title        | _Main Menu_           |
 | lobby        | _Character Selection_ |
 | logbook      | _Logbook_             |
 | crystalworld | _Prismatic Trials_    |
+| eclipseworld | _Eclipse_             |
+| outro        | _Ending sequence_     |
