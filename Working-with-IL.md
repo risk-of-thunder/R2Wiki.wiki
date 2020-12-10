@@ -182,6 +182,8 @@ todo
 
 ### Remove() & jump addresses
 
+It is important to note, that removing instructions can result in IndexOutOfBounds exception when an already existing instruction references the address of an instruction which has been removed. In such a scenario its best to use `cursor.Next.OpCode`/`.Operand` to replace the instruction with either the desired operation, branch, or NUL.
+
 todo
 
 
