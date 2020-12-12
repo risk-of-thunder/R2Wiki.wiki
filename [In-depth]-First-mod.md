@@ -95,7 +95,7 @@ Test this out:
 ```c#
 public void Awake()
 {
-    Chat.AddMessage("Loaded MyModName!");
+    Logger.LogMessage("Loaded MyModName!");
 }
 ```
 
@@ -127,10 +127,11 @@ So, Our code will be
 ```c#
 public void Awake()
 {
-    Chat.AddMessage("Loaded MyModName!");
+    Logger.LogMessage("Loaded MyModName!");
     On.EntityStates.Huntress.ArrowRain.OnEnter += (orig, self) =>
     {
         // [The code we want to run]
+        Chat.AddMessage("You used Huntress's Arrow Rain!");
 
         // Call the original function (orig)
         // on the object it's normally called on (self)
@@ -142,7 +143,7 @@ public void Awake()
 
 Alright, now we know where to put code that we want to run when a huntress uses Arrow Rain!
 
-add a `Chat.AddMessage("You used Huntress's Arrow Rain!")` as a basic test
+We also added a logging message, `Chat.AddMessage("You used Huntress's Arrow Rain!")`, as a basic test
 
 
 Then for anything else you want to do,
