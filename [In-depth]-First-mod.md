@@ -1,10 +1,14 @@
 ### Requirements
-* - Visual Studio / [Visual Studio Code](https://github.com/risk-of-thunder/R2Wiki/wiki/Visual-Studio-Code)
-* - dnSpy
+* - [Visual Studio Community](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community) (recommended)*
+* - dnSpy**
 * - RoR2
 * - BepInEx
 * - [.NET SDK 2.0](https://dotnet.microsoft.com/download/visual-studio-sdks)
 * - Basic knowledge of C#  OR  a willingness to learn
+
+_*Any IDE that can handle C# is fine of course. But for newcomers VS community is recommended. A guide to setup VS Code (**which is not community**) can be found [here](https://github.com/risk-of-thunder/R2Wiki/wiki/Visual-Studio-Code)_
+
+_**Alternatives to dnSpy are dotPeek, ILSpy, or any other c# decompiler_
 
 ### Tutorial
 
