@@ -153,7 +153,8 @@ We also added a logging message, `Chat.AddMessage("You used Huntress's Arrow Rai
 Then for anything else you want to do,
 Simply replace the above [Code We Want To Run] with whatever it is you want to run.
 Replace the method we hook into
-##ALWAYS call ORIG(SELF)
+
+**ALWAYS call `orig(self)`** (Unless you really mean for the original method to not be called)
 
 ## Step 10 : Github
 
