@@ -11,17 +11,17 @@ Some mods may require a visual representation of data on screen for the user. Fo
 Assuming you've setup your coding environment (if not, please follow [this guide](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod)), let's get started.
 
 ## From a glance...
-1. Hook onto `RoR2.HUD` (or any particular UI elements') `Awake` function and store the `HUD` root.
-1. Create a GameObject. Add your new GameObject to the `HUD` root. Add a `RectTransform` component to it, and set `anchorMin`, `anchorMax`, `sizeDelta` and `anchoredPosition` accordingly.
+1. Hook onto `RoR2.HUD` (or any particular UI elements') `Awake` function and store the `HUD` instance.
+1. Create a GameObject. Add your new GameObject to the `HUD` container. Add a `RectTransform` component to it, and set `anchorMin`, `anchorMax`, `sizeDelta` and `anchoredPosition` accordingly.
 1. Add an `Image` component (load your sprite into `GetComponent<Image>().sprite`).
 
 ## In-depth...
 ### Step 1
-> Hook onto `RoR2.HUD` (or any particular UI elements') `Awake` function and store the `HUD` root.
+> Hook onto `RoR2.HUD` (or any particular UI elements') `Awake` function and store the `HUD` instance.
 
 Let's say I'm creating a mod for the health bar: I want to hook onto the health bar component's `Awake` function.
 ```cs
-private Transform HUDroot = null;
+private HUD hud = null;
 
 private void Awake()
 {
@@ -30,10 +30,11 @@ private void Awake()
 ```
 Now that I've hooked onto the health bar component, I just need to store the `HUD` root.
 ```cs
-private void myFunc(On.RoR2.UI.HealthBar.orig_Awake orig, RoR2.UI.HealthBar self)
+private void MyFunc(On.RoR2.UI.HealthBar.orig_Awake orig, RoR2.UI.HealthBar self)
 {
     orig(self); // Don't forget to call this, or the vanilla / other mods' codes will not execute!
-    HUDroot = self.transform.root; // This will return the canvas that the UI is displaying on!
+    hud = self; 
+    //hud.mainContainer.transform // This will return the main container. You should put your UI elements under it or its children!
     // Rest of the code is to go here
 }
 ```
@@ -57,12 +58,12 @@ private void OnDestroy()
 ```cs
 // I always keep it a habit to store the GameObject elsewhere
 GameObjectReference = new GameObject("GameObjectName");
-GameObjectReference.transform.SetParent(HUDroot);
-GameObjectReference.AddComponent<RectTransform>();
-GameObjectReference.GetComponent<RectTransform>().anchorMin = Vector2.zero;
-GameObjectReference.GetComponent<RectTransform>().anchorMax = Vector2.one;
-GameObjectReference.GetComponent<RectTransform>().sizeDelta = Vector2.zero;
-GameObjectReference.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+GameObjectReference.transform.SetParent(hud.mainContainer.transform);
+RectTransform rectTransform = GameObjectReference.AddComponent<RectTransform>();
+rectTransform.anchorMin = Vector2.zero;
+rectTransform.anchorMax = Vector2.one;
+rectTransform.sizeDelta = Vector2.zero;
+rectTransform.anchoredPosition = Vector2.zero;
 // You can safely omit the last line if the element is already where you want it to be.
 // This collection of lines will fill the canvas with this Rect.
 ```
@@ -72,7 +73,7 @@ Creating `GameObject` with the name `GameObjectName`
 
 ![](https://cdn.discordapp.com/attachments/443014192899948545/690173620596768770/unknown.png)
 
-Adding it to the `HUD` root (typically a `Canvas`)
+Adding it to the `HUD` (typically a `Canvas`)
 
 ![](https://cdn.discordapp.com/attachments/443014192899948545/690188956930932796/unknown.png)
 
