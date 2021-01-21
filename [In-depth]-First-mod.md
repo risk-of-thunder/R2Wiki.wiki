@@ -43,15 +43,14 @@ namespace MyUserName
 Now, you will need to add the references for your project!
 Note; You must have installed BepInEx and run the game at least once.
 
-Go to Project -> Add Reference
-Select "Browse"
-Navigate to C:\Program Files (x86)\Steam\steamapps\common\Risk of Rain 2\BepInEx
-Go through each of the folders (core, monomod, patchers and plugins/R2API)
-In each folder, select every item, then click "Add"
+Go to `Project` -> `Add Reference` -> select `Browse`
 
-Once you've navigated through each item, Navigate to C:\Program Files (x86)\Steam\steamapps\common\Risk of Rain 2\Risk Of Rain 2_Data\Managed
+Navigate to the bepinex folder of your risk of rain installation. Go through the`core` and add each item.
 
-In here, select 'UnityEngine', 'UnityEngine.Networking', 'UnityEngine.CoreModule' and 'Assembly-CSharp', click "Add"
+Then go to the `plugins` folder and add all items in the `r2api` folder
+
+Then, do the same for the main game assemblies: these are in your risk of rain folder: `Risk of Rain 2\Risk Of Rain 2_Data\Managed`
+In there, select 'UnityEngine', 'UnityEngine.Networking', 'UnityEngine.CoreModule' and 'Assembly-CSharp', click "Add"
 
 Finally, click "OK", this will apply your references (May take quite a while, be patient.)
 
