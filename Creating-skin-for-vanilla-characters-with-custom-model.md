@@ -11,6 +11,9 @@ Before making a skin mod it is recommended to backup your profile. There were so
 # Video guide
 Now there is a video guide (https://youtu.be/NzrVKDw-vq4) which covers how to create a skin with a package for Unity called `RoRSkinBuilder`. This way you can make a mod without opening the visual studio and writing any code, I recommend you to check it out.
 
+### Video and text guide differences
+It's important to know that a video version is different from a text version starting from the Unity section. Video version is recommended to follow if you don't know how (or don't want) to code. Otherwise, I would recommend you to check out both for a better understanding of how it all works.
+
 ## Ripping assets
 First of all, you need to import a character asset from the game to Blender. About how to do that you can read [here](https://github.com/KingEnderBrine/-RoR2-BlenderScripts/wiki)
 
