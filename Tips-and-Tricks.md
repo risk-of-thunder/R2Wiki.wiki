@@ -1,4 +1,27 @@
 
+### MonoBehaviour process flow:
+
+https://docs.unity3d.com/uploads/Main/monobehaviour_flowchart.svg
+
+### Existing Methods
+RoR2.Util has a lot of existing helping methods such as CheckRoll, ApplySpread, QuaternionSafeLookRotation, and PlaySound. Consider taking a look there before making any existing methods.
+
+### Iterate through all players
+```C#
+for (int i = 0; i < CharacterMaster.readOnlyInstancesList.Count; i++)
+{ 
+    //CharacterMaster.readOnlyInstancesList[i] is the player.
+}
+```
+or
+```C#
+var instances = PlayerCharacterMasterController.instances;
+foreach (PlayerCharacterMasterController playerCharacterMaster in instances)
+{
+    //You can get the master via playerCharacterMaster.master
+    //and the body via playerCharacterMaster.master.GetBody()
+}
+```
 ### Get reference to local player
 
 ```C#
@@ -35,15 +58,14 @@ public int ToggleCursor()
 On.RoR2.RoR2Application.UnitySystemConsoleRedirector.Redirect += orig => { };
 ```
 
-### MonoBehaviour process flow:
-
-https://docs.unity3d.com/uploads/Main/monobehaviour_flowchart.svg
-
 ### Broadcast chat message:
 
-    Chat.SendBroadcastChat(new SimpleChatMessage { baseToken = "<color=#e5eefc>{0}: {1}</color>",  paramTokens = new [] { "SOME_USERNAME_STRING", "SOME_TEXT_STRING" } })
-
+```C#
+Chat.SendBroadcastChat(new SimpleChatMessage { baseToken = "<color=#e5eefc>{0}: {1}</color>",  paramTokens = new [] { "SOME_USERNAME_STRING", "SOME_TEXT_STRING" } })
+```
 
 If you want to send something custom
 
-    Chat.SendBroadcastChat(new SimpleChatMessage { baseToken = "<color=#e5eefc>{0}</color>",  paramTokens = new [] { "SOME_TEXT_STRING" } })
+```C#
+Chat.SendBroadcastChat(new SimpleChatMessage { baseToken = "<color=#e5eefc>{0}</color>",  paramTokens = new [] { "SOME_TEXT_STRING" } })
+```
