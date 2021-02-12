@@ -25,12 +25,12 @@ private HUD hud = null;
 
 private void Awake()
 {
-    On.RoR2.UI.HealthBar.Awake += myFunc;
+    On.RoR2.UI.HUD.Awake += MyFunc;
 }
 ```
 Now that I've hooked onto the health bar component, I just need to store the `HUD` root.
 ```cs
-private void MyFunc(On.RoR2.UI.HealthBar.orig_Awake orig, RoR2.UI.HealthBar self)
+private void MyFunc(On.RoR2.UI.HUD.orig_Awake orig, RoR2.UI.HUD self)
 {
     orig(self); // Don't forget to call this, or the vanilla / other mods' codes will not execute!
     hud = self; 
@@ -43,7 +43,7 @@ Don't forget to unhook `OnDestroy`!
 ```cs
 private void OnDestroy()
 {
-    On.RoR2.UI.HealthBar.Awake -= myFunc;
+    On.RoR2.UI.HUD.Awake -= MyFunc;
 }
 ```
 
