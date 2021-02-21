@@ -29,3 +29,4 @@ This page contains categorical lists of relevant tools for Risk of Rain 2 moddin
 
 * [Empty Plugin project](https://marketplace.visualstudio.com/items?itemName=harbingerofme.ror2EmptyTempl) - Visual studio extension to get new projects rolling quicker.
 * [Empty Tweak Collection template repo](https://github.com/harbingerofme/RoR2-Tweak-Template) - Partially filled mod to bundle small, but unrelated changes.
+* [RoR2CreateItemTemplate](https://github.com/risk-of-thunder/R2Wiki/wiki/Using-the-RoR2CreateItemTemplate) - Visual Studio extension to more easily create custom items using KomradeSpectre's Aetherium Tutorial
