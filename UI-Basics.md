@@ -17,9 +17,9 @@ Assuming you've setup your coding environment (if not, please follow [this guide
 
 ## In-depth...
 ### Step 1
-> Hook onto `RoR2.HUD` (or any particular UI elements') `Awake` function and store the `HUD` instance.
+> Hook onto `RoR2.HUD` (or any particular UI elements') `Awake` function and store the instance.
 
-Let's say I'm creating a mod for the health bar: I want to hook onto the health bar component's `Awake` function.
+As a general example, we will hook to HUD.
 ```cs
 private HUD hud = null;
 
@@ -28,7 +28,7 @@ private void Awake()
     On.RoR2.UI.HUD.Awake += MyFunc;
 }
 ```
-Now that I've hooked onto the health bar component, I just need to store the `HUD` root.
+Now that we have hooked onto the HUD component, I just need to store the instance.
 ```cs
 private void MyFunc(On.RoR2.UI.HUD.orig_Awake orig, RoR2.UI.HUD self)
 {
@@ -48,7 +48,7 @@ private void OnDestroy()
 ```
 
 ### Step 2
-> Create a GameObject. Add your new GameObject to the `HUD` root. Add a `RectTransform` component to it, and set `anchorMin`, `anchorMax`, `sizeDelta` and `anchoredPosition` accordingly.
+> Create a GameObject. Add your new GameObject to the UI element instance. Add a `RectTransform` component to it, and set `anchorMin`, `anchorMax`, `sizeDelta` and `anchoredPosition` accordingly.
 
 **This step is really important**: it determines where the UI element is going to be and anchor it there. For now, understand this:
 - The anchor positions are ***normalized from 0 to 1***, and the bottom-left is `(0, 0)`, top-right is `(1, 1)`.
@@ -56,10 +56,9 @@ private void OnDestroy()
 - `sizeDelta` is the difference in size of the object relative to the anchors.
 
 ```cs
-// I always keep it a habit to store the GameObject elsewhere
-GameObjectReference = new GameObject("GameObjectName");
-GameObjectReference.transform.SetParent(hud.mainContainer.transform);
-RectTransform rectTransform = GameObjectReference.AddComponent<RectTransform>();
+GameObject myObject = new GameObject("GameObjectName");
+myObject.transform.SetParent(hud.mainContainer.transform);
+RectTransform rectTransform = myObject.AddComponent<RectTransform>();
 rectTransform.anchorMin = Vector2.zero;
 rectTransform.anchorMax = Vector2.one;
 rectTransform.sizeDelta = Vector2.zero;
