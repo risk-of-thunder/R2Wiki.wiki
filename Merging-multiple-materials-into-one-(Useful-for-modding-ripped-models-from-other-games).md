@@ -14,6 +14,7 @@ Here I have her mesh with several materials.
 First we'll separate each part of her mesh that has a different material attached to it.
 Press Tab to go into Edit mode, and select all by pressing A once.
 ![](https://cdn.discordapp.com/attachments/749076478146117733/815754012359655454/unknown.png)
+
 Now Press P-> Separate By Material
 
 ![](https://cdn.discordapp.com/attachments/749076478146117733/815754253028294726/unknown.png)
