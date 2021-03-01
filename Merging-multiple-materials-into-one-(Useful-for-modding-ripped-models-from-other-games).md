@@ -40,7 +40,7 @@ In the UV Editor tab we'll select all UVs by pressing A once and then, in the 3d
 
 ![](https://cdn.discordapp.com/attachments/749076478146117733/815763942768771132/unknown.png)
 
-Now that we have our new UV Map, all we have to do is bake a new texture into this new UV Map. Go to Render Properties tab, select Render Engine Cycles. Adjust the settings the same as the screenshot.
+Now that we have our new UV Map, all we have to do is bake a new texture into this new UV Map. Go to Render Properties tab, select Render Engine Cycles. Adjust the settings the same as the screenshot. NOTE: Adjust margin to be half your Island Margin you set when you unrapped your UV.
 
 ![](https://cdn.discordapp.com/attachments/749076478146117733/815764475008647199/unknown.png)
 
