@@ -51,7 +51,11 @@ Now that we have our new UV Map, all we have to do is bake a new texture into th
 
 ![](https://cdn.discordapp.com/attachments/749076478146117733/815764475008647199/unknown.png)
 
-Now click Bake and watch the magic happen. After blender is done baking your new texture, you'll notice no difference. That's because you havent attached the new texture node as the Base Color of your shader and your new UVMap isn't active. So go ahead and do that for every mesh. You should delete the other UVMaps so you don't have issues when you import your mesh in Unity.
+Now click Bake and watch the magic happen. After blender is done baking your new texture, you'll notice no difference. That's because you havent attached the new texture node as the Base Color of your shader and your new UVMap isn't active. So go ahead and do that for every mesh. You should delete the other UVMaps so you don't have issues when you import your mesh in Unity. 
+Troubleshoot: In case it doesn't work and some mats aren't being baked into the new texture. 
+1. Sometimes Blender doesn't like you, and it may ignore that the new texture is actually selected. So make sure you click out to deselect it and select it again.
+2. Retrace your steps. Make sure everything is correct, and always double check if any mesh has multiple materials.
+3. Make sure all meshes have the new UV Map selected but not active. 
 
 ![](https://cdn.discordapp.com/attachments/749076478146117733/815777603897786378/unknown.png)
 
