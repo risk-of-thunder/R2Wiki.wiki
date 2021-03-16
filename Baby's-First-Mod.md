@@ -19,7 +19,7 @@ Download the template project [from here](https://github.com/risk-of-thunder/R2B
 
 Extract it somewhere you keep your Risk of Rain 2 modding projects as `R2Boilerplate/`.
 
-Go into the `R2Boilerplate/libs` folder and run the `setup.bat` to download the libraries.
+Go into the `R2Boilerplate/libs` folder and run the `setup.bat` to download the libraries. Note, you'll need to have Git installed to run `setup.bat`.
 
 ## Building the ExamplePlugin
 
