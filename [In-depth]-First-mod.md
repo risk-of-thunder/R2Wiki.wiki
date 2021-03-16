@@ -3,6 +3,7 @@
 * - dnSpy**
 * - RoR2
 * - BepInEx
+* - [R2API](https://thunderstore.io/package/tristanmcpherson/R2API/)
 * - [.NET SDK 2.0](https://dotnet.microsoft.com/download/visual-studio-sdks)
 * - Basic knowledge of C#  OR  a willingness to learn
 
