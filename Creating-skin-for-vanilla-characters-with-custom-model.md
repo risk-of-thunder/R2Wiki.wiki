@@ -14,6 +14,12 @@ Now there is a video guide (https://youtu.be/NzrVKDw-vq4) which covers how to cr
 ### Video and text guide differences
 It's important to know that a video version is different from a text version starting from the Unity section. Video version is recommended to follow if you don't know how (or don't want) to code. Otherwise, I would recommend you to check out both for a better understanding of how it all works.
 
+# Text guide
+The code template may be obsolete. If someone wants to update it, you're welcome. Or use Unity package from video guide.
+
+<details>
+    <summary>Text guide</summary>
+
 ## Ripping assets
 First of all, you need to import a character asset from the game to Blender. About how to do that you can read [here](https://github.com/KingEnderBrine/-RoR2-BlenderScripts/wiki)
 
@@ -714,3 +720,4 @@ namespace SkinTest
 ![](https://cdn.discordapp.com/attachments/706089456855154778/742381034691231775/EndResult.jpg)
 
 You can check out how it looks in motion: https://youtu.be/N5WPOxIErI0
+</details>
