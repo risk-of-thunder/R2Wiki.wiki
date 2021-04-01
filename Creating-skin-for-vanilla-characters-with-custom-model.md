@@ -73,409 +73,89 @@ In the example code, there is an array of renderers. Here are the tables for van
 <details>
     <summary>Survivor tables</summary>
 <details>
-    <summary>Commando</summary>
+    <summary>Bandit (Bandit2Body)</summary>
     <table>
        <thead>
            <tr>
                <th>Renderer index</th>
                <th>Renderer object name</th>
                <th>Renderer type</th>
+               <th>Exists in display model</th>
            </tr>
        </thead>
        <tbody
            <tr>
                <td>0</td>
-               <td>GunMesh.001</td>
-               <td>MeshRenderer</td>
-           </tr>
-           <tr>
-               <td>1</td>
-               <td>GunMesh</td>
-               <td>MeshRenderer</td>
-           </tr>
-           <tr>
-               <td>2</td>
-               <td>CommandoMesh</td>
+               <td>Bandit2AccessoriesMesh</td>
                <td>SkinnedMeshRenderer</td>
-           </tr>
-       </tbody>
-   </table>
-</details>
-<details>
-    <summary>Engi</summary>
-    <table>
-       <thead>
-           <tr>
-               <th>Renderer index</th>
-               <th>Renderer object name</th>
-               <th>Renderer type</th>
-           </tr>
-       </thead>
-       <tbody
-           <tr>
-               <td>0</td>
-               <td>Distortion</td>
-               <td>ParticleSystemRenderer</td>
+               <td>Yes</td>
            </tr>
            <tr>
                <td>1</td>
-               <td>Jet</td>
-               <td>ParticleSystemRenderer</td>
+               <td>Bandit2ArmsMesh</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
            </tr>
            <tr>
                <td>2</td>
-               <td>Distortion</td>
-               <td>ParticleSystemRenderer</td>
+               <td>Bandit2BodyMesh</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
            </tr>
            <tr>
                <td>3</td>
-               <td>Jet</td>
-               <td>ParticleSystemRenderer</td>
+               <td>Bandit2CoatMesh</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
            </tr>
            <tr>
                <td>4</td>
-               <td>EngiMesh</td>
-               <td>SkinnedMeshRenderer</td>
+               <td>BanditShotgunMesh</td>
+               <td>MeshRenderer</td>
+               <td>Yes</td>
            </tr>
            <tr>
                <td>5</td>
-               <td>SprintDust</td>
-               <td>ParticleSystemRenderer</td>
-           </tr>
-       </tbody>
-   </table>
-</details>
-<details>
-    <summary>Huntress</summary>
-    <table>
-       <thead>
-           <tr>
-               <th>Renderer index</th>
-               <th>Renderer object name</th>
-               <th>Renderer type</th>
-           </tr>
-       </thead>
-       <tbody
-           <tr>
-               <td>0</td>
-               <td>BowString</td>
-               <td>LineRenderer</td>
-           </tr>
-           <tr>
-               <td>1</td>
-               <td>BowMesh</td>
-               <td>SkinnedMeshRenderer</td>
-           </tr>
-           <tr>
-               <td>2</td>
-               <td>Quad 1</td>
+               <td>BladeMesh</td>
                <td>MeshRenderer</td>
-           </tr>
-           <tr>
-               <td>3</td>
-               <td>Quad 2</td>
-               <td>MeshRenderer</td>
-           </tr>
-           <tr>
-               <td>4</td>
-               <td>Flash</td>
-               <td>ParticleSystemRenderer</td>
-           </tr>
-           <tr>
-               <td>5</td>
-               <td>Quad Cluster 1</td>
-               <td>MeshRenderer</td>
+               <td>Yes</td>
            </tr>
            <tr>
                <td>6</td>
-               <td>Quad Cluster 2</td>
+               <td>Bandit2HatMesh</td>
                <td>MeshRenderer</td>
+               <td>Yes</td>
            </tr>
            <tr>
                <td>7</td>
-               <td>Quad Cluster 3</td>
+               <td>BanditPistolMesh</td>
                <td>MeshRenderer</td>
+               <td>Yes</td>
            </tr>
            <tr>
                <td>8</td>
-               <td>Quad Cluster 4</td>
-               <td>MeshRenderer</td>
+               <td>SwingTrail, Distortion</td>
+               <td>ParticleSystemRenderer</td>
+               <td>No</td>
            </tr>
            <tr>
                <td>9</td>
-               <td>Quad Cluster 5</td>
-               <td>MeshRenderer</td>
-           </tr>
-           <tr>
-               <td>10</td>
-               <td>HuntressMesh</td>
-               <td>SkinnedMeshRenderer</td>
-           </tr>
-           <tr>
-               <td>11</td>
-               <td>HuntressScarfMesh</td>
-               <td>SkinnedMeshRenderer</td>
+               <td>SwingTrail</td>
+               <td>ParticleSystemRenderer</td>
+               <td>No</td>
            </tr>
        </tbody>
    </table>
 </details>
 <details>
-    <summary>Mage</summary>
+    <summary>Captain (CaptainBody)</summary>
     <table>
        <thead>
            <tr>
                <th>Renderer index</th>
                <th>Renderer object name</th>
                <th>Renderer type</th>
-           </tr>
-       </thead>
-       <tbody
-           <tr>
-               <td>0</td>
-               <td>Jets, Right</td>
-               <td>MeshRenderer</td>
-           </tr>
-           <tr>
-               <td>1</td>
-               <td>Jets, Left</td>
-               <td>MeshRenderer</td>
-           </tr>
-           <tr>
-               <td>2</td>
-               <td>Fire</td>
-               <td>ParticleSystemRenderer</td>
-           </tr>
-           <tr>
-               <td>3</td>
-               <td>JetsL</td>
-               <td>MeshRenderer</td>
-           </tr>
-           <tr>
-               <td>4</td>
-               <td>JetsR</td>
-               <td>MeshRenderer</td>
-           </tr>
-           <tr>
-               <td>5</td>
-               <td>FireRing</td>
-               <td>ParticleSystemRenderer</td>
-           </tr>
-           <tr>
-               <td>6</td>
-               <td>MageCapeMesh</td>
-               <td>SkinnedMeshRenderer</td>
-           </tr>
-           <tr>
-               <td>7</td>
-               <td>MageMesh</td>
-               <td>SkinnedMeshRenderer</td>
-           </tr>
-       </tbody>
-   </table>
-</details>
-<details>
-    <summary>Merc</summary>
-    <table>
-       <thead>
-           <tr>
-               <th>Renderer index</th>
-               <th>Renderer object name</th>
-               <th>Renderer type</th>
-           </tr>
-       </thead>
-       <tbody
-           <tr>
-               <td>0</td>
-               <td>ContractingEnergy</td>
-               <td>ParticleSystemRenderer</td>
-           </tr>
-           <tr>
-               <td>1</td>
-               <td>FireEmission</td>
-               <td>ParticleSystemRenderer</td>
-           </tr>
-           <tr>
-               <td>2</td>
-               <td>BrightRing</td>
-               <td>ParticleSystemRenderer</td>
-           </tr>
-           <tr>
-               <td>3</td>
-               <td>MercMesh</td>
-               <td>SkinnedMeshRenderer</td>
-           </tr>
-           <tr>
-               <td>4</td>
-               <td>MercSwordMesh</td>
-               <td>SkinnedMeshRenderer</td>
-           </tr>
-       </tbody>
-   </table>
-</details>
-<details>
-    <summary>Toolbot</summary>
-    <table>
-       <thead>
-           <tr>
-               <th>Renderer index</th>
-               <th>Renderer object name</th>
-               <th>Renderer type</th>
-           </tr>
-       </thead>
-       <tbody
-           <tr>
-               <td>0</td>
-               <td>GenericFootstepDust</td>
-               <td>ParticleSystemRenderer</td>
-           </tr>
-           <tr>
-               <td>1</td>
-               <td>SparkEmitter</td>
-               <td>ParticleSystemRenderer</td>
-           </tr>
-           <tr>
-               <td>2</td>
-               <td>GenericFootstepDust</td>
-               <td>ParticleSystemRenderer</td>
-           </tr>
-           <tr>
-               <td>3</td>
-               <td>SparkEmitter</td>
-               <td>ParticleSystemRenderer</td>
-           </tr>
-           <tr>
-               <td>4</td>
-               <td>RebarMesh</td>
-               <td>MeshRenderer</td>
-           </tr>
-           <tr>
-               <td>5</td>
-               <td>ToolbotMesh</td>
-               <td>SkinnedMeshRenderer</td>
-           </tr>
-       </tbody>
-   </table>
-</details>
-<details>
-    <summary>Treebot</summary>
-    <table>
-       <thead>
-           <tr>
-               <th>Renderer index</th>
-               <th>Renderer object name</th>
-               <th>Renderer type</th>
-           </tr>
-       </thead>
-       <tbody
-           <tr>
-               <td>0</td>
-               <td>TreebotBotMesh</td>
-               <td>SkinnedMeshRenderer</td>
-           </tr>
-           <tr>
-               <td>1</td>
-               <td>TreebotFlowerMesh</td>
-               <td>SkinnedMeshRenderer</td>
-           </tr>
-           <tr>
-               <td>2</td>
-               <td>TreebotLeafletMesh</td>
-               <td>SkinnedMeshRenderer</td>
-           </tr>
-           <tr>
-               <td>3</td>
-               <td>TreebotRootMesh</td>
-               <td>SkinnedMeshRenderer</td>
-           </tr>
-           <tr>
-               <td>4</td>
-               <td>Debris</td>
-               <td>ParticleSystemRenderer</td>
-           </tr>
-           <tr>
-               <td>5</td>
-               <td>Dust</td>
-               <td>ParticleSystemRenderer</td>
-           </tr>
-           <tr>
-               <td>6</td>
-               <td>Roots</td>
-               <td>ParticleSystemRenderer</td>
-           </tr>
-       </tbody>
-   </table>
-</details>
-<details>
-    <summary>Loader</summary>
-    <table>
-       <thead>
-           <tr>
-               <th>Renderer index</th>
-               <th>Renderer object name</th>
-               <th>Renderer type</th>
-           </tr>
-       </thead>
-       <tbody
-           <tr>
-               <td>0</td>
-               <td>LoaderMechMesh</td>
-               <td>SkinnedMeshRenderer</td>
-           </tr>
-           <tr>
-               <td>1</td>
-               <td>PilotFemaleFoldedOverJumpsuit</td>
-               <td>SkinnedMeshRenderer</td>
-           </tr>
-           <tr>
-               <td>2</td>
-               <td>PilotFemaleMesh</td>
-               <td>SkinnedMeshRenderer</td>
-           </tr>
-       </tbody>
-   </table>
-</details>
-<details>
-    <summary>Croco</summary>
-    <table>
-       <thead>
-           <tr>
-               <th>Renderer index</th>
-               <th>Renderer object name</th>
-               <th>Renderer type</th>
-           </tr>
-       </thead>
-       <tbody
-           <tr>
-               <td>0</td>
-               <td>Goo</td>
-               <td>MeshRenderer</td>
-           </tr>
-           <tr>
-               <td>1</td>
-               <td>Goo</td>
-               <td>ParticleSystemRenderer</td>
-           </tr>
-           <tr>
-               <td>2</td>
-               <td>CrocoMesh</td>
-               <td>SkinnedMeshRenderer</td>
-           </tr>
-           <tr>
-               <td>3</td>
-               <td>CrocoSpineMesh</td>
-               <td>SkinnedMeshRenderer</td>
-           </tr>
-       </tbody>
-   </table>
-</details>
-<details>
-    <summary>Captain</summary>
-    <table>
-       <thead>
-           <tr>
-               <th>Renderer index</th>
-               <th>Renderer object name</th>
-               <th>Renderer type</th>
+               <th>Exists in display model</th>
            </tr>
        </thead>
        <tbody
@@ -483,40 +163,612 @@ In the example code, there is an array of renderers. Here are the tables for van
                <td>0</td>
                <td>Captain</td>
                <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
            </tr>
            <tr>
                <td>1</td>
                <td>CaptainHat</td>
                <td>MeshRenderer</td>
+               <td>Yes</td>
            </tr>
            <tr>
                <td>2</td>
                <td>CaptainChestArmor</td>
                <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
            </tr>
            <tr>
                <td>3</td>
                <td>CaptainCoat</td>
                <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
            </tr>
            <tr>
                <td>4</td>
                <td>CaptainGunArm</td>
                <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
            </tr>
            <tr>
                <td>5</td>
                <td>CaptainHead</td>
                <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
            </tr>
            <tr>
                <td>6</td>
                <td>CaptainUndercoat</td>
                <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
            </tr>
        </tbody>
    </table>
 </details>
+<details>
+    <summary>Commando (CommandoBody)</summary>
+    <table>
+       <thead>
+           <tr>
+               <th>Renderer index</th>
+               <th>Renderer object name</th>
+               <th>Renderer type</th>
+               <th>Exists in display model</th>
+           </tr>
+       </thead>
+       <tbody
+           <tr>
+               <td>0</td>
+               <td>GunMesh.001</td>
+               <td>MeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>1</td>
+               <td>SwingTrail, Distortion</td>
+               <td>ParticleSystemRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>2</td>
+               <td>SwingTrail</td>
+               <td>ParticleSystemRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>3</td>
+               <td>GunMesh</td>
+               <td>MeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>4</td>
+               <td>SwingTrail, Distortion</td>
+               <td>ParticleSystemRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>5</td>
+               <td>SwingTrail</td>
+               <td>ParticleSystemRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>6</td>
+               <td>CommandoMesh</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+       </tbody>
+   </table>
+</details>
+<details>
+    <summary>Acrid (CrocoBody)</summary>
+    <table>
+       <thead>
+           <tr>
+               <th>Renderer index</th>
+               <th>Renderer object name</th>
+               <th>Renderer type</th>
+               <th>Exists in display model</th>
+           </tr>
+       </thead>
+       <tbody
+           <tr>
+               <td>0</td>
+               <td>Goo</td>
+               <td>MeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>1</td>
+               <td>Goo</td>
+               <td>ParticleSystemRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>2</td>
+               <td>CrocoMesh</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>3</td>
+               <td>CrocoSpineMesh</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+       </tbody>
+   </table>
+</details>
+<details>
+    <summary>Engineer (EngiBody)</summary>
+    <table>
+       <thead>
+           <tr>
+               <th>Renderer index</th>
+               <th>Renderer object name</th>
+               <th>Renderer type</th>
+               <th>Exists in display model</th>
+           </tr>
+       </thead>
+       <tbody
+           <tr>
+               <td>0</td>
+               <td>Distortion</td>
+               <td>ParticleSystemRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>1</td>
+               <td>Jet</td>
+               <td>ParticleSystemRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>2</td>
+               <td>Distortion</td>
+               <td>ParticleSystemRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>3</td>
+               <td>Jet</td>
+               <td>ParticleSystemRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>4</td>
+               <td>EngiMesh</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>5</td>
+               <td>SprintDust</td>
+               <td>ParticleSystemRenderer</td>
+               <td>No</td>
+           </tr>
+       </tbody>
+   </table>
+</details>
+<details>
+    <summary>Heretic (HereticBody)</summary>
+    <table>
+       <thead>
+           <tr>
+               <th>Renderer index</th>
+               <th>Renderer object name</th>
+               <th>Renderer type</th>
+               <th>Exists in display model</th>
+           </tr>
+       </thead>
+       <tbody
+           <tr>
+               <td>0</td>
+               <td>Mesh_HereticBandArms</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>1</td>
+               <td>Mesh_HereticBandTorso</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>2</td>
+               <td>Mesh_HereticBodyFeathers</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>3</td>
+               <td>Mesh_HereticBodyNew</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>4</td>
+               <td>Mesh_HereticCape</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>5</td>
+               <td>Mesh_HereticClothes</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>6</td>
+               <td>Mesh_HereticEyes</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>7</td>
+               <td>Mesh_HereticFeathersLarge</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>8</td>
+               <td>Mesh_HereticFeathersSmall</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>9</td>
+               <td>Mesh_HereticSash</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>10</td>
+               <td>Mesh_HereticTabard</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>No</td>
+           </tr>
+       </tbody>
+   </table>
+</details>
+<details>
+    <summary>Huntress (HuntressBody)</summary>
+    <table>
+       <thead>
+           <tr>
+               <th>Renderer index</th>
+               <th>Renderer object name</th>
+               <th>Renderer type</th>
+               <th>Exists in display model</th>
+           </tr>
+       </thead>
+       <tbody
+           <tr>
+               <td>0</td>
+               <td>BowString</td>
+               <td>LineRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>1</td>
+               <td>BowMesh</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>2</td>
+               <td>Quad 1</td>
+               <td>MeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>3</td>
+               <td>Quad 2</td>
+               <td>MeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>4</td>
+               <td>Flash</td>
+               <td>ParticleSystemRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>5</td>
+               <td>Quad Cluster 1</td>
+               <td>MeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>6</td>
+               <td>Quad Cluster 2</td>
+               <td>MeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>7</td>
+               <td>Quad Cluster 3</td>
+               <td>MeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>8</td>
+               <td>Quad Cluster 4</td>
+               <td>MeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>9</td>
+               <td>Quad Cluster 5</td>
+               <td>MeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>10</td>
+               <td>HuntressMesh</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>11</td>
+               <td>HuntressScarfMesh</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+       </tbody>
+   </table>
+</details>
+<details>
+    <summary>Loader (LoaderBody)</summary>
+    <table>
+       <thead>
+           <tr>
+               <th>Renderer index</th>
+               <th>Renderer object name</th>
+               <th>Renderer type</th>
+               <th>Exists in display model</th>
+           </tr>
+       </thead>
+       <tbody
+           <tr>
+               <td>0</td>
+               <td>LoaderMechMesh</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>1</td>
+               <td>PilotFemaleFoldedOverJumpsuit</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>2</td>
+               <td>PilotFemaleMesh</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+       </tbody>
+   </table>
+</details>
+<details>
+    <summary>Artificer (MageBody)</summary>
+    <table>
+       <thead>
+           <tr>
+               <th>Renderer index</th>
+               <th>Renderer object name</th>
+               <th>Renderer type</th>
+               <th>Exists in display model</th>
+           </tr>
+       </thead>
+       <tbody
+           <tr>
+               <td>0</td>
+               <td>Jets, Right</td>
+               <td>MeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>1</td>
+               <td>Jets, Left</td>
+               <td>MeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>2</td>
+               <td>Fire</td>
+               <td>ParticleSystemRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>3</td>
+               <td>JetsL</td>
+               <td>MeshRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>4</td>
+               <td>JetsR</td>
+               <td>MeshRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>5</td>
+               <td>FireRing</td>
+               <td>ParticleSystemRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>6</td>
+               <td>MageCapeMesh</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>7</td>
+               <td>MageMesh</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+       </tbody>
+   </table>
+</details>
+<details>
+    <summary>Mercenary (MercBody)</summary>
+    <table>
+       <thead>
+           <tr>
+               <th>Renderer index</th>
+               <th>Renderer object name</th>
+               <th>Renderer type</th>
+               <th>Exists in display model</th>
+           </tr>
+       </thead>
+       <tbody
+           <tr>
+               <td>0</td>
+               <td>ContractingEnergy</td>
+               <td>ParticleSystemRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>1</td>
+               <td>FireEmission</td>
+               <td>ParticleSystemRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>2</td>
+               <td>BrightRing</td>
+               <td>ParticleSystemRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>3</td>
+               <td>MercMesh</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>4</td>
+               <td>MercSwordMesh</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+       </tbody>
+   </table>
+</details>
+<details>
+    <summary>MUL-T (ToolbotBody)</summary>
+    <table>
+       <thead>
+           <tr>
+               <th>Renderer index</th>
+               <th>Renderer object name</th>
+               <th>Renderer type</th>
+               <th>Exists in display model</th>
+           </tr>
+       </thead>
+       <tbody
+           <tr>
+               <td>0</td>
+               <td>GenericFootstepDust</td>
+               <td>ParticleSystemRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>1</td>
+               <td>SparkEmitter</td>
+               <td>ParticleSystemRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>2</td>
+               <td>GenericFootstepDust</td>
+               <td>ParticleSystemRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>3</td>
+               <td>SparkEmitter</td>
+               <td>ParticleSystemRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>4</td>
+               <td>RebarMesh</td>
+               <td>MeshRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>5</td>
+               <td>ToolbotMesh</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+       </tbody>
+   </table>
+</details>
+<details>
+    <summary>REX (TreebotBody)</summary>
+    <table>
+       <thead>
+           <tr>
+               <th>Renderer index</th>
+               <th>Renderer object name</th>
+               <th>Renderer type</th>
+               <th>Exists in display model</th>
+           </tr>
+       </thead>
+       <tbody
+           <tr>
+               <td>0</td>
+               <td>TreebotBotMesh</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>1</td>
+               <td>TreebotFlowerMesh</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>2</td>
+               <td>TreebotLeafletMesh</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>3</td>
+               <td>TreebotRootMesh</td>
+               <td>SkinnedMeshRenderer</td>
+               <td>Yes</td>
+           </tr>
+           <tr>
+               <td>4</td>
+               <td>Debris</td>
+               <td>ParticleSystemRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>5</td>
+               <td>Dust</td>
+               <td>ParticleSystemRenderer</td>
+               <td>No</td>
+           </tr>
+           <tr>
+               <td>6</td>
+               <td>Roots</td>
+               <td>ParticleSystemRenderer</td>
+               <td>No</td>
+           </tr>
+       </tbody>
+   </table>
+</details>
+
 <details>
     <summary>EngiTurret (both variants)</summary>
     <table>
@@ -536,9 +788,8 @@ In the example code, there is an array of renderers. Here are the tables for van
        </tbody>
    </table>
 </details>
-<h3>Non released characters</h3>
 <details>
-    <summary>Bandit</summary>
+    <summary>Bandit Pre-aniversary (BanditBody)</summary>
     <table>
        <thead>
            <tr>
