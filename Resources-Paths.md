@@ -1,6 +1,8 @@
 Script for updating it
 https://gist.github.com/xiaoxiao921/bd1cc9f8e6b084ee77a213ead92e34c0
 # Last Updated April 1 2021
+Note : When doing Resources.Load you can omit the file extension
+
 **All files in the Resources/ Folder :**
 ```
 AkWwiseInitializationSettings.asset
