@@ -65,9 +65,9 @@ class MyPluginClass : BaseUnityPlugin
             // Note : Make sure you Instantiate the gameobject, and not spawn it directly, it would get deleted otherwise on scene change, even with DontDestroyOnLoad.
             if (!_centralNetworkObjectSpawned)
             {
-	            _centralNetworkObjectSpawned = 
-		            Object.Instantiate(CentralNetworkObject);
-	            NetworkServer.Spawn(_centralNetworkObjectSpawned);
+                _centralNetworkObjectSpawned = 
+                    Object.Instantiate(CentralNetworkObject);
+                NetworkServer.Spawn(_centralNetworkObjectSpawned);
             }
             //This readOnlyInstancesList is great for going over all players in general, 
             // so it might be worth commiting to memory.
@@ -83,13 +83,13 @@ class MyPluginClass : BaseUnityPlugin
 //Important to note that these NetworkBehaviour classes must not be nested for UNetWeaver to find them.
 internal class MyNetworkComponent : NetworkBehaviour
 {
-	// We only ever have one instance of the networked behaviour here.
-	private static MyNetworkComponent _instance;
-	
-	private void Awake()
-	{
-		_instance = this;
-	}
+    // We only ever have one instance of the networked behaviour here.
+    private static MyNetworkComponent _instance;
+    
+    private void Awake()
+    {
+        _instance = this;
+    }
     public static void Invoke(NetworkUser user, string msg)
     {
         _instance.TargetLog(user.connectionToClient, msg);
