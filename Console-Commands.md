@@ -37,11 +37,12 @@ Before you start your plugin's class, add: `[R2APISubmoduleDependency(nameof(Com
 In your main mod `public void Awake()` method you just need to add this little snippet which tells R2API to scan your mod for console commands:
 
 ```csharp
-public void Awake(){
+public void Awake()
+{
     ...
     R2API.Utils.CommandHelper.AddToConsoleWhenReady();
     ...
-}		
+}
 ```
 
 Done. Now we can forget about this and write as many commands as we like.
@@ -72,11 +73,11 @@ Some commands don't need an argument. Imagine a command which you just want to s
 [ConCommand(commandName = "listallplayers", flags = ConVarFlags.ExecuteOnServer, helpText = "Lists all players in game")]
 private static void ListAllPlayers(ConCommandArgs args)
 {
-	var userNames = NetworkUser.readOnlyInstancesList.Select(u => u.userName);
-	foreach(var user in userNames)
-	{
-		Debug.Log(user);
-	}
+    var userNames = NetworkUser.readOnlyInstancesList.Select(u => u.userName);
+    foreach(var user in userNames)
+    {
+        Debug.Log(user);
+    }
 }
 ```
 
@@ -90,13 +91,12 @@ Now imagine a command in which we need to set a value of something. Lets just sa
 [ConCommand(commandName = "jump_set", flags = ConVarFlags.ExecuteOnServer, helpText = "Set jump height of survivor. args\[0\]=(int)value")]
 private static void JumpSet(ConCommandArgs args)
 {
-	int jumpHeight = args.GetArgInt(0);
-	SetSurvivorJumpHeight(jumpHeight);     //Imagine some other method somewhere else in your mod does this.
+    int jumpHeight = args.GetArgInt(0);
+    SetSurvivorJumpHeight(jumpHeight);     //Imagine some other method somewhere else in your mod does this.
 }
-
 ```
 
-In this case we use an argument which can be accessed from args. If we type `jump_set 10` for example then `args[0] = 10`. the ConCommandArgs struct contains methods for parsing this to an int so that we can pass it to a method which will set the value for us.
+In this case, we use an argument that can be accessed from args. If we type `jump_set 10` for example then `args[0] = 10`. the ConCommandArgs struct contains methods for parsing this to an int so that we can pass it to a method that will set the value for us.
 
 Do note at this point that this is fine when we are typing in expected values but what happens if someone types in the wrong arguments? This is where error catchment is a good practice.
 
@@ -104,25 +104,25 @@ Do note at this point that this is fine when we are typing in expected values bu
 
 There are reams of information on what to do with error catchment. This is a small dive into that.
 
-For more information a good place to start is [here](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/exceptions/)
+For more information, a good place to start is [here](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/exceptions/)
 
 If we look at the above example 2 what happens when someone types in a wrong argument? E.g. `jump_set horse`. We get an error. This isn't a problem as it will be handled by the game logic but wouldn't it be nicer if we could handle it ourselves and give a meaningful message to the user?
 
 There are many ways to go about this and we'll dive into two of them:
-* The easy and dirty thing to do here is to surround your command code in a `try{}catch{}` block. If you haven't written your command you can create this block by using a build in VS snippet by typing `try` then pressing `Tab` twice. Alternatively if you have already written your code you can highlight the code you want to surround then press `Ctrl + K + S` then type `try` and press `Enter` when you have try selected. (For more useful shortcuts see [here](https://docs.microsoft.com/en-us/visualstudio/ide/default-keyboard-shortcuts-in-visual-studio?view=vs-2019)) 
+* The easy and dirty thing to do here is to surround your command code in a `try{}catch{}` block. If you haven't written your command you can create this block by using a build in VS snippet by typing `try` then pressing `Tab` twice. Alternatively, if you have already written your code you can highlight the code you want to surround then press `Ctrl + K + S` then type `try` and press `Enter` when you have try selected. (For more useful shortcuts see [here](https://docs.microsoft.com/en-us/visualstudio/ide/default-keyboard-shortcuts-in-visual-studio?view=vs-2019)) 
 ```csharp
 [ConCommand(commandName = "jump_set", flags = ConVarFlags.ExecuteOnServer, helpText = "Set jump height of survivor. args\[0\]=(int)value")]
 private static void JumpSet(ConCommandArgs args)
 {
-	try
-	{
-		int jumpHeight = args.GetArgInt(0);
-		SetSurvivorJumpHeight(jumpHeight);     //Imagine some other method somewhere else in your mod does this.
-	}
-	catch(Exception ex)
-	{
-		Debug.LogError(ex);
-	}
+    try
+    {
+        int jumpHeight = args.GetArgInt(0);
+        SetSurvivorJumpHeight(jumpHeight);     //Imagine some other method somewhere else in your mod does this.
+    }
+    catch(Exception ex)
+    {
+        Debug.LogError(ex);
+    }
 }
 /* Now when there is an error instead of throwing an error up it will be caught and it will instead run the code within the catch block.
  In the example above it writes the exception to the console,
@@ -136,12 +136,15 @@ private static void JumpSet(ConCommandArgs args)
 [ConCommand(commandName = "jump_set", flags = ConVarFlags.ExecuteOnServer, helpText = "Set jump height of survivor. args\[0\]=(int)value")]
 private static void JumpSet(ConCommandArgs args)
 {
-	int? jumpHeight = args.TryGetArgInt(0);
-	if(jumpHeight.HasValue) {   
-		SetSurvivorJumpHeight(jumpHeight);     //Imagine some other method somewhere else in your mod does this.
-	} else {
-		Debug.LogError("Couldn't parse the jump height!");
-	}
+    int? jumpHeight = args.TryGetArgInt(0);
+    if (jumpHeight.HasValue)
+    {
+        SetSurvivorJumpHeight(jumpHeight); //Imagine some other method somewhere else in your mod does this.
+    }
+    else
+    {
+        Debug.LogError("Couldn't parse the jump height!");
+    }
 }
 ```
 
@@ -162,15 +165,17 @@ As a general rule: users are sloppy and lazy! Don't take offense at that, it is 
 /// <returns>True if the string was parsed correctly. False otherwise</returns>
 internal static bool TryParseBool(string input, out bool result)
 {
-    if(bool.TryParse(input,out result))
+    if (bool.TryParse(input, out result))
     {
         return true;
     }
-    if(int.TryParse(input,out int val))
+
+    if (int.TryParse(input, out int val))
     {
         result = val > 0 ? true : false;
         return true;
     }
+
     return false;
 }
 ```
@@ -179,7 +184,7 @@ internal static bool TryParseBool(string input, out bool result)
 
 ## Naming convention
 
-There is no agreed upon naming convention for console command names within the Risk of Rain 2 modding community. The name of your command must be unique and make sense within the context of what the command is doing.
+There is no agreed-upon naming convention for console command names within the Risk of Rain 2 modding community. The name of your command must be unique and make sense within the context of what the command is doing.
 
 A recommendation is to avoid conflicts is to use the initials of your mod, followed by an underscore followed by a descriptive name of the command.
 
