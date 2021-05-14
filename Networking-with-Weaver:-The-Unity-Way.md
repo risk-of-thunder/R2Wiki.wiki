@@ -19,7 +19,7 @@ Now you can! Using this utility from the [Unity code repository](https://github.
 ### Example implementation
 The simplest example of networking is to simply send a message to the console of all users whenever a (specific) console command is issued.
 
-```csharp=
+```csharp
 using UnityEngine.Networking;
 using UnityEngine;
 using BepInEx;
@@ -128,7 +128,7 @@ Notably, this only works if the Host has this plugin installed, and any client w
   - `REM TEXT` is a comment. Batch is not the best for comments, but it'll keep it copypastable.
   - The wiki also has the [Build Events](https://github.com/risk-of-thunder/R2Wiki/wiki/Build-Events) page for more information on these.
 
-   ```
+   ```bat
    REM First we copy the from the output folder to the NetworkWeaver folder.
    REM We store the output from robocopy in a file called robocopy which we'll delete at the end of the file.
    robocopy $(TargetDir) $(ProjectDir)\NetworkWeaver $(TargetFileName) > $(TargetDir)Robocopy
