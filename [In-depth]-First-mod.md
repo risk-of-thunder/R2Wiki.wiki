@@ -55,6 +55,8 @@ In there, select 'UnityEngine', 'UnityEngine.Networking', 'UnityEngine.CoreModul
 
 Finally, click "OK", this will apply your references (May take quite a while, be patient.)
 
+If you're missing the `On.` and `IL.` namespaces, make sure you have https://thunderstore.io/package/RiskofThunder/HookGenPatcher/ installed and have ran the game at least once. After that, add a reference to `MMHook_Assembly-CSharp.dll` from the `BepInEx/plugins/MMHook` folder to your project.
+
 #### Adding References
 
 If you're new to C#, adding references to DLLs will add XML lines in the `.csproj` file for your project that look like this:
