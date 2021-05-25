@@ -25,6 +25,7 @@ Please check the sidebar for available pages!
 * [UNITY : MonoBehaviour](https://github.com/risk-of-thunder/R2Wiki/wiki/Unity-&-MonoBehaviour)
 * [Config files](https://github.com/risk-of-thunder/R2Wiki/wiki/Configuration)
 * [Console Commands](https://github.com/risk-of-thunder/R2Wiki/wiki/Console-Commands)
+* [Creating Mods with Thunderkit](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Mods-with-Thunderkit)
 * [Custom Character Creation](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Character-Creation)
 * [Custom Item Creation](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Item-Creation)
 * [Skill creation & Customisation](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Skill-Creation-&-Adding-skills)
