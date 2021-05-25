@@ -145,3 +145,5 @@ When ripped from the game, shaders are compiled and cannot be used in Unity. Stu
                 material.shader = Resources.Load<Shader>("shaders" + material.shader.name.Substring(13));
     }
 
+### Oh God all of my components are missing monoscripts
+Reimport Assembly-CSharp.
