@@ -27,7 +27,7 @@ Your assembly is a .csproject, and its references are the equivalent of your pro
 
 If you are importing your project into Thunderkit, good news! From this point, you can simply drag all of your .cs files into the folder that your assembly definition is set up in.
 
-If you are brand new to modding and are starting out in Thunderkit, refer to the [In-Depth First Mod page](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod), ignoring step 1, adding references as mentioned above instead of how it's done step 2, and building as it states further down.
+If you are brand new to modding and are starting out in Thunderkit, refer to the [In-Depth First Mod page](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod), ignoring step 1, adding references as mentioned above instead of how it's done step 2, and building as this guide states further down.
 
 ### Creating Manifests/Asset Bundles
 The manifest is a component of how Thunderkit does building. To create one, look inside of Packages > Thunderkit > Editor > Templates > BepInEx > Manifests. Drag this to the folder your assembly definition is in. Click on it and fill it out with the information from your mod. For dependencies, you must look for them in the Packages folder in the Project tab and drag it into the box. If your mod does not have an assetbundle, leave it blank or delete it. Otherwise, store any assets you intend to use in a single folder and drag it into the blank.
