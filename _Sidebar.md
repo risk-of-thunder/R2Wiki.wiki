@@ -6,8 +6,7 @@
 * [Beginner's Guide for Modding Risk of Rain 2](https://github.com/risk-of-thunder/R2Wiki/wiki/Beginner's-Guide-for-Modding-Risk-of-Rain-2)
 
 ### Beginner Mod Development Tutorials
-* [\[In depth\] First mod](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod)
-* [Baby's First Mod](https://github.com/risk-of-thunder/R2Wiki/wiki/Baby's-First-Mod)
+* [First Mod](https://github.com/risk-of-thunder/R2Wiki/wiki/First-Mod)
 * [Using R2API's Submodules](https://github.com/risk-of-thunder/R2Wiki/wiki/Using-R2API's-Submodules)
 
 ### In-Depth/Advanced Mod Development Tutorials
