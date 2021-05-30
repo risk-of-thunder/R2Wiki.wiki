@@ -14,7 +14,7 @@ Please check the sidebar for available pages!
 
 ## Beginner Mod Development Tutorials
 
-* [Create your first mod](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod) - build your first mod.
+* [First Mod](https://github.com/risk-of-thunder/R2Wiki/wiki/First-Mod)
 * [Using R2API's Submodules](https://github.com/risk-of-thunder/R2Wiki/wiki/Using-R2API's-Submodules) (or how to solve: "API isn't loaded")
 * [Tooling](https://github.com/risk-of-thunder/R2Wiki/wiki/Tooling) - Find out what people are using
 * [Viewing the game's code with dnSpy](https://github.com/risk-of-thunder/R2Wiki/wiki/Code-Analysis-with-dnSpy)
