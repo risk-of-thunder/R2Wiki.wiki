@@ -139,7 +139,7 @@ private static void CCReloadConfig(ConCommandArgs args)
 	ConfigFile.Reload();
 }
 
-Additionally `ConfigEntry`s have an even that triggers when tehy are changed, this can be used to get fine control over your mod at runtime.
+Additionally `ConfigEntry`s have an event that triggers when they are changed, this can be used to get fine control over your mod at runtime.
 
 ```
 
