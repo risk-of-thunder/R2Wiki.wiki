@@ -146,5 +146,67 @@ The following method helps initializing the Artifact. this goes outside of your 
 		return enabled;
 	}
 
+## Artifact Creation in one class
+
+There are methods to create Artifacts using one class instead of using the great amount of structure that KomradeSpectre's ItemModCreationBoilerplate uses. for this, we will look at MonsterVariantsPlus, and how it creates it's Artifact of Variance artifact. it's Artifact class can be found [here](https://github.com/Nebby1999/MonsterVariantsPlus/blob/master/MonsterVariants%2B/SubClasses/Artifact.cs)
+
+### Artifact Class
+
+	using RoR2;
+	using R2API;
+	using UnityEngine;
+	using MonsterVariants.Components;
+	using MonoMod.RuntimeDetour;
+	using System.Reflection;
+	using System;
+	namespace MonsterVariantsPlus.SubClasses
+	{
+		public class Artifact
+		{
+			public static ArtifactDef Variance = ScriptableObject.CreateInstance<ArtifactDef>();
+			public static void InitializeArtifact()
+			{
+				Variance.nameToken = "Artifact of Variance";
+				if (ConfigLoader.ArtifactIncreasesRewards)
+				{
+					Variance.descriptionToken = "All Variant's Spawn Rates & Rewards are Multiplied by " + ConfigLoader.SpawnRateMultiplier;
+				}
+				else
+				{
+					Variance.descriptionToken = "All Variant's Spawn Rates are Multiplied by " + ConfigLoader.SpawnRateMultiplier;
+				}
+				Variance.smallIconDeselectedSprite = AssetLoaderAndChecker.MainAssets.LoadAsset<Sprite>("Assets/Textures/Artifact/VarianceDisabled.png");
+				Variance.smallIconSelectedSprite = AssetLoaderAndChecker.MainAssets.LoadAsset<Sprite>("Assets/Textures/Artifact/VarianceEnabled.png");
+				ArtifactAPI.Add(Variance);
+			}
+			public static void MonsterVariantAwakeHook(Action<VariantHandler> orig, VariantHandler self)
+			{
+				var origRate = self.spawnRate;
+				if (RunArtifactManager.instance.IsArtifactEnabled(Variance))
+				{
+					self.spawnRate *= ConfigLoader.SpawnRateMultiplier;
+					//Avoid potentially bad spawn rates
+					if(self.spawnRate < 0)
+					{
+						self.spawnRate = 0;
+					}
+					else if(self.spawnRate > 100)
+					{
+						self.spawnRate = 100;
+					}
+				}
+				orig(self);
+				self.spawnRate = origRate;
+			}
+		}
+	}
+
+Most of the variables found in this clase are very similar to ArtifactBase's variables.
+One thing to note is the use of a Custom Hook, unless you know how to create it, you can simply use a normal Hook and initialize the hook inside InitializeArtifact()
+
+To have your mod load the Artifact, add this snippet of code to your BaseUnityPlugin inherited class.
+
+	Artifact.InitializeArtifact();
+
 ## Artifact Creation using Thunderkit
 Coming Soon...
