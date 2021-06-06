@@ -1,3 +1,4 @@
+
 # Creating Custom Artifacts
 Artifacts ingame can be useful for giving your RoR2 run a bit of a twist, this guide walks you through creating an Artifact for your mod.
 
@@ -209,4 +210,84 @@ To have your mod load the Artifact, add this snippet of code to your BaseUnityPl
 	Artifact.InitializeArtifact();
 
 ## Artifact Creation using Thunderkit
-Coming Soon...
+
+Creating an artifact using Thunderkit is not exactly difficult. It just requires you to know how Thunderkit works and how to develop with it.
+
+It is extremely encouraged to check Kevin from HP Customer Service's "Creating Mods with Thunderkit" wiki page.
+
+This guide assumes you already followed the steps in that page. and already have your Thunderkit project set up.
+
+### Creating your ArtifactDef
+
+On your asset Bundle, you need to create an ArtifactDef. to do this, right click on the project folder, and go to Create -> RoR2 -> ArtifactDef.
+
+![](https://cdn.discordapp.com/attachments/850538397647110145/851206050103427072/b3d6d977d0c7f2841c62017832d4e26f.png)
+
+After creating your ArtifactDef, click it, in your inspector, you'll be able to change the settings of your Artifact to your heart's desires.
+
+    * Name Token
+
+        - The name of your artifact as it appears in the Survivor select screen
+
+    * Description Token
+
+        - The Description of your artifact as it appears in the Survivor select screen
+
+    * Small Icon Selected Sprite
+   
+        - The Sprite of your artifact when it's enabled.
+
+    * Small Icon Deselected Sprite
+
+        - The sprite of your artifact when its disabled
+
+Note: Filling out UnlockableDef & Pickup Model Prefab is NOT necesary.
+
+![](https://cdn.discordapp.com/attachments/850538397647110145/851207413701017600/5b889b7e34f5041a2bdcff949749c2ab.png)
+
+Once you've filled out your ArtifactDef, add it to your SerializableContentPack.
+
+![](https://cdn.discordapp.com/attachments/850538397647110145/851207768643862528/97321fd379027d12f5823a36a7a28bfb.png)
+
+Congratulations, once you load your Thunderkit made mod, the game will load your Custom Artifact.
+
+However, Your artifact while existing in the game, it currently does nothing, this is because it's functionality is written in code.
+
+### Making your Artifact do Stuff.
+
+* Open up your AssemblyDef, create a new class where you will store your Artifact's code.
+
+* Paste the following code snippet in your new class
+
+
+	    using RoR2;
+		using R2API;
+		using UnityEngine;
+		using MonsterVariants.Components;
+		using MonoMod.RuntimeDetour;
+		using System.Reflection;
+		using System;
+		
+		namespace YourNamespaceHere
+		{
+		    public class ThunderkitMadeArtifact
+		    {
+		        public static ArtifactDef MyArtifactDef = ContentPackProvider.contentPack.artifactDefs.Find("YourArtifactDef");
+		        public static void InitializeArtifact()
+		        {
+		            Hooks();
+		        }
+		        public static void Hooks()
+		        {
+			          Run.onRunStartGlobal += MyArtifactEffect;
+		        }
+		        private void MyArtifactEffect(Run run)
+		        {
+				       if(NetowkServer.active && RunArtifactManager.instance.IsArtifactEnabled(MyArtifactDef)
+			          Chat.AddMessage("My Artifact has been enabled!"
+		        }
+		    }
+		}
+You can now modify your Hook and make your artifact do stuff when its enabled.
+
+Once you're finished with creating your artifact's effects, simply call the InitializeArtifact() method to initialize your artifact's effects.
