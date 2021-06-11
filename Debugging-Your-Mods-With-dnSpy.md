@@ -26,9 +26,9 @@ Here's a list of known limitations:
 
 First, the game's mono runtime has to be swapped to one that supports debugging with dnSpy.
 
-Head to [dnSpy releases](https://github.com/0xd4d/dnSpy/releases) and download `Unity-debugging-2018.x.zip`.
+Download the `mono-2.0-bdwgc.dll` dll here https://tinyurl.com/ror2devmono
 
-Open the downloaded archive and extract `Unity-debugging\unity-2018.3.0\win64\mono-2.0-bdwgc.dll` to `<RoR2 Install Dir>\MonoBleedingEdge\EmbedRuntime`:
+Put the `mono-2.0-bdwgc.dll` to `<RoR2 Install Dir>\MonoBleedingEdge\EmbedRuntime`:
 
 **Back up the original `mono-2.0-bdwgc.dll` before doing so!**
 
