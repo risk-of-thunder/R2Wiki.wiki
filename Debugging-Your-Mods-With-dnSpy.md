@@ -40,7 +40,7 @@ Download the [latest version of dnSpy](https://github.com/0xd4d/dnSpy/releases).
 
 Extract the downloaded archive and run dnSpy.
 
-Next, drag the plugins you want to debug into dnSpy (in this example we are using [`ExamplePlugin`](https://github.com/risk-of-thunder/R2Wiki/wiki/Baby's-First-Mod)):
+Next, drag the plugins you want to debug into dnSpy (in this example we are using [`ExamplePlugin`](https://github.com/risk-of-thunder/R2Wiki/wiki/First-Mod)):
 
 **NOTE: You must select the DLL that is in your `BepInEx` folder, and not the one in your Visual Studio solution!**
 
