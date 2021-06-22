@@ -1,7 +1,7 @@
 This guide will describe a process of creating a mod that will add a skin with a custom model into `RiskOfRain 2`.
 I will not go deep into describing everything. So, before reading this you should be familiar with:
 
-* How to create a simple mod ([boilerplate project](https://github.com/risk-of-thunder/R2Wiki/wiki/Baby's-First-Mod) | [manual project creation](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod))
+* How to create a simple mod ([wiki page](https://github.com/risk-of-thunder/R2Wiki/wiki/First-Mod))
 * How to work in Blender.
 * Unity
 
