@@ -13,12 +13,12 @@ ThunderKit contains a good chunk of utilities and features that streamline the m
 ![](https://camo.githubusercontent.com/0dce1772f9db4d7886079f720749dcb4614765c59195bad1c63f0dbd598be8c8/68747470733a2f2f692e696d6775722e636f6d2f4d496c583759592e706e67)
 ![](https://camo.githubusercontent.com/c6f0e54fc9305ea55be6f41b1a7573263ab8fdf1c2db6308b9d89b7b51fb702c/68747470733a2f2f692e696d6775722e636f6d2f65415134496c4f2e706e67)
 ![](https://camo.githubusercontent.com/f5b5d53acf6f204ef25d3ac785c2dcebdfa268b102686aaa8ce35cceec058c85/68747470733a2f2f692e696d6775722e636f6d2f50754b4b5446692e706e67)
-(Images taken directly from Kevin's "Creating Mods with Thunderkit" page)
+(Images taken directly from Kevin's "Creating Mods with ThunderKit" page)
 
 ## What do I need to get started?
-One thing to keep in mind: Just like getting used to and learning any mod creation enviroment, learning the basics of Thunderkit and how to use it to its fullest potential takes *time*. Do not be discouraged if you bump into a roadblock or you're not sure how to do something. You can always ask in the the [ThunderKit Discord Server](https://discord.gg/Xzf9qFj6WA)
+One thing to keep in mind: Just like getting used to and learning any mod creation enviroment, learning the basics of ThunderKit and how to use it to its fullest potential takes *time*. Do not be discouraged if you bump into a roadblock or you're not sure how to do something. You can always ask in the the [ThunderKit Discord Server](https://discord.gg/Xzf9qFj6WA)
 
-When it comes to getting started with Thunderkit, it is reccomended to check out 2 specific guides:
+When it comes to getting started with ThunderKit, it is reccomended to check out 2 specific guides:
 
 The first is a [guide created by Twiner](http://www.youtube.com/watch?v=T9T38ImFdtg) (The creator of ThunderKit) himself, which goes over using ThunderKit and Rain of Stages for creating your own stages. Despite the focus on Rain of Stages, it is advised to view this guide regardless, as it shows how to install Unity, ThunderKit, and how to get started.
 
@@ -40,5 +40,5 @@ The second is a [guide created by Kevin](https://github.com/risk-of-thunder/R2Wi
 
 ### What now?
 
-The guides you see below contain examples and walkthroughs on creating Content for Risk of Rain 2 using Thunderkit. The guides *_Expect_* you to have at least watch Twiner's video guide and read Kevin's guide, alongside having a basic understanding on how the Unity Engine/Editor works.
+The guides you see below contain examples and walkthroughs on creating Content for Risk of Rain 2 using ThunderKit. The guides *_Expect_* you to have at least watch Twiner's video guide and read Kevin's guide, alongside having a basic understanding on how the Unity Engine/Editor works.
 
