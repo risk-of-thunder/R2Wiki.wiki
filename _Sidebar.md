@@ -10,7 +10,6 @@
 * [Using R2API's Submodules](https://github.com/risk-of-thunder/R2Wiki/wiki/Using-R2API's-Submodules)
 
 ### In-Depth/Advanced Mod Development Tutorials
-* [Creating Mods with Thunderkit](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Mods-with-Thunderkit)
 * [Configuration](https://github.com/risk-of-thunder/R2Wiki/wiki/Configuration)
 * [Event Hooks](https://github.com/risk-of-thunder/R2Wiki/wiki/Event-Hooks)
 * [Mod Compatibility: Soft Dependency](https://github.com/risk-of-thunder/R2Wiki/wiki/Mod-Compatibility:-Soft-Dependency)
@@ -31,7 +30,10 @@
 * [Using the RoR2CreateItemTemplate](https://github.com/risk-of-thunder/R2Wiki/wiki/Using-the-RoR2CreateItemTemplate)
 * [UI Basics](https://github.com/risk-of-thunder/R2Wiki/wiki/UI-Basics)
 
-### Custom Content Creation using Thunderkit.
+### Custom Content Creation using Thunderkit
+* [Thunderkit: First Steps](https://github.com/risk-of-thunder/R2Wiki/wiki/Thunderkit:-First-Steps)
+* [Creating Mods with Thunderkit](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Mods-with-Thunderkit)
+* [Custom Artifact Creation]
 
 ### Asset Creation
 * [Asset Extraction](https://github.com/risk-of-thunder/R2Wiki/wiki/Asset-Extraction)
