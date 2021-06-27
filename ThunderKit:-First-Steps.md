@@ -25,7 +25,7 @@ The first is a [guide created by Twiner](http://www.youtube.com/watch?v=T9T38ImF
 [![Rain of Stages Introductory Tutorial](http://img.youtube.com/vi/T9T38ImFdtg/0.jpg)](http://www.youtube.com/watch?v=T9T38ImFdtg "Rain of Stages Introductory Tutorial")  
 <sub>(Clicking the image above will redirect you to the guide)</sub>
 
-The second comes from a [guide created by Kevin](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Mods-with-Thunderkit), which goes into detail on how to create a mod for Risk of Rain 2 with code, asset bundles, content packs, etc. The guide covers:
+The second is a [guide created by Kevin](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Mods-with-Thunderkit), which goes into detail on how to create a mod for Risk of Rain 2 with code, asset bundles, content packs, etc. The guide covers:
 
 - Creating Assemblies (.dll files)
 - Creating Manifests/AssetBundles
