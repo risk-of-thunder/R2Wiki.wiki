@@ -20,13 +20,12 @@ One thing to keep in mind: Just like getting used to and learning any mod creati
 
 When it comes to getting started with Thunderkit, it is reccomended to check out 2 specific guides:
 
-The first is a guide created by Twiner himself, which goes over using ThunderKit and Rain of Stages for creating your own stages.
-Despite the focus on Rain of Stages, it is advised to view this guide regardless, as it shows how to install Unity, ThunderKit, and how to get started.
+The first is a [guide created by Twiner](http://www.youtube.com/watch?v=T9T38ImFdtg) (The creator of ThunderKit) himself, which goes over using ThunderKit and Rain of Stages for creating your own stages. Despite the focus on Rain of Stages, it is advised to view this guide regardless, as it shows how to install Unity, ThunderKit, and how to get started.
 
 [![Rain of Stages Introductory Tutorial](http://img.youtube.com/vi/T9T38ImFdtg/0.jpg)](http://www.youtube.com/watch?v=T9T38ImFdtg "Rain of Stages Introductory Tutorial")  
 <sub>(Clicking the image above will redirect you to the guide)</sub>
 
-The second comes from a guide created by Kevin, which goes into detail on how to create a mod for Risk of Rain 2 with code, asset bundles, content packs, etc. The guide covers:
+The second comes from a [guide created by Kevin](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Mods-with-Thunderkit), which goes into detail on how to create a mod for Risk of Rain 2 with code, asset bundles, content packs, etc. The guide covers:
 
 - Creating Assemblies (.dll files)
 - Creating Manifests/AssetBundles
