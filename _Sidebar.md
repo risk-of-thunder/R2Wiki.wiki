@@ -30,10 +30,11 @@
 * [Using the RoR2CreateItemTemplate](https://github.com/risk-of-thunder/R2Wiki/wiki/Using-the-RoR2CreateItemTemplate)
 * [UI Basics](https://github.com/risk-of-thunder/R2Wiki/wiki/UI-Basics)
 
-### Custom Content Creation using Thunderkit
+### ROR2 Modding using Thunderkit.
 * [Thunderkit: First Steps](https://github.com/risk-of-thunder/R2Wiki/wiki/Thunderkit:-First-Steps)
 * [Creating Mods with Thunderkit](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Mods-with-Thunderkit)
 * [Custom Artifact Creation]
+* [Asset Extraction using GameImporter](https://github.com/risk-of-thunder/R2Wiki/wiki/Asset-Extraction-using-Thunderkit-&-GameImporter)
 
 ### Asset Creation
 * [Asset Extraction](https://github.com/risk-of-thunder/R2Wiki/wiki/Asset-Extraction)
