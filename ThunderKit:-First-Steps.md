@@ -42,3 +42,5 @@ The second is a [guide created by Kevin](https://github.com/risk-of-thunder/R2Wi
 
 The guides you see below contain examples and walkthroughs on creating Content for Risk of Rain 2 using ThunderKit. The guides *_Expect_* you to have at least watch Twiner's video guide and read Kevin's guide, alongside having a basic understanding on how the Unity Engine/Editor works.
 
+[Extracting The Game's Assets using Thunderkit and GameImporter](https://github.com/risk-of-thunder/R2Wiki/wiki/Asset-Extraction-using-Thunderkit-&-GameImporter)
+
