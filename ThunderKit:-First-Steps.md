@@ -9,11 +9,8 @@ ThunderKit contains a good chunk of utilities and features that streamline the m
 - Access to using the plethora of Scriptable Objects that Risk of Rain 2 has. (which reduces load time since normally by creating them in code it increases the mod's load time)
 - Give generally a close aproximation to what Hopoo uses to develop mods.
 - Easily manage DLL dependencies and mod dependencies.
-
-![](https://camo.githubusercontent.com/0dce1772f9db4d7886079f720749dcb4614765c59195bad1c63f0dbd598be8c8/68747470733a2f2f692e696d6775722e636f6d2f4d496c583759592e706e67)
-![](https://camo.githubusercontent.com/c6f0e54fc9305ea55be6f41b1a7573263ab8fdf1c2db6308b9d89b7b51fb702c/68747470733a2f2f692e696d6775722e636f6d2f65415134496c4f2e706e67)
-![](https://camo.githubusercontent.com/f5b5d53acf6f204ef25d3ac785c2dcebdfa268b102686aaa8ce35cceec058c85/68747470733a2f2f692e696d6775722e636f6d2f50754b4b5446692e706e67)
-(Images taken directly from Kevin's "Creating Mods with ThunderKit" page)
+- Complete component access and editing via the Editor's Inspector
+- Loadable ingame assets using GameImporter.
 
 ## What do I need to get started?
 One thing to keep in mind: Just like getting used to and learning any mod creation enviroment, learning the basics of ThunderKit and how to use it to its fullest potential takes *time*. Do not be discouraged if you bump into a roadblock or you're not sure how to do something. You can always ask in the the [ThunderKit Discord Server](https://discord.gg/Xzf9qFj6WA)
