@@ -74,7 +74,7 @@ class MyPluginClass : BaseUnityPlugin
             foreach (NetworkUser user in NetworkUser.readOnlyInstancesList)
             {
                 //Args.userArgs is a list of all words in the command arguments.
-                MyNetworkComponent._instance.Invoke(user, string.Join(" ", args.userArgs));
+                MyNetworkComponent.Invoke(user, string.Join(" ", args.userArgs));
             }
         }
     }
