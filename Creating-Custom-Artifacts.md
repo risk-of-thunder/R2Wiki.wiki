@@ -1,4 +1,5 @@
 
+
 # Creating Custom Artifacts
 Artifacts ingame can be useful for giving your RoR2 run a bit of a twist, this guide walks you through creating an Artifact for your mod.
 
@@ -8,7 +9,8 @@ While there are certainly a number of ways to create Artifacts, this guide uses 
 * [Artifact Creation using ItemModCreationBoilerPlate.](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Custom-Artifacts/_edit#artifact-creation-using-itemmodcreationboilerplate)
 * [Artifact Creation in one class.](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Custom-Artifacts/_edit#artifact-creation-in-one-class)
 * [Artifact Creation using Thunderkit.](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Custom-Artifacts/_edit#artifact-creation-using-thunderkit)
-* Artifact Code Creation.
+* [Artifact Code Creation.](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Custom-Artifacts/_edit#artifact-code-creation)
+* [Artifact Compound Creation.](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Custom-Artifacts/_edit#artifactcompound)
 
 
 ## Artifact creation using ItemModCreationBoilerplate
@@ -320,4 +322,49 @@ Custom Artifact Compound (Artifact Compound for [Genetic Artifact](https://thund
 
 
 ## ArtifactCode scriptable object.
-(Coming soon)
+The ArtifactCode Scriptable Object greatly simplifies the creation of Codes, while normally you would make codes by using a Sha256HashAsset, and inputting complex ulong based values. ArtifactCode scriptable object creates these ulong values for you by reading thru the values inputted in its List of intergers.
+
+Here we can see how Genetic Artifact creates it's ArtifactCode scriptable object, and afterwards implements it into the game using ArtifactCodeAPI.AddCode().
+
+	artifactCode = ScriptableObject.CreateInstance<ArtifactCode>();
+    artifactCode.ArtifactCompounds = new List<int> { ArtifactCodeAPI.CompoundValues.Triangle, ArtifactCodeAPI.CompoundValues.Diamond, ArtifactCodeAPI.CompoundValues.Triangle,
+                                                     ArtifactCodeAPI.CompoundValues.Circle,   geneArtifactCompoundDef.value,          ArtifactCodeAPI.CompoundValues.Circle,
+                                                     ArtifactCodeAPI.CompoundValues.Triangle, ArtifactCodeAPI.CompoundValues.Diamond, ArtifactCodeAPI.CompoundValues.Triangle};
+    ArtifactCodeAPI.AddCode(artifactDef, artifactCode);
+
+Please note that the 9 entries inside the list are the same as reading a regular ArtifactCode tablet.
+First 1-3 entries are for the top 3 compounds
+The  4-6 are for the middle 3 compounds
+The 7-9 are for the bottom 3 compounds.
+
+As well, keep in mind that AddCode() requires you to pass your ArtifactDef as an argument.
+
+### Thunderkit usage.
+The ArtifactCode scriptable object can also be created from the editor and be used in conjunction with Thunderkit. It can be found in the Create Asset Menu
+![](https://cdn.discordapp.com/attachments/567827235013132291/873231781753684009/unknown.png)
+
+![](https://i.gyazo.com/d2a5c1abd23856bbdd3bac410a148302.png)
+Implementing the code is as easy as grabbing the desired ArtifactDef & ArtifactCode from your assetBundle and registering the code.
+
+	var Def = Assets.LoadAsset<ArtifactDef>("ArtifactDef");
+	var Hash = Assets.LoadAsset<R2API.ArtifactCode>("Code");
+	R2API.ArtifactCodeAPI.AddCode(Def, Hash);
+
+A list of the vanilla compound's Values can be found inside the ArtifactCodeAPI itself, under ArtifactCodeAPI.CompoundValues.
+
+## ArtifactCompound
+Creating a custom artifact compound can be a good way to ensure nobody else uses the same code you just created, which allows modders to avoid having code conflicts alltogether.
+These are created using the ArtifactCompoundDef scriptable object, which is part of RoR2 code.
+
+	geneArtifactCompoundDef = ScriptableObject.CreateInstance<ArtifactCompoundDef>();
+	geneArtifactCompoundDef.modelPrefab = GeneticsArtifactPlugin.geneticAssetBundle.LoadAsset<GameObject>("Assets/Genetics/CompoundGene.prefab");
+	geneArtifactCompoundDef.value = 15;
+	ArtifactCodeAPI.AddCompound(geneArtifactCompoundDef);
+
+### Thunderkit usage.
+Just like ArtifactCodes, you can easily create an ArtifactCompound using the Scriptable object and thunderkit's tools.
+
+![](https://i.gyazo.com/b4b37a126fd9e2853701187eaa0d82c9.png)
+
+	var Compound = Assets.LoadAsset<ArtifactCompoundDef>("CompoundDef");
+	R2API.ArtifactCodeAPI.AddCompound(Compound);
