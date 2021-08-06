@@ -4,6 +4,13 @@ Artifacts ingame can be useful for giving your RoR2 run a bit of a twist, this g
 
 While there are certainly a number of ways to create Artifacts, this guide uses KomradeSpectre's [ItemModCreationBoilerplate](https://github.com/KomradeSpectre/ItemModCreationBoilerplate) as a base for creating the Artifact. more methods for creating custom Artifacts may come in the future...
 
+## Index
+* [Artifact Creation using ItemModCreationBoilerPlate.](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Custom-Artifacts/_edit#artifact-creation-using-itemmodcreationboilerplate)
+* [Artifact Creation in one class.](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Custom-Artifacts/_edit#artifact-creation-in-one-class)
+* [Artifact Creation using Thunderkit.](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Custom-Artifacts/_edit#artifact-creation-using-thunderkit)
+* Artifact Code Creation.
+
+
 ## Artifact creation using ItemModCreationBoilerplate
 In Komrade's ItemModCreationBoilerplate, an artifact is composed of 2 key classes, the [ArtifactBase](https://github.com/KomradeSpectre/ItemModCreationBoilerplate/blob/master/ItemModCreationBoilerplate/Artifact/ArtifactBase.cs) and the [Artifact](https://github.com/KomradeSpectre/ItemModCreationBoilerplate/blob/master/ItemModCreationBoilerplate/Artifact/ExampleArtifact.cs) class itself. We will first walk thru ArtifactBase. Keep in mind that you need to have R2API in your references for this to work properly.
 
@@ -263,7 +270,6 @@ However, Your artifact while existing in the game, it currently does nothing, th
 	    using RoR2;
 		using R2API;
 		using UnityEngine;
-		using MonsterVariants.Components;
 		using MonoMod.RuntimeDetour;
 		using System.Reflection;
 		using System;
@@ -291,3 +297,27 @@ However, Your artifact while existing in the game, it currently does nothing, th
 You can now modify your Hook and make your artifact do stuff when its enabled.
 
 Once you're finished with creating your artifact's effects, simply call the InitializeArtifact() method to initialize your artifact's effects.
+
+## Artifact Code Creation
+
+With R2API version 3.0.50, the ArtifactCodeAPI was added to the plethora of R2API Submodules.
+
+ArtifactCodeAPI, in a nutshell,  allows mod creators to add their own Artifact Codes to the game, so they can have them appear inside the bulwark's ambry and potentially unlock the artifact the same way as vanilla artifacts.
+
+ArtifactCodeAPI Allows the mod creator to:
+
+* Create custom Artifact Codes easily with the ArtifactCode scriptable object.
+* Create new Artifact Compounds.
+
+Custom Code 
+
+![](https://media.discordapp.net/attachments/562704639569428506/872532114711674900/unknown.png?width=1203&height=676)
+![](https://media.discordapp.net/attachments/562704639569428506/872532136236838922/unknown.png?width=1203&height=676)
+
+Custom Artifact Compound (Artifact Compound for [Genetic Artifact](https://thunderstore.io/package/Rico/GeneticArtifact/?utm_source=discord), made by Rico.)
+
+![](https://media.discordapp.net/attachments/567836513078083584/872905325643186236/unknown.png)
+
+
+## ArtifactCode scriptable object.
+(Coming soon)
