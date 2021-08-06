@@ -6,11 +6,11 @@ Artifacts ingame can be useful for giving your RoR2 run a bit of a twist, this g
 While there are certainly a number of ways to create Artifacts, this guide uses KomradeSpectre's [ItemModCreationBoilerplate](https://github.com/KomradeSpectre/ItemModCreationBoilerplate) as a base for creating the Artifact. more methods for creating custom Artifacts may come in the future...
 
 ## Index
-* [Artifact Creation using ItemModCreationBoilerPlate.](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Custom-Artifacts/_edit#artifact-creation-using-itemmodcreationboilerplate)
-* [Artifact Creation in one class.](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Custom-Artifacts/_edit#artifact-creation-in-one-class)
-* [Artifact Creation using Thunderkit.](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Custom-Artifacts/_edit#artifact-creation-using-thunderkit)
-* [Artifact Code Creation.](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Custom-Artifacts/_edit#artifact-code-creation)
-* [Artifact Compound Creation.](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Custom-Artifacts/_edit#artifactcompound)
+* [Artifact Creation using ItemModCreationBoilerPlate.](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Custom-Artifacts#artifact-creation-using-itemmodcreationboilerplate)
+* [Artifact Creation in one class.](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Custom-Artifacts#artifact-creation-in-one-class)
+* [Artifact Creation using Thunderkit.](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Custom-Artifacts#artifact-creation-using-thunderkit)
+* [Artifact Code Creation.](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Custom-Artifacts#artifact-code-creation)
+* [Artifact Compound Creation.](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Custom-Artifacts#artifactcompound)
 
 
 ## Artifact creation using ItemModCreationBoilerplate
