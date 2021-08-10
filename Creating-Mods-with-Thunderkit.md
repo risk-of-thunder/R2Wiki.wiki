@@ -1,3 +1,4 @@
+
 Thunderkit is a tool that assimilates mod creation into the Unity Editor. It gives access to all Components, ScriptableObjects, [and even allows for the loading of Risk of Rain 2 assets with GameImporter](https://github.com/PassivePicasso/GameImporter). It allows for more efficient and organized creation of characters, projectiles, items, maps, and many, many more things. In short, it reduces the workload of creation inside of Visual Studio and emulates a similar developing environment to the one used by Hopoo Games.
 
 Some examples of this tool's implementation:
@@ -70,11 +71,18 @@ To load an assetbundle/contentpack, these two classes can be used by calling `As
 			public static AssetBundle mainAssetBundle = null;
 			//the filename of your assetbundle
 			internal static string assetBundleName = "";
+
+			internal static string assemblyDir
+			{
+				get
+				{
+					return Path.GetDirectoryName(Main.Info.Location);
+				}
+			}
 	
 			public static void PopulateAssets()
 			{
-				var path = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-				mainAssetBundle = AssetBundle.LoadFromFile(Path.Combine(path, assetBundleName));
+				mainAssetBundle = AssetBundle.LoadFromFile(Path.Combine(assemblyDir, assetBundleName));
 				ContentPackProvider.serializedContentPack = mainAssetBundle.LoadAsset<SerializableContentPack>(ContentPackProvider.contentPackName);
 			}
 		}
@@ -126,6 +134,16 @@ To load an assetbundle/contentpack, these two classes can be used by calling `As
 			}
 		}
 	}
+Notes:
+* Main refers to your class that inherits from BaseUnityPlugin.
+* If you get an error which says "An Object Reference is required for the non-static field, method, or property 'BaseUnityPlugin.Info'" you can simply create a static field of type PluginInfo, and set its value to the instance of the main class' plugin info. and change "Info" to your static field's name. Example can be seen bellow
+
+		public static PluginInfo pluginInfo;
+		public void Awake()
+		{
+			pluginInfo = this.Info;
+		}
+		
 
 ### Using Custom Components/ScriptableObjects in the Editor
 When using custom MonoBehaviour, the file needs to have the same name as the MonoBehaviour for it to load in the editor. You can then attach those to GameObjects.
