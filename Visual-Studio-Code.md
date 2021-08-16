@@ -43,7 +43,7 @@ The top-level solution relates to build information for the "solution" (this pro
 
 Visual Studio can add references through a file chooser dialog, but VSCode doesn't have a good extension that does this (as of this writing).
 
-The csproj file can be manually edited to add the required references to BepInEx and Risk of Rain 2 DLLs. If you copy the [necessary DLLs](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod#step-3--setting-up-your-project) into `libs/`, then you can put the following lines into the csproj file:
+The csproj file can be manually edited to add the required references to BepInEx and Risk of Rain 2 DLLs. If you copy the [necessary DLLs](https://github.com/risk-of-thunder/R2Wiki/wiki/First-Mod#getting-the-boilerplate) into `libs/`, then you can put the following lines into the csproj file:
 
 ```xml
 <Project = Sdk=Microsoft.NET.Sdk">
