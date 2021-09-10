@@ -42,6 +42,7 @@
 * [Dumping the Unity Assets](https://github.com/risk-of-thunder/R2Wiki/wiki/Dumping-the-Unity-Assets)
 * [Merging multiple materials into one (Useful for modding ripped models from other games)](https://github.com/risk-of-thunder/R2Wiki/wiki/Merging-multiple-materials-into-one-(Useful-for-modding-ripped-models-from-other-games))
 * [Wwise Custom Sounds](https://github.com/risk-of-thunder/R2Wiki/wiki/Wwise---Custom-Sounds)
+* [Wwise Custom Music](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Music---WWise)
 
 ### Networking
 * [Networking & Multiplayer mods (MiniRPCLib)](https://github.com/risk-of-thunder/R2Wiki/wiki/Networking-&-Multiplayer-mods-(MiniRPCLib))
