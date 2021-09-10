@@ -30,6 +30,7 @@ Please check the sidebar for available pages!
 * [Custom Item Creation](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Item-Creation)
 * [Skill creation & Customisation](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Skill-Creation-&-Adding-skills)
 * [Custom Sounds - WWise](https://github.com/risk-of-thunder/R2Wiki/wiki/Wwise---Custom-Sounds)
+* [Custom Music - WWise](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Music---WWise)
 * [Event Hooks](https://github.com/risk-of-thunder/R2Wiki/wiki/Event-Hooks)
 * [Common Components & Events](https://github.com/risk-of-thunder/R2Wiki/wiki/Common-Components,-Events-&-Methods)
 * [Reflection: how to access private, internal, protected, and readonly](https://github.com/risk-of-thunder/R2Wiki/wiki/Referencing-private,-internal,-protected,-readonly-via-Reflection)
