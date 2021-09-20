@@ -35,6 +35,7 @@
 * [Creating Mods with Thunderkit](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Mods-with-Thunderkit)
 * [Custom Artifact Creation]
 * [Asset Extraction using GameImporter](https://github.com/risk-of-thunder/R2Wiki/wiki/Asset-Extraction-using-Thunderkit-&-GameImporter)
+* [Working Shaders Outside of a Game Importer Project](https://github.com/risk-of-thunder/R2Wiki/wiki/Working-Shaders-outside-of-a-Game-Importer-Project.)
 
 ### Asset Creation
 * [Asset Extraction](https://github.com/risk-of-thunder/R2Wiki/wiki/Asset-Extraction)
