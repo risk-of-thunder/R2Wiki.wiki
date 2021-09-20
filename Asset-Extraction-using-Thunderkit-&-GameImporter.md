@@ -28,3 +28,15 @@ Your `Manifest.json` file should now look something like this:
 * Once Unity becomes responsive and installs GameImporter, look in the upper part of the window and open `Tools`. If `Game Asset Importer` appears as one of the options, you've succcesfully installed GameImporter. Simply select that option and GameImporter will begin to extract RoR2's Assets. You can configure what you want to extract from Risk of Rain 2 from the ThunderKit settings window (`Tools > Thunderkit > Settings`).
 
 * Remember that asset extraction takes time. Go do something else while GameImporter is busy Extracting the game's assets.
+
+## Working Shaders in unity editor.
+
+Since Commit [Shader Export](https://github.com/PassivePicasso/GameImporter/commit/65b3ecfa0e6fb34fa4fcdbf67915672119a88985). GameImporter now has the ability to *properly extract the Hopoo shaders and have them work inside the editor* Without the usage of stubbing.
+
+If youre looking to upgrade your game importer project, simply delete all the assets inside your Assets folder, and click once again "Game Asset Importer" and import the assets once again.
+
+![](https://cdn.discordapp.com/attachments/873741640198672404/888814017563471963/0042d63748d76fdc67fdc056667e336a.png)
+
+###### (Image of the Vagrant's passive electricity effect, uses cloud remapping.)
+
+There are methods for having these shaders *Work outside of the game importer project*, albeit with a few caveats, a guide will be made soon regarding doing this.
