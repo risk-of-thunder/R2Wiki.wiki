@@ -17,7 +17,7 @@ You will need to have the basic knowledge explained in [Thunderkit: First Steps]
 ![](https://i.gyazo.com/c8e833b2b2fad13ab0c2993c9de03b6e.png)
 
 * Open the packages folder, open `Manifest.json`. Add the following line to the manifest.json file inside the `Dependencies` section:
-`"com.passivepicasso.unitygameimporter":"https://github.com/PassivePicasso/GameImporter.git",`
+`"thunderkit-unitygameimporter":"https://github.com/PassivePicasso/GameImporter.git",`
 
 Your `Manifest.json` file should now look something like this:
 
