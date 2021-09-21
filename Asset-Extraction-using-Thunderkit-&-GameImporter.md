@@ -39,7 +39,7 @@ If youre looking to upgrade your game importer project, simply delete all the as
 
 ###### (Image of the Vagrant's passive electricity effect, uses cloud remapping.)
 
-There are methods for having these shaders *Work outside of the game importer project*, albeit with a few caveats, a guide will be made soon regarding doing this.
+There are methods for having these shaders *Work outside of the game importer project*, albeit with a few caveats, a guide can be found [here](https://github.com/risk-of-thunder/R2Wiki/wiki/Working-Shaders-outside-of-a-Game-Importer-Project.)
 
 If you need to select a proper shader for a material youre working on, you'll need a special editor class to select your shaders. the class can be downloaded [here](https://cdn.discordapp.com/attachments/562704639569428506/888431119052193872/ExtraShaderPicker.cs)
 
