@@ -6,7 +6,7 @@
 
 ![netstandard2.0 visual studio installer](https://github.com/risk-of-thunder/R2Wiki/blob/master/media/netstandard2.0Framework.png?raw=true)
 
-## Install BepInEx and HookGenPatcher
+## Install BepInEx, HookGenPatcher and R2API
 
 - BepInEx is a tool that allow us to load the mods into the game.
 
@@ -15,6 +15,10 @@ Follow the instructions [here](https://github.com/risk-of-thunder/R2Wiki/wiki/Be
 - You also need HookGenPatcher, it allow us to generate a dll assembly for hooking the game methods.
 
 Download and follow the instructions [here](https://thunderstore.io/package/RiskofThunder/HookGenPatcher/).
+
+- You will most likely want R2API as a dependency of your mod too, it gives helper methods to quickly get custom additions into the game.
+
+Download and follow the instructions [here](https://thunderstore.io/package/tristanmcpherson/R2API/).
 
 ## Getting the boilerplate
 
