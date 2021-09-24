@@ -99,7 +99,7 @@ This is due to a badly installed R2API , probably missing the monomod part
 ## Development
 
 #### How do I start modding this game?
-You're on the modding wiki right now! Go click around and see some stuff. I'd recommend checking out the [in-depth tutorial](https://github.com/risk-of-thunder/R2Wiki/wiki/%5BIn-depth%5D-First-mod) for starting out coding mods.
+You're on the modding wiki right now! Go click around and see some stuff. I'd recommend checking out the [first mod tutorial page](https://github.com/risk-of-thunder/R2Wiki/wiki/First-Mod) for starting out coding mods.
 
 #### Where do I ask my development related questions?
 In the [modding server]( https://discord.gg/5MbXZvd)'s development channel, #development. Don't forget people might be a little busy but they usually respond quickly.
