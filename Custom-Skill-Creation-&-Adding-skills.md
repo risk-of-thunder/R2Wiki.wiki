@@ -52,21 +52,20 @@ namespace MyNameSpace
             LanguageAPI.Add("CHARACTERNAME_SKILLSLOT_SKILLNAME_DESCRIPTION", "The description of this skill.");
 
             var mySkillDef = ScriptableObject.CreateInstance<SkillDef>();
+            // Check step 2 for the code of the MyNameSpace.MyEntityStates.ExampleState class
             mySkillDef.activationState = new SerializableEntityStateType(typeof(MyNameSpace.MyEntityStates.ExampleState));
             mySkillDef.activationStateMachineName = "Weapon";
             mySkillDef.baseMaxStock = 1;
             mySkillDef.baseRechargeInterval = 0f;
             mySkillDef.beginSkillCooldownOnSkillEnd = true;
             mySkillDef.canceledFromSprinting = true;
+            mySkillDef.canceledFromSprinting = false;
             mySkillDef.fullRestockOnAssign = true;
             mySkillDef.interruptPriority = InterruptPriority.Any;
-            mySkillDef.isBullets = true;
             mySkillDef.isCombatSkill = false;
             mySkillDef.mustKeyPress = false;
-            mySkillDef.noSprint = true;
             mySkillDef.rechargeStock = 1;
             mySkillDef.requiredStock = 1;
-            mySkillDef.shootDelay = 0.5f;
             mySkillDef.stockToConsume = 1;
             mySkillDef.icon = Resources.Load<Sprite>("NotAnActualPath");
             mySkillDef.skillDescriptionToken = "CHARACTERNAME_SKILLSLOT_SKILLNAME_DESCRIPTION";
