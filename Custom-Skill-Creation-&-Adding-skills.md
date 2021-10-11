@@ -20,7 +20,7 @@ namespace MyNameSpace
         "com.MyName.IHerebyGrantPermissionToDeprecateMyModFromThunderstoreBecauseIHaveNotChangedTheName",
         "IHerebyGrantPermissionToDeprecateMyModFromThunderstoreBecauseIHaveNotChangedTheName",
         "1.0.0")]
-    [R2APISubmoduleDependency(nameof(LoadoutAPI), nameof(SurvivorAPI), nameof(AssetPlus))]
+    [R2APISubmoduleDependency(nameof(LoadoutAPI), nameof(SurvivorAPI), nameof(LanguageAPI))]
     public class ExamplePlugin : BaseUnityPlugin
     {
         public void Awake()
@@ -31,8 +31,8 @@ namespace MyNameSpace
             var myCharacter = Resources.Load<GameObject>("prefabs/characterbodies/BanditBody");
 
             // If you're confused about the language tokens, they're the proper way to add any strings used by the game.
-            // We use AssetPlus API for that
-            Languages.AddToken("MYBANDIT_DESCRIPTION", "The description of my survivor" + Environment.NewLine);
+            // We use LanguageAPI for that
+            LanguageAPI.Add("MYBANDIT_DESCRIPTION", "The description of my survivor" + Environment.NewLine);
 
             var mySurvivorDef = new SurvivorDef
             {
@@ -49,10 +49,8 @@ namespace MyNameSpace
             };
             SurvivorAPI.AddSurvivor(mySurvivorDef);
 
-            // If you're confused about the language tokens, they're the proper way to add any strings used by the game.
-            // We use AssetPlus API for that
-            Languages.AddToken("CHARACTERNAME_SKILLSLOT_SKILLNAME_NAME", "The name of this skill");
-            Languages.AddToken("CHARACTERNAME_SKILLSLOT_SKILLNAME_DESCRIPTION", "The description of this skill.");
+            LanguageAPI.Add("CHARACTERNAME_SKILLSLOT_SKILLNAME_NAME", "The name of this skill");
+            LanguageAPI.Add("CHARACTERNAME_SKILLSLOT_SKILLNAME_DESCRIPTION", "The description of this skill.");
 
             var mySkillDef = ScriptableObject.CreateInstance<SkillDef>();
             mySkillDef.activationState = new SerializableEntityStateType(typeof(MyNameSpace.MyEntityStates.ExampleState));
