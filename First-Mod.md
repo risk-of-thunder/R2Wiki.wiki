@@ -55,11 +55,11 @@ On.[Function you want to edit] += (orig,self) =>
     orig(self);
 };
 ```
-'orig' is the original function in the game, if you don't want to outright replace the function, you need to call orig(self) at the end of your function, or at the start if you want to run after it!
+'orig' is the original function in the game, if you don't want to outright replace the function, you need to call orig(self) at the end of your function, or at the start if you want to have your code run after it!
 
 'self' allows you to access member variables, with dnSpy, these are the variables you see at the very bottom of the file. `self` is the current instance of the object in the context of the method running.
 
-So, Our code will be 
+So, our code will be 
 ```c#
 public void Awake()
 {
@@ -67,7 +67,7 @@ public void Awake()
     {
         // [The code we want to run]
 
-		// This will be printed in the console.
+        // This will be printed in the console.
         Log.LogInfo("You used Huntress's Arrow Rain!");
 
         // Call the original function (orig)
