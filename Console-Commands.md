@@ -7,6 +7,7 @@ The key combination to open the console is different depending on your keyboard 
 Shortcut (please add shortcuts for your region if necessary):  
 * UK/US = Ctrl + Alt + \`
 * DE = Ctrl + Alt + Ö
+* ES = Ctrl + Alt + Ñ
 
 Many mods use console commands. Notably mods like [DebugToolkit](https://thunderstore.io/package/Harb/DebugToolkit/) are almost entirely console commands.
 
