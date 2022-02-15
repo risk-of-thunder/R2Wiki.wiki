@@ -10,24 +10,16 @@ GameImporter instead changes it so these Assets reference the Risk of Rain 2 Ass
 
 You will need to have the basic knowledge explained in [Thunderkit: First Steps](https://github.com/risk-of-thunder/R2Wiki/wiki/Thunderkit:-First-Steps).
 
-* Begin by creating a new Unity project, and installing ThunderKit (see the first guide in [ThunderKit: First Steps](https://github.com/risk-of-thunder/R2Wiki/wiki/Thunderkit:-First-Steps) for a tutorial on this).
-
-* Right click your `Packages` folder inside the Unity Editor and select `Show in Explorer`.
-
-![](https://i.gyazo.com/c8e833b2b2fad13ab0c2993c9de03b6e.png)
-
-* Open the packages folder, open `Manifest.json`. Add the following line to the manifest.json file inside the `Dependencies` section:
-`"thunderkit-unitygameimporter":"https://github.com/PassivePicasso/GameImporter.git",`
-
-Your `Manifest.json` file should now look something like this:
-
-![](https://i.gyazo.com/b23b8426944b3bbfe5e5da0d7b1f0e8a.png)
-
-* Return to Unity and wait for it to download and install GameImporter.
-
-* Once Unity becomes responsive and installs GameImporter, look in the upper part of the window and open `Tools`. If `Game Asset Importer` appears as one of the options, you've succcesfully installed GameImporter. Simply select that option and GameImporter will begin to extract RoR2's Assets. You can configure what you want to extract from Risk of Rain 2 from the ThunderKit settings window (`Tools > Thunderkit > Settings`).
-
-* Remember that asset extraction takes time. Go do something else while GameImporter is busy Extracting the game's assets.
+1. Begin by creating a new Unity project, and installing ThunderKit (see the first guide in [ThunderKit: First Steps](https://github.com/risk-of-thunder/R2Wiki/wiki/Thunderkit:-First-Steps) for a tutorial on this).
+2. Open the ThunderkitSettings window (Tool/Thunderkit/Settings) and look at the PackageSourceSettings.
+3. If a PackageSource that points to https://thunderkit.thunderstore.io exists, skip to step 6, otherwise, continue.
+4. Click the "Add" button, and on the dropdown menu, select "ThunderstoreSource"
+5. Select the new Thunderstoresource, name "Package Source:" to "Thunderkit Extensions" and "URL:" to "https://thunderkit.thunderstore.io"
+6. Close the ThunderkitSettings, open the PackagesWindow (Tools/Thunderkit/Packages)
+7. Expand the Thunderkit Extensions menu, select GameImporter uploaded by "Twiner". Hit Install
+8. Return to Unity and wait for it to download and install GameImporter.
+9. Once Unity becomes responsive and installs GameImporter, look in the upper part of the window and open `Tools`. If `Game Asset Importer` appears as one of the options, you've succcesfully installed GameImporter. Simply select that option and GameImporter will begin to extract RoR2's Assets. You can configure what you want to extract from Risk of Rain 2 from the ThunderKit settings window (`Tools > Thunderkit > Settings`).
+10. Remember that asset extraction takes time. Go do something else while GameImporter is busy Extracting the game's assets.
 
 ## Working Shaders in unity editor.
 
