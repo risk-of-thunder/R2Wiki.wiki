@@ -18,6 +18,7 @@ https://www.audiokinetic.com/library/edge/?source=InstallGuide&id=working_with_o
   5. Find the new project in the list, and click on the left drop down to select the option for Integrating with an Offline Installer
   6. Wait for the Wwise Launcher to finish the integration process
   7. Open the Project with Unity again
+##### Remaining steps are only for ThunderKit users
   8. Create an Assembly Definition in the Assets/Wwise folder and name it Wwise
   9. Create an Assembly Definition in the Assets/Wwise/Editor folder and name it WwiseEditor
 10. Install ThunderKit
