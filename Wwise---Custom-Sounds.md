@@ -9,6 +9,7 @@
 
 Follow the order exactly, deviation will lead to the project not being setup correctly
 If you're not using ThunderKit you can skip every step after 7
+The Wwise Installer does not function well when trying to install to an existing project, so it is recommended you start from a blank unity project to complete these steps.  After completing all steps you can copy the content from the new Wwise project into your target project and should be able to open it successfully with wwise at that point.
 
   1. Get Offline Installer from AudioKinetic
 https://www.audiokinetic.com/library/edge/?source=InstallGuide&id=working_with_offline_installers
@@ -27,12 +28,6 @@ https://www.audiokinetic.com/library/edge/?source=InstallGuide&id=working_with_o
 13. Delete Packages/Risk of Rain 2/Wwise.dll if it exists (.dll will not be visible in the name in Unity)
 14. Delete Packages/Risk of Rain 2/plugins/AkSoundEngine.dll if it exists (.dll will not be visible in the name in Unity)
 15. Delete Packages/Risk of Rain 2/plugins/AkWaapiClient.dll if it exists (.dll will not be visible in the name in Unity)
-
-These are the steps that are known working.
-You can attempt to do this with an existing project as well but your results may vary
-If you are going to try this on an existing ThunderKit based project, back up your project first.
-Then skip steps 2, 3, 10, 11, and 12 
-
 
 ### Process:
 [The Whole process in video format more indepth up to the coding part.](https://www.youtube.com/watch?v=K0r6fIu-Rxg) <--!DISCLAIMER! Dont actually make the game parameter "Volume_Master" or your sounds will go way too quiet with master slider. delete if you already made it but keep Volume_SFX.
