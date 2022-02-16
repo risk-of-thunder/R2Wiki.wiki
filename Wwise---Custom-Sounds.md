@@ -5,6 +5,34 @@
 & R2API
 * NOTE: This tutorial will not showcase all the advanced features Wwise offers such as randomness, 3d audio, and other features. Only importing an audio and getting it to play via script.
 
+### Installing Wwise into a Unity Project
+
+Follow the order exactly, deviation will lead to the project not being setup correctly
+If you're not using ThunderKit you can skip every step after 7
+
+  1. Get Offline Installer from AudioKinetic
+https://www.audiokinetic.com/library/edge/?source=InstallGuide&id=working_with_offline_installers
+  2. Create new Unity Project with Unity Hub for Unity 2018.4.16
+  3. Close Unity
+  4. Open the Wwise Launcher and navigate to the Unity Page
+  5. Find the new project in the list, and click on the left drop down to select the option for Integrating with an Offline Installer
+  6. Wait for the Wwise Launcher to finish the integration process
+  7. Open the Project with Unity again
+  8. Create an Assembly Definition in the Assets/Wwise folder and name it Wwise
+  9. Create an Assembly Definition in the Assets/Wwise/Editor folder and name it WwiseEditor
+10. Install ThunderKit
+11. Locate Risk of Rain 2 using the ThunderKit Settings window
+12. Wait for import to finish
+13. Delete Packages/Risk of Rain 2/Wwise.dll if it exists (.dll will not be visible in the name in Unity)
+14. Delete Packages/Risk of Rain 2/plugins/AkSoundEngine.dll if it exists (.dll will not be visible in the name in Unity)
+15. Delete Packages/Risk of Rain 2/plugins/AkWaapiClient.dll if it exists (.dll will not be visible in the name in Unity)
+
+These are the steps that are known working.
+You can attempt to do this with an existing project as well but your results may vary
+If you are going to try this on an existing ThunderKit based project, back up your project first.
+Then skip steps 2, 3, 10, 11, and 12 
+
+
 ### Process:
 [The Whole process in video format more indepth up to the coding part.](https://www.youtube.com/watch?v=K0r6fIu-Rxg) <--!DISCLAIMER! Dont actually make the game parameter "Volume_Master" or your sounds will go way too quiet with master slider. delete if you already made it but keep Volume_SFX.
 * Launch wwise v2018.1.8.6907 and create / open project.
