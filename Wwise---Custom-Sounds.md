@@ -7,8 +7,8 @@
 
 ### Installing Wwise into a Unity Project
 
-Follow the order exactly, deviation will lead to the project not being setup correctly
-If you're not using ThunderKit you can skip every step after 7
+Follow the order exactly, deviation will lead to the project not being setup correctly.
+
 The Wwise Installer does not function well when trying to install to an existing project, so it is recommended you start from a blank unity project to complete these steps.  After completing all steps you can copy the content from the new Wwise project into your target project and should be able to open it successfully with wwise at that point.
 
   1. Get Offline Installer from AudioKinetic
