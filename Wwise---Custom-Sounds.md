@@ -1,5 +1,5 @@
 ## Requirements:
-* [Wwise v2018.1.8.6907](https://www.audiokinetic.com/download/) - MUST BE THIS EXACT SAME VERSION OR IT WILL NOT WORK
+* [Wwise v2018.1.10.6907](https://www.audiokinetic.com/download/) - MUST BE THIS EXACT SAME VERSION OR IT WILL NOT WORK
 * On March 1 2022 update, the new version will be : 2019.2.12.7544
 * Visual Studio
 * Audio files in .wav format (will not work in any other format, convert using audacity if needed)
@@ -32,7 +32,7 @@ https://www.audiokinetic.com/library/edge/?source=InstallGuide&id=working_with_o
 
 ### Process:
 [The Whole process in video format more indepth up to the coding part.](https://www.youtube.com/watch?v=K0r6fIu-Rxg) <--!DISCLAIMER! Dont actually make the game parameter "Volume_Master" or your sounds will go way too quiet with master slider. delete if you already made it but keep Volume_SFX.
-* Launch wwise v2018.1.8.6907 and create / open project.
+* Launch wwise v2018.1.10.6907 and create / open project.
 * To import a new audio, use Project > Import Audio Files > Select your audio file and hit import.
 After importing it should appear in the hierarchy as seen below.
 ![p1](https://i.imgur.com/z4LzA4Q.png)
