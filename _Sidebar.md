@@ -39,7 +39,8 @@
 
 ### Asset Creation
 * [Asset Extraction](https://github.com/risk-of-thunder/R2Wiki/wiki/Asset-Extraction)
-* [Embedding and loading resources (The sane way)]()
+* [Loading Resources Into the Game (The actual sane way)](https://github.com/risk-of-thunder/R2Wiki/wiki/Loading-Resources-Into-the-Game-(The-actual-sane-way))
+* [Embedding and loading resources (The sane way)](https://github.com/risk-of-thunder/R2Wiki/wiki/Embedding-and-loading-resources-(The-sane-way))
 * [Dumping the Unity Assets](https://github.com/risk-of-thunder/R2Wiki/wiki/Dumping-the-Unity-Assets)
 * [Merging multiple materials into one (Useful for modding ripped models from other games)](https://github.com/risk-of-thunder/R2Wiki/wiki/Merging-multiple-materials-into-one-(Useful-for-modding-ripped-models-from-other-games))
 * [Wwise Custom Sounds](https://github.com/risk-of-thunder/R2Wiki/wiki/Wwise---Custom-Sounds)
