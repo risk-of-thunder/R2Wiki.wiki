@@ -1,7 +1,7 @@
 # Overview
 This guide covers an alternative method to embedding resources in your plugin that is overall much simpler to use.
 
-While embedding resources may be simpler to use, it does have one major drawback, which is that the entirety of the AssetBundle youre loading stays in memory, which can quickly eat away at player's RAM. Another option is to load the resources Directly, a guide on this can be found [here]()
+While embedding resources may be simpler to use, it does have one major drawback, which is that the entirety of the AssetBundle youre loading stays in memory, which can quickly eat away at player's RAM. Another option is to load the resources Directly, a guide on this can be found [here](https://github.com/risk-of-thunder/R2Wiki/wiki/Loading-Resources-Into-the-Game-(The-actual-sane-way))
 
 ### Why do things this way?
 - You get a UI for managing your embedded resources.
@@ -12,6 +12,9 @@ While embedding resources may be simpler to use, it does have one major drawback
 - Less button clicks.
 - Not dependent on manually entered strings for location of a resource.
 
+## Why you shouldn't do things this way.
+- Entirety of the AssetBundle is loaded from memory, which eats up ram like breakfast.
+- Embedding resources was a necesity before where there where no good mod managers, instead of Embedding them to avoid someone asking if you mod is broken because its installed incorrectly, simply tell them to use a mod manager.
 # Getting started
 (Images coming soon, need to get them uploaded to repo)
 
