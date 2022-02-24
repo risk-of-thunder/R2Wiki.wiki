@@ -11,7 +11,9 @@ This guide covers a method for loading different resources (Such as Soundbanks, 
 
 ### Folder Structure
 The structure of your Plugin folder is one of the most important things to load your resources directly, For ease of loading stuff like Bundles, Banks and Language files, it is extremely recommended to leave all the resources you want to load directly on the same directory as your DLL, or on a folder that's in the same directory as your DLL.
+
 ![](https://i.gyazo.com/7944daadc43378c1358bad5f6896bab8.png)
+
 ###### example folder structure of Starstorm2 nightly, all the assetbundles are in the assetbundles folder, all the language files are in languages, and the soundbank is in soundbanks.
 
 The easiest and safest way of getting the location of your DLL is thru your main plugin, via the Info property. To easily get access to the Info property, you can create a static field in your MainPlugin of type PluginInfo, and set it on Awake.
