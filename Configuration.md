@@ -306,15 +306,15 @@ Here's an example of a class that has a method that creates 2 config files, and 
 		//Paths is a static class from BepInEx that contains useful, absolute paths.
 		private static string ConfigFolderPath { get => Path.Combine(Paths.ConfigPath, configFolderName); }
 
-		private static void Init()
-		{
-			// Ensures that the config folder exists, if not, create it.
-			if (!Directory.Exists(ConfigFolderPath))
-            {
-                Directory.CreateDirectory(ConfigFolderPath);
-            }
-			//Create the config files, notice how we use Path.Combine for creating the new files.            
-            configFileA= new ConfigFile(Path.Combine(ConfigFolderPath, "ConfigFileA.CFG"), true);
-            configFileB = new ConfigFile(Path.Combine(ConfigFolderPath, "ConfigFileB.CFG"), true);
-		}
+	    private static void Init()
+	    {
+		// Ensures that the config folder exists, if not, create it.
+		if (!Directory.Exists(ConfigFolderPath))
+                {
+                    Directory.CreateDirectory(ConfigFolderPath);
+                }
+		//Create the config files, notice how we use Path.Combine for creating the new files.            
+                configFileA= new ConfigFile(Path.Combine(ConfigFolderPath, "ConfigFileA.CFG"), true);
+                configFileB = new ConfigFile(Path.Combine(ConfigFolderPath, "ConfigFileB.CFG"), true);
+	    }
 	}
