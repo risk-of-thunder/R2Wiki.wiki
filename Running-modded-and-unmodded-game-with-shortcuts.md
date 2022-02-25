@@ -1,4 +1,7 @@
-This guide explains how to set up BepInEx to allow to run the game modded and unmodded with only shortcuts.  
+This guide explains how to set up BepInEx to allow to run the game modded and unmodded with only shortcuts. 
+
+This guide is only necesary if youre running a setup without a mod manager, If you are using a mod manager (Such as Thunderstore's official mod manager, or R2ModMan) the mod manager should have a button for booting up the vanilla game without deleting your modded setup .
+
 This way you can easily swap between vanilla and modded game without deleting or modifying any files.
 
 This guide requires you to have BepInEx installed.
