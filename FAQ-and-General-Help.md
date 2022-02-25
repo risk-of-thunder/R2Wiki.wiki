@@ -104,6 +104,10 @@ You're on the modding wiki right now! Go click around and see some stuff. I'd re
 #### Where do I ask my development related questions?
 In the [modding server]( https://discord.gg/5MbXZvd)'s development channel, #development. Don't forget people might be a little busy but they usually respond quickly.
 
+#### I want to create a mod that uses custom Assets
+It is extremely recommended that you use the Tool "ThunderKit" for developing with assets for the game, a guide regarding what thunderkit is and how it works can be found [here](https://github.com/risk-of-thunder/R2Wiki/wiki/Thunderkit:-First-Steps)
+Regardless, Most of the content will still require code, so be sure to also check out the [first mod tutorial page](https://github.com/risk-of-thunder/R2Wiki/wiki/First-Mod) for starting out coding mods.
+
 ## Thunderstore
 
 #### The site is blocked and I can't download anything
