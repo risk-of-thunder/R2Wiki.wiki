@@ -23,6 +23,7 @@
 ### Custom Content Creation
 * [Console Commands](https://github.com/risk-of-thunder/R2Wiki/wiki/Console-Commands)
 * [Creating Custom Artifacts](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Custom-Artifacts)
+* [IContentPackProvider Creating your ContentPack and Loading it to the Game.](https://github.com/risk-of-thunder/R2Wiki/wiki/IContentPackProvider---Creating-your-ContentPack-and-Loading-it-to-the-Game.)
 * [Creating skin for vanilla characters with custom model](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-skin-for-vanilla-characters-with-custom-model)
 * [Custom Character Creation](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Character-Creation)
 * [Custom Item Creation](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Item-Creation)
