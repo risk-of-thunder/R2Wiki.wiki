@@ -26,8 +26,10 @@ That's it.
 
 1. Install R2ModManager from [this link](https://thunderstore.io/package/ebkr/r2modman/)
 2. Create a new profile
-3. On the mods section, click "Online" 
+3. On the mods section, click "Online"
+
 ![image](https://user-images.githubusercontent.com/78170922/155720453-31bd2883-b992-4ee6-ac27-2f113748aa58.png)
+
 4. The first package is BepInEx, click it and install it.
 
 That's it.
