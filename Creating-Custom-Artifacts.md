@@ -1,5 +1,6 @@
 
 
+
 # Creating Custom Artifacts
 Artifacts ingame can be useful for giving your RoR2 run a bit of a twist, this guide walks you through creating an Artifact for your mod.
 
@@ -322,20 +323,16 @@ Custom Artifact Compound (Artifact Compound for [Genetic Artifact](https://thund
 
 
 ## ArtifactCode scriptable object.
-The ArtifactCode Scriptable Object greatly simplifies the creation of Codes, while normally you would make codes by using a Sha256HashAsset, and inputting complex ulong based values. ArtifactCode scriptable object creates these ulong values for you by reading thru the values inputted in its List of intergers.
+The ArtifactCode Scriptable Object greatly simplifies the creation of Codes, while normally you would make codes by using a Sha256HashAsset, and inputting complex ulong based values. ArtifactCode scriptable object creates these ulong values for you by reading thru the values inputted in 3 pairs of Vector3Int.
 
-Here we can see how Genetic Artifact creates it's ArtifactCode scriptable object, and afterwards implements it into the game using ArtifactCodeAPI.AddCode().
+Here is an example on how the Artifact of Commando code would be generated using ArtifactCode
 
 	artifactCode = ScriptableObject.CreateInstance<ArtifactCode>();
-    artifactCode.ArtifactCompounds = new List<int> { ArtifactCodeAPI.CompoundValues.Triangle, ArtifactCodeAPI.CompoundValues.Diamond, ArtifactCodeAPI.CompoundValues.Triangle,
-                                                     ArtifactCodeAPI.CompoundValues.Circle,   geneArtifactCompoundDef.value,          ArtifactCodeAPI.CompoundValues.Circle,
-                                                     ArtifactCodeAPI.CompoundValues.Triangle, ArtifactCodeAPI.CompoundValues.Diamond, ArtifactCodeAPI.CompoundValues.Triangle};
-    ArtifactCodeAPI.AddCode(artifactDef, artifactCode);
+    artifactCode.topRow = new Vector3Int(CompoundValues.Square, CompoundValues.Square, CompoundValues.Square);
+    artifactCode.middleRow = new Vector3Int(CompoundValues.Square, CompoundValues.Square, CompoundValues.Square);
+    artifactCode.bottomRow = new Vector3Int(CompoundValues.Triangle, CompoundValues.Triangle, CompoundValues.Triangle);
 
-Please note that the 9 entries inside the list are the same as reading a regular ArtifactCode tablet.
-First 1-3 entries are for the top 3 compounds
-The  4-6 are for the middle 3 compounds
-The 7-9 are for the bottom 3 compounds.
+Please note that each Vector3Int corresponds to a row in the Artifact tablet.
 
 As well, keep in mind that AddCode() requires you to pass your ArtifactDef as an argument.
 
@@ -343,7 +340,7 @@ As well, keep in mind that AddCode() requires you to pass your ArtifactDef as an
 The ArtifactCode scriptable object can also be created from the editor and be used in conjunction with Thunderkit. It can be found in the Create Asset Menu
 ![](https://cdn.discordapp.com/attachments/567827235013132291/873231781753684009/unknown.png)
 
-![](https://i.gyazo.com/d2a5c1abd23856bbdd3bac410a148302.png)
+![](https://cdn.discordapp.com/attachments/575431803523956746/946772298050981998/a4b8e2098dbd0cc21e60e736c215340d.png)
 Implementing the code is as easy as grabbing the desired ArtifactDef & ArtifactCode from your assetBundle and registering the code.
 
 	var Def = Assets.LoadAsset<ArtifactDef>("ArtifactDef");
