@@ -19,3 +19,8 @@ to
 
 If you dont want to go through the process here is a link to an already made Prefabs folder, made for the Anniversary Update.\
 [Prefabs.zip](https://cdn.discordapp.com/attachments/562704639569428506/826597792436846592/Prefabs.zip)
+
+## An easier and less complicated way of reading the values of prefabs is by extracting the game into a unity project, there are two guides for doing this.
+
+* [Asset Extraction using GameImporter](https://github.com/risk-of-thunder/R2Wiki/wiki/Asset-Extraction-using-Thunderkit-&-GameImporter)
+* [Asset Extraction](https://github.com/risk-of-thunder/R2Wiki/wiki/Asset-Extraction)
