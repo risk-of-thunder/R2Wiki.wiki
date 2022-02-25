@@ -1,3 +1,4 @@
+
 ## Getting Started
 
 Often when making a mod you will have variables which you may want to change based on user preference.
@@ -27,12 +28,34 @@ Then initialize it :
 `CustomConfigFile = new ConfigFile(Paths.ConfigPath + "\\CustomNamedFile.cfg", true);`
 
 The second parameter, if set to true, will create the file even if no ConfigWrapper are made.
+If you want to create a ConfigFile on a custom folder, refer to the final section of this guide.
 
 Before we do this though we should add a `ConfigEntry<T>`. This class can be found in the namespace `Bepinex.Configuration` and we use this as our main data holder for our configuration values. So we can start off by adding one of these to our project. ConfigEntries are always `public static ...` and they are always fields in a class inheriting from BaseUnityPlugin (as already mentioned above).
 
 `public static ConfigEntry<int> MyConfigEntry { get; set; }`  
 
 *NOTE: `T` is a [generic type](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/generics/). When we create a class with a `<T>` we tell Visual Studio what type we want this class to use. In this case we are using `int`.*
+
+Currently, BepInEx supports the following Types for Configuration:
+* string
+* bool
+* byte
+* sbyte
+* short
+* ushort
+* int
+* uint
+* long
+* ulong
+* float
+* double
+* decimal
+* enum
+* Color
+* Vector2
+* Vector3
+* Vector4
+* Quaternion
 
 Now we have the ConfigEntry set up we must use the BaseUnityPlugin `Config.Bind<T>()` method in order to give our ConfigEntry values and tell the mod what to put in the configuration file.
 
@@ -260,3 +283,38 @@ After finishing that tutorial you should have code which looks similar to below:
 Open the configuration file in your favourite text editor and you can edit the value.
 
 *NOTE: any changes you make to this file while the game is running is not guaranteed to make changes in the game. You should usually close the game before making any changes. For on-the-go configuration changes then I recommend looking at tutorial for [Console Commands](https://github.com/risk-of-thunder/R2Wiki/wiki/Console-Commands).*
+
+## Config folders
+
+In case you need to create multiple configuration files, it may be a good idea to create a Folder for storing your config files, you can use System.IO's directory class for creating the directory for your configuration files.
+
+Here's an example of a class that has a method that creates 2 config files, and a folder to store them.
+	
+	using BepInEx;
+	using BepInEx.Configuration;
+	using System.IO;
+	
+	public static class ConfigManager
+	{
+		//Declare config files
+		private static ConfigFile configFileA;
+		private static ConfigFile configFileB;
+		
+		//Nameof the folder where we'll store our config files.
+		private const string configFolderName = "MyConfigFolder";
+		//A property that gets the absolute path of our config folder
+		//Paths is a static class from BepInEx that contains useful, absolute paths.
+		private static string ConfigFolderPath { get => Path.Combine(Paths.ConfigPath, configFolderName); }
+
+		private static void Init()
+		{
+			// Ensures that the config folder exists, if not, create it.
+			if (!Directory.Exists(ConfigFolderPath))
+            {
+                Directory.CreateDirectory(ConfigFolderPath);
+            }
+			//Create the config files, notice how we use Path.Combine for creating the new files.            
+            configFileA= new ConfigFile(Path.Combine(ConfigFolderPath, "ConfigFileA.CFG"), true);
+            configFileB = new ConfigFile(Path.Combine(ConfigFolderPath, "ConfigFileB.CFG"), true);
+		}
+	}
