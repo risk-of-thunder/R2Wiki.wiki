@@ -1,10 +1,10 @@
-OUT OF DATE
+Updated 3/4/2022 - Survivors of the Void
 
 To update this page, here is a script that automate the whole process :
-https://gist.github.com/xiaoxiao921/2e4c0546c54baade2631d243b46a71ba
+https://gist.github.com/DestroyedClone/e1f6987e0cd0e871366c59112407d13e
 
 {| class="wikitable"
-|+ Items
+|+Items
 ! Index
 ! Code Name
 ! Real Name
@@ -13,568 +13,563 @@ https://gist.github.com/xiaoxiao921/2e4c0546c54baade2631d243b46a71ba
 |-
 
 | 0
-| Syringe
-| Soldier's Syringe
-| White
-| Damage
-|-
-| 1
-| Bear
-| Tougher Times
-| White
-| Utility, BrotherBlacklist
-|-
-| 2
-| Behemoth
-| Brilliant Behemoth
-| Red
-| Damage
-|-
-| 3
-| Missile
-| AtG Missile Mk. 1
-| Green
-| Damage
-|-
-| 4
-| ExplodeOnDeath
-| Will-o'-the-wisp
-| Green
-| Damage, OnKillEffect
-|-
-| 5
-| Dagger
-| Ceremonial Dagger
-| Red
-| Damage, OnKillEffect, AIBlacklist
-|-
-| 6
-| Tooth
-| Monster Tooth
-| White
-| Healing, OnKillEffect
-|-
-| 7
-| CritGlasses
-| Lens-Maker's Glasses
-| White
-| Damage
-|-
-| 8
-| Hoof
-| Paul's Goat Hoof
-| White
-| Utility
-|-
-| 9
-| Feather
-| Hopoo Feather
-| Green
-| Utility, AIBlacklist
-|-
-| 10
 | AACannon
 | ITEM_AACANNON_NAME
 | No Tier
 |-
-| 11
-| ChainLightning
-| Ukulele
-| Green
-| Damage
-|-
-| 12
-| PlasmaCore
-| ITEM_PLASMACORE_NAME
-| No Tier
-| Damage
-|-
-| 13
-| Seed
-| Leeching Seed
-| Green
-| Healing
-|-
-| 14
-| Icicle
-| Frost Relic
-| Red
-| Damage, OnKillEffect
-|-
-| 15
-| GhostOnKill
-| Happiest Mask
-| Red
-| Utility, Damage, OnKillEffect
-|-
-| 16
-| Mushroom
-| Bustling Fungus
-| White
-| Healing, AIBlacklist
-|-
-| 17
-| Crowbar
-| Crowbar
-| White
-| Damage
-|-
-| 18
-| LevelBonus
-| ITEM_LEVELBONUS_NAME
+| 1
+| AdaptiveArmor
+| ITEM_ADAPTIVEARMOR_NAME
 | No Tier
 | Utility
 |-
-| 19
-| AttackSpeedOnCrit
-| Predatory Instincts
-| Green
-| Damage
-|-
-| 20
-| BleedOnHit
-| Tri-Tip Dagger
-| White
-| Damage
-|-
-| 21
-| SprintOutOfCombat
-| Red Whip
-| Green
-| Utility
-|-
-| 22
-| FallBoots
-| H3AD-5T v2
-| Red
-| Utility, Damage, AIBlacklist
-|-
-| 23
-| CooldownOnCrit
-| Wicked Ring
-| No Tier
-| Utility
-|-
-| 24
-| WardOnLevel
-| Warbanner
-| White
-| Utility, AIBlacklist
-|-
-| 25
-| Phasing
-| Old War Stealthkit
-| Green
-| Utility
-|-
-| 26
-| HealOnCrit
-| Harvester's Scythe
-| Green
-| Healing
-|-
-| 27
-| HealWhileSafe
-| Cautious Slug
-| White
-| Healing
-|-
-| 28
-| TempestOnKill
-| ITEM_TEMPESTONKILL_NAME
-| No Tier
-| Utility, OnKillEffect
-|-
-| 29
-| PersonalShield
-| Personal Shield Generator
-| White
-| Utility
-|-
-| 30
-| EquipmentMagazine
-| Fuel Cell
-| Green
-| Utility, EquipmentRelated
-|-
-| 31
-| NovaOnHeal
-| N'kuhana's Opinion
-| Red
-| Damage
-|-
-| 32
-| ShockNearby
-| Unstable Tesla Coil
-| Red
-| Damage
-|-
-| 33
-| Infusion
-| Infusion
-| Green
-| Utility, Healing, OnKillEffect
-|-
-| 34
-| WarCryOnCombat
-| ITEM_WARCRYONCOMBAT_NAME
-| No Tier
-| Damage
-|-
-| 35
-| Clover
-| 57 Leaf Clover
-| Red
-| Utility
-|-
-| 36
-| Medkit
-| Medkit
-| White
-| Healing
-|-
-| 37
-| Bandolier
-| Bandolier
-| Green
-| Utility, OnKillEffect
-|-
-| 38
-| BounceNearby
-| Sentient Meat Hook
-| Red
-| Damage
-|-
-| 39
-| IgniteOnKill
-| Gasoline
-| White
-| Damage, OnKillEffect
-|-
-| 40
-| PlantOnHit
-| ITEM_PLANTONHIT_NAME
-| No Tier
-| Damage
-|-
-| 41
-| StunChanceOnHit
-| Stun Grenade
-| White
-| Utility, AIBlacklist
-|-
-| 42
-| Firework
-| Bundle of Fireworks
-| White
-| Damage, AIBlacklist
-|-
-| 43
-| LunarDagger
-| Shaped Glass
-| Lunar
-| Damage
-|-
-| 44
-| GoldOnHit
-| Brittle Crown
-| Lunar
-| Utility
-|-
-| 45
-| MageAttunement
-| ITEM_MAGEATTUNEMENT_NAME
-| No Tier
-|-
-| 46
-| WarCryOnMultiKill
-| Berzerker's Pauldron
-| Green
-| Damage, OnKillEffect
-|-
-| 47
-| BoostHp
-| ITEM_BOOSTHP_NAME
-| No Tier
-| Utility
-|-
-| 48
-| BoostDamage
-| ITEM_BOOSTDAMAGE_NAME
-| No Tier
-| Damage
-|-
-| 49
-| ShieldOnly
-| Transcendence
-| Lunar
-| Utility
-|-
-| 50
+| 2
 | AlienHead
 | Alien Head
 | Red
 | Utility
 |-
-| 51
-| Talisman
-| Soulbound Catalyst
-| Red
-| Utility, OnKillEffect, EquipmentRelated
-|-
-| 52
-| Knurl
-| Titanic Knurl
-| Boss
-| Utility, Healing
-|-
-| 53
-| BeetleGland
-| Queen's Gland
-| Boss
-| Utility
-|-
-| 54
-| BurnNearby
-| ITEM_BURNNEARBY_NAME
-| No Tier
-| Damage
-|-
-| 55
-| CritHeal
-| ITEM_CRITHEAL_NAME
-| No Tier
-| Healing
-|-
-| 56
-| CrippleWardOnLevel
-| ITEM_CRIPPLEWARDONLEVEL_NAME
-| No Tier
-| Utility
-|-
-| 57
-| SprintBonus
-| Energy Drink
-| White
-| Utility, SprintRelated
-|-
-| 58
-| SecondarySkillMagazine
-| Backup Magazine
+| 3
+| ArmorPlate
+| Repulsion Armor Plate
 | White
 | Utility
 |-
-| 59
-| StickyBomb
-| Sticky Bomb
-| White
-| Damage
-|-
-| 60
-| TreasureCache
-| Rusted Key
-| White
-| Utility, AIBlacklist
-|-
-| 61
-| BossDamageBonus
-| Armor-Piercing Rounds
-| White
-| Damage, AIBlacklist
-|-
-| 62
-| SprintArmor
-| Rose Buckler
-| Green
-| Utility, SprintRelated
-|-
-| 63
-| IceRing
-| Runald's Band
-| Green
-| Damage
-|-
-| 64
-| FireRing
-| Kjaro's Band
-| Green
-| Damage
-|-
-| 65
-| SlowOnHit
-| Chronobauble
-| Green
-| Utility
-|-
-| 66
-| ExtraLife
-| Dio's Best Friend
-| Red
-| Utility
-|-
-| 67
-| ExtraLifeConsumed
-| Dio's Best Friend (Consumed)
-| No Tier
-| Utility
-|-
-| 68
-| UtilitySkillMagazine
-| Hardlight Afterburner
-| Red
-| Utility
-|-
-| 69
-| HeadHunter
-| Wake of Vultures
-| Red
-| Utility, Damage, AIBlacklist, OnKillEffect
-|-
-| 70
-| KillEliteFrenzy
-| Brainstalks
-| Red
-| Utility, AIBlacklist, OnKillEffect
-|-
-| 71
-| RepeatHeal
-| Corpsebloom
-| Lunar
-| Healing
-|-
-| 72
-| Ghost
-| ITEM_GHOST_NAME
-| No Tier
-|-
-| 73
-| HealthDecay
-| ITEM_HEALTHDECAY_NAME
-| No Tier
-|-
-| 74
-| AutoCastEquipment
-| Gesture of the Drowned
-| Lunar
-| Utility, EquipmentRelated
-|-
-| 75
-| IncreaseHealing
-| Rejuvenation Rack
-| Red
-| Healing
-|-
-| 76
-| JumpBoost
-| Wax Quail
-| Green
-| Utility, SprintRelated
-|-
-| 77
-| DrizzlePlayerHelper
-| ITEM_DRIZZLEPLAYERHELPER_NAME
-| No Tier
-|-
-| 78
-| ExecuteLowHealthElite
-| Old Guillotine
-| Green
-| Damage, AIBlacklist
-|-
-| 79
-| EnergizedOnEquipmentUse
-| War Horn
-| Green
-| Damage, EquipmentRelated
-|-
-| 80
-| BarrierOnOverHeal
-| Aegis
-| Red
-| Utility, Healing
-|-
-| 81
-| TonicAffliction
-| Tonic Affliction
-| No Tier
-| Cleansable
-|-
-| 82
-| TitanGoldDuringTP
-| Halcyon Seed
-| Boss
-| Utility, WorldUnique
-|-
-| 83
-| SprintWisp
-| Little Disciple
-| Boss
-| Damage, SprintRelated
-|-
-| 84
-| BarrierOnKill
-| Topaz Brooch
-| White
-| Utility, Healing, OnKillEffect
-|-
-| 85
+| 4
 | ArmorReductionOnHit
 | Shattering Justice
 | Red
 | Damage
 |-
-| 86
-| TPHealingNova
-| Lepton Daisy
-| Green
-| Healing, AIBlacklist
+| 5
+| ArtifactKey
+| Artifact Key
+| Boss
+| WorldUnique
 |-
-| 87
-| NearbyDamageBonus
-| Focus Crystal
+| 6
+| AttackSpeedAndMoveSpeed
+| Mocha
+| White
+| Damage, Utility
+|-
+| 7
+| AttackSpeedOnCrit
+| Predatory Instincts
+| Green
+| Damage
+|-
+| 8
+| AutoCastEquipment
+| Gesture of the Drowned
+| Lunar
+| Utility, EquipmentRelated
+|-
+| 9
+| Bandolier
+| Bandolier
+| Green
+| Utility, OnKillEffect
+|-
+| 10
+| BarrierOnKill
+| Topaz Brooch
+| White
+| Utility, Healing, OnKillEffect
+|-
+| 11
+| BarrierOnOverHeal
+| Aegis
+| Red
+| Utility, Healing
+|-
+| 12
+| Bear
+| Tougher Times
+| White
+| Utility, BrotherBlacklist
+|-
+| 13
+| BearVoid
+| Safer Spaces
+| Void White
+| Utility
+|-
+| 14
+| BeetleGland
+| Queen's Gland
+| Boss
+| Utility, CannotCopy
+|-
+| 15
+| Behemoth
+| Brilliant Behemoth
+| Red
+| Damage
+|-
+| 16
+| BleedOnHit
+| Tri-Tip Dagger
 | White
 | Damage
 |-
-| 88
-| LunarUtilityReplacement
-| Strides of Heresy
-| Lunar
-| Utility, AIBlacklist
-|-
-| 89
-| MonsoonPlayerHelper
-| ITEM_MONSOONPLAYERHELPER_NAME
-| No Tier
-|-
-| 90
-| Thorns
-| Razorwire
-| Green
-| Damage, AIBlacklist
-|-
-| 91
-| RegenOnKill
-| Fresh Meat
-| White
-| Healing, OnKillEffect
-|-
-| 92
-| Pearl
-| Pearl
+| 17
+| BleedOnHitAndExplode
+| Shatterspleen
 | Boss
-| Utility, WorldUnique
+| Damage
 |-
-| 93
-| ShinyPearl
-| Irradiant Pearl
-| Boss
-| Damage, Healing, Utility, WorldUnique
+| 18
+| BleedOnHitVoid
+| Needletick
+| Void White
+| Damage
 |-
-| 94
+| 19
 | BonusGoldPackOnKill
 | Ghor's Tome
 | Green
 | Utility, OnKillEffect
+|-
+| 20
+| BoostAttackSpeed
+| ITEM_BOOSTATTACKSPEED_NAME
+| No Tier
+| Damage
+|-
+| 21
+| BoostDamage
+| ITEM_BOOSTDAMAGE_NAME
+| No Tier
+| Damage
+|-
+| 22
+| BoostEquipmentRecharge
+| ITEM_BOOSTEQUIPMENTRECHARGE_NAME
+| No Tier
+| EquipmentRelated
+|-
+| 23
+| BoostHp
+| ITEM_BOOSTHP_NAME
+| No Tier
+| Utility
+|-
+| 24
+| BossDamageBonus
+| Armor-Piercing Rounds
+| White
+| Damage, AIBlacklist
+|-
+| 25
+| BounceNearby
+| Sentient Meat Hook
+| Red
+| Damage
+|-
+| 26
+| BurnNearby
+| ITEM_BURNNEARBY_NAME
+| No Tier
+| Damage
+|-
+| 27
+| CaptainDefenseMatrix
+| Defensive Microbots
+| Red
+| Utility, WorldUnique
+|-
+| 28
+| ChainLightning
+| Ukulele
+| Green
+| Damage
+|-
+| 29
+| ChainLightningVoid
+| Polylute
+| Void Green
+| Damage
+|-
+| 30
+| Clover
+| 57 Leaf Clover
+| Red
+| Utility
+|-
+| 31
+| CloverVoid
+| Benthic Bloom
+| Void Red
+| Utility, OnStageBeginEffect
+|-
+| 32
+| ConvertCritChanceToCritDamage
+| ITEM_CONVERTCRITCHANCETOCRITDAMAGE_NAME
+| No Tier
+| Damage
+|-
+| 33
+| CooldownOnCrit
+| Wicked Ring
+| No Tier
+| Utility
+|-
+| 34
+| CrippleWardOnLevel
+| ITEM_CRIPPLEWARDONLEVEL_NAME
+| No Tier
+| Utility, CannotCopy
+|-
+| 35
+| CritDamage
+| Laser Scope
+| Red
+| Damage
+|-
+| 36
+| CritGlasses
+| Lens-Maker's Glasses
+| White
+| Damage
+|-
+| 37
+| CritGlassesVoid
+| Lost Seer's Lenses
+| Void White
+| Damage
+|-
+| 38
+| CritHeal
+| ITEM_CRITHEAL_NAME
+| No Tier
+| Healing
+|-
+| 39
+| Crowbar
+| Crowbar
+| White
+| Damage
+|-
+| 40
+| CutHp
+| ITEM_CUTHP_NAME
+| No Tier
+|-
+| 41
+| Dagger
+| Ceremonial Dagger
+| Red
+| Damage, OnKillEffect, AIBlacklist
+|-
+| 42
+| DeathMark
+| Death Mark
+| Green
+| Damage
+|-
+| 43
+| DrizzlePlayerHelper
+| ITEM_DRIZZLEPLAYERHELPER_NAME
+| No Tier
+|-
+| 44
+| DroneWeapons
+| Spare Drone Parts
+| Red
+| Damage
+|-
+| 45
+| DroneWeaponsBoost
+| ITEM_DRONEWEAPONSBOOST_NAME
+| No Tier
+|-
+| 46
+| DroneWeaponsDisplay1
+| ITEM_DRONEWEAPONSDISPLAY1_NAME
+| No Tier
+|-
+| 47
+| DroneWeaponsDisplay2
+| ITEM_DRONEWEAPONSDISPLAY2_NAME
+| No Tier
+|-
+| 48
+| ElementalRingVoid
+| Singularity Band
+| Void Green
+| Damage, Utility
+|-
+| 49
+| EmpowerAlways
+| ITEM_EMPOWERALWAYS_NAME
+| No Tier
+| Utility, BrotherBlacklist
+|-
+| 50
+| EnergizedOnEquipmentUse
+| War Horn
+| Green
+| Damage, EquipmentRelated
+|-
+| 51
+| EquipmentMagazine
+| Fuel Cell
+| Green
+| Utility, EquipmentRelated
+|-
+| 52
+| EquipmentMagazineVoid
+| Lysate Cell
+| Void Green
+| Utility
+|-
+| 53
+| ExecuteLowHealthElite
+| Old Guillotine
+| Green
+| Damage, AIBlacklist
+|-
+| 54
+| ExplodeOnDeath
+| Will-o'-the-wisp
+| Green
+| Damage, OnKillEffect
+|-
+| 55
+| ExplodeOnDeathVoid
+| Voidsent Flame
+| Void Green
+| Damage
+|-
+| 56
+| ExtraLife
+| Dio's Best Friend
+| Red
+| Utility
+|-
+| 57
+| ExtraLifeConsumed
+| Dio's Best Friend (Consumed)
+| No Tier
+| Utility
+|-
+| 58
+| ExtraLifeVoid
+| Pluripotent Larva
+| Void Red
+| Utility
+|-
+| 59
+| ExtraLifeVoidConsumed
+| Pluripotent Larva (Consumed)
+| No Tier
+| Utility
+|-
+| 60
+| FallBoots
+| H3AD-5T v2
+| Red
+| Utility, Damage, AIBlacklist
+|-
+| 61
+| Feather
+| Hopoo Feather
+| Green
+| Utility, AIBlacklist
+|-
+| 62
+| FireRing
+| Kjaro's Band
+| Green
+| Damage
+|-
+| 63
+| FireballsOnHit
+| Molten Perforator
+| Boss
+| Damage
+|-
+| 64
+| Firework
+| Bundle of Fireworks
+| White
+| Damage, AIBlacklist, InteractableRelated
+|-
+| 65
+| FlatHealth
+| Bison Steak
+| White
+| Healing, OnKillEffect
+|-
+| 66
+| FocusConvergence
+| Focused Convergence
+| Lunar
+| Utility, AIBlacklist, CannotCopy, HoldoutZoneRelated
+|-
+| 67
+| FragileDamageBonus
+| Delicate Watch
+| White
+| Damage, LowHealth
+|-
+| 68
+| FragileDamageBonusConsumed
+| Delicate Watch (Broken)
+| No Tier
+|-
+| 69
+| FreeChest
+| Shipping Request Form
+| Green
+| Utility, OnStageBeginEffect
+|-
+| 70
+| Ghost
+| ITEM_GHOST_NAME
+| No Tier
+|-
+| 71
+| GhostOnKill
+| Happiest Mask
+| Red
+| Utility, Damage, OnKillEffect
+|-
+| 72
+| GoldOnHit
+| Brittle Crown
+| Lunar
+| Utility
+|-
+| 73
+| GoldOnHurt
+| Roll of Pennies
+| White
+| Utility, AIBlacklist
+|-
+| 74
+| GummyCloneIdentifier
+| ITEM_GUMMYCLONEIDENTIFIER_NAME
+| No Tier
+|-
+| 75
+| HalfAttackSpeedHalfCooldowns
+| Light Flux Pauldron
+| Lunar
+| Utility
+|-
+| 76
+| HalfSpeedDoubleHealth
+| Stone Flux Pauldron
+| Lunar
+| Utility
+|-
+| 77
+| HeadHunter
+| Wake of Vultures
+| Red
+| Utility, Damage, AIBlacklist, OnKillEffect
+|-
+| 78
+| HealOnCrit
+| Harvester's Scythe
+| Green
+| Healing
+|-
+| 79
+| HealWhileSafe
+| Cautious Slug
+| White
+| Healing
+|-
+| 80
+| HealingPotion
+| Power Elixir
+| White
+| Healing, LowHealth, AIBlacklist
+|-
+| 81
+| HealingPotionConsumed
+| Empty Bottle
+| No Tier
+| Healing
+|-
+| 82
+| HealthDecay
+| ITEM_HEALTHDECAY_NAME
+| No Tier
+|-
+| 83
+| Hoof
+| Paul's Goat Hoof
+| White
+| Utility
+|-
+| 84
+| IceRing
+| Runald's Band
+| Green
+| Damage
+|-
+| 85
+| Icicle
+| Frost Relic
+| Red
+| Damage, OnKillEffect
+|-
+| 86
+| IgniteOnKill
+| Gasoline
+| White
+| Damage, OnKillEffect
+|-
+| 87
+| ImmuneToDebuff
+| Ben's Raincoat
+| Red
+| Utility
+|-
+| 88
+| IncreaseHealing
+| Rejuvenation Rack
+| Red
+| Healing
+|-
+| 89
+| Incubator
+| Ancestral Incubator
+| No Tier
+| Utility, OnKillEffect
+|-
+| 90
+| Infusion
+| Infusion
+| Green
+| Utility, Healing, OnKillEffect
+|-
+| 91
+| InvadingDoppelganger
+| ITEM_INVADINGDOPPELGANGER_NAME
+| No Tier
+|-
+| 92
+| JumpBoost
+| Wax Quail
+| Green
+| Utility, SprintRelated
+|-
+| 93
+| KillEliteFrenzy
+| Brainstalks
+| Red
+| Utility, AIBlacklist, OnKillEffect
+|-
+| 94
+| Knurl
+| Titanic Knurl
+| Boss
+| Utility, Healing
 |-
 | 95
 | LaserTurbine
@@ -583,151 +578,513 @@ https://gist.github.com/xiaoxiao921/2e4c0546c54baade2631d243b46a71ba
 | Damage, OnKillEffect
 |-
 | 96
-| LunarPrimaryReplacement
-| Visions of Heresy
-| Lunar
-| Damage, AIBlacklist
+| LevelBonus
+| ITEM_LEVELBONUS_NAME
+| No Tier
+| Utility
 |-
 | 97
-| NovaOnLowHealth
-| Genesis Loop
+| LightningStrikeOnHit
+| Charged Perforator
 | Boss
 | Damage
 |-
 | 98
+| LunarBadLuck
+| Purity
+| Lunar
+| Utility
+|-
+| 99
+| LunarDagger
+| Shaped Glass
+| Lunar
+| Damage
+|-
+| 100
+| LunarPrimaryReplacement
+| Visions of Heresy
+| Lunar
+| Damage, AIBlacklist, CannotSteal
+|-
+| 101
+| LunarSecondaryReplacement
+| Hooks of Heresy
+| Lunar
+| Damage, AIBlacklist, CannotSteal
+|-
+| 102
+| LunarSpecialReplacement
+| Essence of Heresy
+| Lunar
+| Damage, AIBlacklist, CannotSteal
+|-
+| 103
+| LunarSun
+| Egocentrism
+| Lunar
+| Utility
+|-
+| 104
 | LunarTrinket
 | Beads of Fealty
 | Lunar
-|-
-| 99
-| InvadingDoppelganger
-| ITEM_INVADINGDOPPELGANGER_NAME
-| No Tier
-|-
-| 100
-| CutHp
-| ITEM_CUTHP_NAME
-| No Tier
-|-
-| 101
-| ArtifactKey
-| Artifact Key
-| Boss
-| WorldUnique
-|-
-| 102
-| ArmorPlate
-| Repulsion Armor Plate
-| White
-| Utility
-|-
-| 103
-| Squid
-| Squid Polyp
-| Green
-| Damage, AIBlacklist
-|-
-| 104
-| DeathMark
-| Death Mark
-| Green
-| Damage
+| ObliterationRelated
 |-
 | 105
-| Plant
-| Interstellar Desk Plant
-| Red
-| Healing
+| LunarUtilityReplacement
+| Strides of Heresy
+| Lunar
+| Utility, AIBlacklist, CannotSteal
 |-
 | 106
-| Incubator
-| Ancestral Incubator
-| No Tier
-| Utility, OnKillEffect
-|-
-| 107
-| FocusConvergence
-| Focused Convergence
-| Lunar
-| Utility, AIBlacklist
-|-
-| 108
-| BoostAttackSpeed
-| ITEM_BOOSTATTACKSPEED_NAME
-| No Tier
-| Damage
-|-
-| 109
-| AdaptiveArmor
-| ITEM_ADAPTIVEARMOR_NAME
+| LunarWings
+| Blessings of Terafirmae
 | No Tier
 | Utility
 |-
+| 107
+| MageAttunement
+| ITEM_MAGEATTUNEMENT_NAME
+| No Tier
+|-
+| 108
+| Medkit
+| Medkit
+| White
+| Healing
+|-
+| 109
+| MinHealthPercentage
+|
+| No Tier
+|-
 | 110
-| CaptainDefenseMatrix
-| Defensive Microbots
-| Red
-| Utility, WorldUnique
+| MinionLeash
+| ITEM_MINIONLEASH_NAME
+| No Tier
 |-
 | 111
-| FireballsOnHit
-| Molten Perforator
+| MinorConstructOnKill
+| Defense Nucleus
 | Boss
-| Damage
+| OnKillEffect
 |-
 | 112
-| BleedOnHitAndExplode
-| Shatterspleen
-| Boss
+| Missile
+| AtG Missile Mk. 1
+| Green
 | Damage
 |-
 | 113
-| SiphonOnLowHealth
-| Mired Urn
-| Boss
-| Healing
+| MissileVoid
+| Plasma Shrimp
+| Void Green
+| Damage
 |-
 | 114
+| MonsoonPlayerHelper
+| ITEM_MONSOONPLAYERHELPER_NAME
+| No Tier
+|-
+| 115
 | MonstersOnShrineUse
 | Defiant Gouge
 | Lunar
 | Utility, AIBlacklist
 |-
-| 115
+| 116
+| MoreMissile
+| Pocket I.C.B.M.
+| Red
+| Damage
+|-
+| 117
+| MoveSpeedOnKill
+| Hunter's Harpoon
+| Green
+| Utility
+|-
+| 118
+| Mushroom
+| Bustling Fungus
+| White
+| Healing, AIBlacklist
+|-
+| 119
+| MushroomVoid
+| Weeping Fungus
+| Void White
+| Healing
+|-
+| 120
+| NearbyDamageBonus
+| Focus Crystal
+| White
+| Damage
+|-
+| 121
+| NovaOnHeal
+| N'kuhana's Opinion
+| Red
+| Damage
+|-
+| 122
+| NovaOnLowHealth
+| Genesis Loop
+| Boss
+| Damage, LowHealth
+|-
+| 123
+| OutOfCombatArmor
+| Oddly-shaped Opal
+| White
+| Utility
+|-
+| 124
+| ParentEgg
+| Planula
+| Boss
+| Damage
+|-
+| 125
+| Pearl
+| Pearl
+| Boss
+| Utility, WorldUnique
+|-
+| 126
+| PermanentDebuffOnHit
+| Symbiotic Scorpion
+| Red
+| Damage
+|-
+| 127
+| PersonalShield
+| Personal Shield Generator
+| White
+| Utility
+|-
+| 128
+| Phasing
+| Old War Stealthkit
+| Green
+| Utility, LowHealth
+|-
+| 129
+| Plant
+| Interstellar Desk Plant
+| Red
+| Healing, OnKillEffect
+|-
+| 130
+| PlantOnHit
+| ITEM_PLANTONHIT_NAME
+| No Tier
+| Damage
+|-
+| 131
+| PlasmaCore
+| ITEM_PLASMACORE_NAME
+| No Tier
+| Damage
+|-
+| 132
+| PrimarySkillShuriken
+| Shuriken
+| Green
+| Damage
+|-
+| 133
 | RandomDamageZone
 | Mercurial Rachis
 | Lunar
 | Utility
 |-
-| 116
-| ScrapWhite
-| Item Scrap, White
-| White
-| WorldUnique, Scrap
+| 134
+| RandomEquipmentTrigger
+| Bottled Chaos
+| Red
+| Utility, EquipmentRelated
 |-
-| 117
+| 135
+| RandomlyLunar
+| Eulogy Zero
+| Lunar
+| Utility, BrotherBlacklist
+|-
+| 136
+| RegeneratingScrap
+| Regenerating Scrap
+| Green
+| Utility, PriorityScrap, CannotDuplicate, OnStageBeginEffect
+|-
+| 137
+| RegeneratingScrapConsumed
+| Regenerating Scrap (Consumed)
+| No Tier
+| Utility, OnStageBeginEffect
+|-
+| 138
+| RepeatHeal
+| Corpsebloom
+| Lunar
+| Healing
+|-
+| 139
+| RoboBallBuddy
+| Empathy Cores
+| Boss
+| Utility, CannotCopy
+|-
+| 140
 | ScrapGreen
 | Item Scrap, Green
 | Green
 | WorldUnique, Scrap
 |-
-| 118
+| 141
+| ScrapGreenSuppressed
+| Strange Scrap, Green
+| No Tier
+| WorldUnique, Scrap
+|-
+| 142
 | ScrapRed
 | Item Scrap, Red
 | Red
 | WorldUnique, Scrap
 |-
-| 119
+| 143
+| ScrapRedSuppressed
+| Strange Scrap, Red
+| No Tier
+| WorldUnique, Scrap
+|-
+| 144
+| ScrapWhite
+| Item Scrap, White
+| White
+| WorldUnique, Scrap
+|-
+| 145
+| ScrapWhiteSuppressed
+| Strange Scrap, White
+| No Tier
+| WorldUnique, Scrap
+|-
+| 146
 | ScrapYellow
 | Item Scrap, Yellow
 | Boss
 | WorldUnique, Scrap
 |-
-| 120
-| LunarBadLuck
-| Purity
+| 147
+| SecondarySkillMagazine
+| Backup Magazine
+| White
+| Utility
+|-
+| 148
+| Seed
+| Leeching Seed
+| Green
+| Healing
+|-
+| 149
+| ShieldOnly
+| Transcendence
 | Lunar
 | Utility
+|-
+| 150
+| ShinyPearl
+| Irradiant Pearl
+| Boss
+| Damage, Healing, Utility, WorldUnique
+|-
+| 151
+| ShockNearby
+| Unstable Tesla Coil
+| Red
+| Damage
+|-
+| 152
+| SiphonOnLowHealth
+| Mired Urn
+| Boss
+| Healing, BrotherBlacklist
+|-
+| 153
+| SkullCounter
+| Skull Token
+| No Tier
+|-
+| 154
+| SlowOnHit
+| Chronobauble
+| Green
+| Utility
+|-
+| 155
+| SlowOnHitVoid
+| Tentabauble
+| Void Green
+| Utility
+|-
+| 156
+| SprintArmor
+| Rose Buckler
+| Green
+| Utility, SprintRelated
+|-
+| 157
+| SprintBonus
+| Energy Drink
+| White
+| Utility, SprintRelated
+|-
+| 158
+| SprintOutOfCombat
+| Red Whip
+| Green
+| Utility
+|-
+| 159
+| SprintWisp
+| Little Disciple
+| Boss
+| Damage, SprintRelated
+|-
+| 160
+| Squid
+| Squid Polyp
+| Green
+| Damage, AIBlacklist, InteractableRelated
+|-
+| 161
+| StickyBomb
+| Sticky Bomb
+| White
+| Damage
+|-
+| 162
+| StrengthenBurn
+| Ignition Tank
+| Green
+| Damage
+|-
+| 163
+| StunChanceOnHit
+| Stun Grenade
+| White
+| Utility, AIBlacklist
+|-
+| 164
+| Syringe
+| Soldier's Syringe
+| White
+| Damage
+|-
+| 165
+| TPHealingNova
+| Lepton Daisy
+| Green
+| Healing, AIBlacklist, CannotCopy, HoldoutZoneRelated
+|-
+| 166
+| Talisman
+| Soulbound Catalyst
+| Red
+| Utility, OnKillEffect, EquipmentRelated
+|-
+| 167
+| TeamSizeDamageBonus
+|
+| No Tier
+| Damage
+|-
+| 168
+| TeleportWhenOob
+|
+| No Tier
+|-
+| 169
+| TempestOnKill
+| ITEM_TEMPESTONKILL_NAME
+| No Tier
+| Utility, OnKillEffect
+|-
+| 170
+| Thorns
+| Razorwire
+| Green
+| Damage, AIBlacklist
+|-
+| 171
+| TitanGoldDuringTP
+| Halcyon Seed
+| Boss
+| Utility, WorldUnique, CannotSteal, CannotCopy, HoldoutZoneRelated
+|-
+| 172
+| TonicAffliction
+| Tonic Affliction
+| No Tier
+| Cleansable
+|-
+| 173
+| Tooth
+| Monster Tooth
+| White
+| Healing, OnKillEffect
+|-
+| 174
+| TreasureCache
+| Rusted Key
+| White
+| Utility, AIBlacklist, OnStageBeginEffect
+|-
+| 175
+| TreasureCacheVoid
+| Encrusted Key
+| Void White
+| Utility, AIBlacklist, OnStageBeginEffect
+|-
+| 176
+| UseAmbientLevel
+|
+| No Tier
+| CannotSteal, CannotCopy
+|-
+| 177
+| UtilitySkillMagazine
+| Hardlight Afterburner
+| Red
+| Utility
+|-
+| 178
+| VoidMegaCrabItem
+| Newly Hatched Zoea
+| Void Boss
+| Utility
+|-
+| 179
+| VoidmanPassiveItem
+|
+| No Tier
+|-
+| 180
+| WarCryOnCombat
+| ITEM_WARCRYONCOMBAT_NAME
+| No Tier
+| Damage
+|-
+| 181
+| WarCryOnMultiKill
+| Berzerker's Pauldron
+| Green
+| Damage, OnKillEffect
 |
 |}
 {| class="wikitable"
@@ -739,134 +1096,134 @@ https://gist.github.com/xiaoxiao921/2e4c0546c54baade2631d243b46a71ba
 |-
 
 | 0
-| CommandMissile
-| Disposable Missile Launcher
-| Normal
-|-
-| 1
-| Fruit
-| Foreign Fruit
-| Normal
-|-
-| 2
-| Meteor
-| Glowing Meteorite
-| Lunar
-|-
-| 3
-| SoulJar
-| Jar of Souls
-| Normal
-|-
-| 4
-| AffixRed
-| Ifrit's Distinction
-| Normal
-|-
-| 5
-| AffixBlue
-| Silence Between Two Strikes
-| Normal
-|-
-| 6
-| AffixYellow
-|
-| Normal
-|-
-| 7
-| AffixGold
-| Coven of Gold
-| Normal
-|-
-| 8
-| AffixWhite
-| Her Biting Embrace
-| Normal
-|-
-| 9
-| AffixPoison
-| N'kuhana's Retort
-| Normal
-|-
-| 10
-| Blackhole
-| Primordial Cube
-| Normal
-|-
-| 11
-| GhostGun
-| Reaper's Remorse
-| Normal
-|-
-| 12
-| CritOnUse
-| Ocular HUD
-| Normal
-|-
-| 13
-| DroneBackup
-| The Back-up
-| Normal
-|-
-| 14
-| OrbitalLaser
-| EQUIPMENT_ORBITALLASER_NAME
-| Normal
-|-
-| 15
 | BFG
 | Preon Accumulator
 | Normal
 |-
-| 16
-| Enigma
-| EQUIPMENT_ENIGMA_NAME
+| 1
+| Blackhole
+| Primordial Cube
 | Normal
 |-
-| 17
-| Jetpack
-| Milky Chrysalis
+| 2
+| BossHunter
+| Trophy Hunter's Tricorn
 | Normal
 |-
-| 18
-| Lightning
-| Royal Capacitor
+| 3
+| BossHunterConsumed
+| Trophy Hunter's Tricorn (Consumed)
 | Normal
 |-
-| 19
-| GoldGat
-| The Crowdfunder
-| Normal
-|-
-| 20
-| PassiveHealing
-| Gnarled Woodsprite
-| Normal
-|-
-| 21
-| LunarPotion
-| EQUIPMENT_LUNARPOTION_NAME
-| Normal
-|-
-| 22
+| 4
 | BurnNearby
 | Helfire Tincture
 | Lunar
 |-
-| 23
-| SoulCorruptor
-| EQUIPMENT_SOULCORRUPTOR_NAME
+| 5
+| Cleanse
+| Blast Shower
 | Normal
 |-
-| 24
-| Scanner
-| Radar Scanner
+| 6
+| CommandMissile
+| Disposable Missile Launcher
 | Normal
 |-
-| 25
+| 7
 | CrippleWard
 | Effigy of Grief
 | Lunar
+|-
+| 8
+| CritOnUse
+| Ocular HUD
+| Normal
+|-
+| 9
+| DeathProjectile
+| Forgive Me Please
+| Normal
+|-
+| 10
+| DroneBackup
+| The Back-up
+| Normal
+|-
+| 11
+| EliteEarthEquipment
+| His Reassurance
+| Normal
+|-
+| 12
+| EliteFireEquipment
+| Ifrit's Distinction
+| Normal
+|-
+| 13
+| EliteGoldEquipment
+| Coven of Gold
+| Normal
+|-
+| 14
+| EliteHauntedEquipment
+| Spectral Circlet
+| Normal
+|-
+| 15
+| EliteIceEquipment
+| Her Biting Embrace
+| Normal
+|-
+| 16
+| EliteLightningEquipment
+| Silence Between Two Strikes
+| Normal
+|-
+| 17
+| EliteLunarEquipment
+| Shared Design
+| Lunar
+|-
+| 18
+| ElitePoisonEquipment
+| N'kuhana's Retort
+| Normal
+|-
+| 19
+| EliteSecretSpeedEquipment
+| Beyond the Limits
+| Normal
+|-
+| 20
+| EliteVoidEquipment
+| EQUIPMENT_AFFIXVOID_NAME
+| Normal
+|-
+| 21
+| EliteYellowEquipment
+|
+| Normal
+|-
+| 22
+| Enigma
+| EQUIPMENT_ENIGMA_NAME
+| Normal
+|-
+| 23
+| FireBallDash
+| Volcanic Egg
+| Normal
+|-
+| 24
+| Fruit
+| Foreign Fruit
+| Normal
+|-
+| 25
+| GainArmor
+| Jade Elephant
+| Normal
 |-
 | 26
 | Gateway
@@ -874,58 +1231,118 @@ https://gist.github.com/xiaoxiao921/2e4c0546c54baade2631d243b46a71ba
 | Normal
 |-
 | 27
-| Tonic
-| Spinel Tonic
-| Lunar
+| GhostGun
+| Reaper's Remorse
+| Normal
 |-
 | 28
-| QuestVolatileBattery
-| Fuel Array
+| GoldGat
+| The Crowdfunder
 | Normal
 |-
 | 29
-| Cleanse
-| Blast Shower
+| GummyClone
+| Goobo Jr.
 | Normal
 |-
 | 30
-| FireBallDash
-| Volcanic Egg
+| IrradiatingLaser
+| Overloading Excavator
 | Normal
 |-
 | 31
-| AffixHaunted
-| Spectral Circlet
+| Jetpack
+| Milky Chrysalis
 | Normal
 |-
 | 32
-| GainArmor
-| Jade Elephant
-| Normal
-|-
-| 33
-| Saw
-| Sawmerang
-| Normal
-|-
-| 34
-| Recycle
-| Recycler
-| Normal
-|-
-| 35
 | LifestealOnHit
 | Super Massive Leech
 | Normal
 |-
+| 33
+| Lightning
+| Royal Capacitor
+| Normal
+|-
+| 34
+| LunarPortalOnUse
+| Elegy of Extinction
+| Lunar
+|-
+| 35
+| LunarPotion
+| EQUIPMENT_LUNARPOTION_NAME
+| Normal
+|-
 | 36
+| Meteor
+| Glowing Meteorite
+| Lunar
+|-
+| 37
+| Molotov
+| Molotov (6-Pack)
+| Normal
+|-
+| 38
+| MultiShopCard
+| Executive Card
+| Normal
+|-
+| 39
+| OrbOnUse
+| EQUIPMENT_ORBONUSE_NAME
+| Normal
+|-
+| 40
+| OrbitalLaser
+| EQUIPMENT_ORBITALLASER_NAME
+| Normal
+|-
+| 41
+| PassiveHealing
+| Gnarled Woodsprite
+| Normal
+|-
+| 42
+| QuestVolatileBattery
+| Fuel Array
+| Normal
+|-
+| 43
+| Recycle
+| Recycler
+| Normal
+|-
+| 44
+| Saw
+| Sawmerang
+| Normal
+|-
+| 45
+| Scanner
+| Radar Scanner
+| Normal
+|-
+| 46
+| SoulCorruptor
+| EQUIPMENT_SOULCORRUPTOR_NAME
+| Normal
+|-
+| 47
+| SoulJar
+| Jar of Souls
+| Normal
+|-
+| 48
 | TeamWarCry
 | Gorag's Opus
 | Normal
 |-
-| 37
-| DeathProjectile
-| Forgive Me Please
-| Normal
-|
+| 49
+| Tonic
+| Spinel Tonic
+| Lunar
+|-
 |}
