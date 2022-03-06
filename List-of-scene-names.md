@@ -16,7 +16,17 @@ All scene names and their respective in-game English titles (from `SceneCatalog`
 | shipgraveyard  | Siren's Call       |
 | rootjungle     | Sundered Grove     |
 | skymeadow      | Sky Meadow         |
-| moon           | Commencement       |
+| ancientloft | Aphelion Sanctuary |
+| moon2 | Commencement |
+| snowyforest | Siphoned Forest | 
+| sulfurpools | Sulfur Pools |
+
+### Void Stages
+
+| Base Name     | English Title                     |
+| ------------- | --------------------------------- |
+| voidraid | |
+| voidstage| |
 
 ### Hidden Realms (`Intermission`)
 
@@ -42,3 +52,40 @@ All scene names and their respective in-game English titles (from `SceneCatalog`
 | crystalworld | _Prismatic Trials_    |
 | eclipseworld | _Eclipse_             |
 | outro        | _Ending sequence_     |
+| infinitetowerworld | _Simulacrum_ |
+| intro | _Intro Cutscene_ |
+| loadingbasic | |
+| outro | _Outro Cutscne_ |
+
+
+
+### Unused
+
+> None of these stages are used ingame, they are either used in development or scrapped
+
+| Base Name    | Description           |
+| ------------ | --------------------- |
+| PromoRailGunner | Used for Trailers |
+| PromoVoidSurvivor | Used for Trailers |
+| ai_test | Used for testing pathfinding on AI |
+| moon           | Old Commencement       |
+| satellitescene | Used for Trailers |
+| testscene | |
+| voidoutro | Unused outro for alternate Survivors of the Void ending |
+
+
+
+### Simulacrum (Infinite Tower)
+
+> Stages used for the Simulacrum
+
+| Base Name    | Description           |
+| ------------ | --------------------- |
+| splash       | _Intro Cutscene_      |
+| itancientloft| Aphelian Sanctuary |
+| itdampcave | Abyssal Depths |
+| itfrozenwall | Rallypoint Delta |
+| itgolemplains
+| itgoolake
+| itmoon
+| itskymeadow
