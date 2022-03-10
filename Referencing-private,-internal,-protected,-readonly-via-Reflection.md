@@ -1,5 +1,14 @@
+# IF YOU NEED ACCESS TO THINGS IN ROR2.DLL, THIS IS MORE COMPLICATED THAN IT NEEDS TO BE FOR YOU #
+
+See https://github.com/BepInEx/BepInEx.NuGetUpload.Service/wiki#how-to-download-game-assembly-packages
+
+Use RiskOfRain2.GameLibs
+
+Everything that was private will be as though its public
+
+## Guide
+
 This guide goes thru how to reference private, internal, protected and readonly fields, properties and methods via Reflection.
-If youre looking at doing this with the main assembly for RoR2, Go to the modding discord and ask around for using a publicized assembly.
 
 ## The basics
 
