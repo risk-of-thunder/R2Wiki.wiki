@@ -1,3 +1,6 @@
+## SLIGHTLY OUT OF DATE, ILSPY IS LARGELY PREFERRED TO DNSPY DUE TO BETTER DECOMPILATION QUALITY #
+https://github.com/icsharpcode/ILSpy/releases/
+
 [Latest Release](https://github.com/0xd4d/dnSpy/releases)
 
 > dnSpy is a debugger and .NET assembly editor. You can use it to edit and debug assemblies even if you don't have any source code available.
