@@ -1,3 +1,7 @@
+# NOT REALLY NEEDED, SEE THE TOP OF THIS LINK, THOSE ASSEMBLIES ARE ALREADY STRIPPED
+
+https://github.com/risk-of-thunder/R2Wiki/wiki/Referencing-private,-internal,-protected,-readonly-via-Reflection
+
 # How to strip DLLs
 Stripping DLLs is useful for sharing source on github as it allows it to be shared without any actual code so you won't run into any license problems, for this there is a mono-cil-strip.exe. This exe is standard with unity and should be located inside `<unityfolder>\<unityversion>\Editor\Data\MonoBleedingEdge\lib\mono\4.5\`. You can drag and drop every managed DLL inside of it and it will strip it so it's free to share. If you are planning to make a folder containing all DLLs in 1 place you can also put a .bat script made by Mister_Name inside of it.
 ```
