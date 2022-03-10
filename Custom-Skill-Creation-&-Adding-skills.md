@@ -1,3 +1,5 @@
+# VERY OUT OF DATE #
+
 This walk-through assumes you know how to make a mod and implement it using BepInEx, if not go to [First Mod](https://github.com/risk-of-thunder/R2Wiki/wiki/First-Mod)
 
 ### Step 1: Preparation Code
