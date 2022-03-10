@@ -1,3 +1,6 @@
+# NOWADAYS ITS HIGHLY RECOMMENDED TO USE UNETWEAVER INSTEAD
+https://github.com/risk-of-thunder/R2Wiki/wiki/Networking-with-Weaver:-The-Unity-Way
+
 ## MiniRPCLib
 [MiniRPCLib](https://github.com/wildbook/R2Mods/blob/develop/) is a Remote Procedure Call Library implemented by [Wildbook](https://github.com/wildbook), for RoR2. Wildbook has created an _AWSOME_ [Demo/tutorial](https://github.com/wildbook/R2Mods/blob/develop/MiniRpcDemo/MiniRpcDemo.cs) so please do check this out first.
 
