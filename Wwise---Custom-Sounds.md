@@ -1,6 +1,5 @@
 ## Requirements:
-* [Wwise v2018.1.10.6907](https://www.audiokinetic.com/download/) - MUST BE THIS EXACT SAME VERSION OR IT WILL NOT WORK
-* On March 1 2022 update, the new version will be : 2019.2.12.7544
+* [Wwise v2019.2.12.7544](https://www.audiokinetic.com/download/) - MUST BE THIS EXACT SAME VERSION OR IT WILL NOT WORK
 * Visual Studio
 * Audio files in .wav format (will not work in any other format, convert using audacity if needed)
 & R2API
