@@ -123,6 +123,8 @@ Loading LanguageFiles requires a special setup of the Languages folder, an examp
 #### Loading Language Files with ZIO to ROR2's Language system
 Loading your language files with ZIO allows them to be loaded directly to ROR2's language systems, which means you're avoiding depending on LanguageAPI for loading tokens.
 
+# NOTE : THIS METHOD IS BROKEN CURRENTLY, HOPOO GAMES DID AN OOPSIE
+
 using RoR2;
 using System.Collections.Generic;
 using Zio;
