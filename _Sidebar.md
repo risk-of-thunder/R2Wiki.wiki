@@ -62,7 +62,9 @@
 * [Visual Studio Code](https://github.com/risk-of-thunder/R2Wiki/wiki/Visual-Studio-Code)
 
 ### Debugging
-* [Debugging Your Mods With dnSpy](https://github.com/risk-of-thunder/R2Wiki/wiki/Debugging-Your-Mods-With-dnSpy)
+* [Debugging your mods](https://github.com/risk-of-thunder/R2Wiki/wiki/Debugging-Your-Mods)
+* [Debugging Your Mods and the game assembly With dnSpy (OUTDATED)](https://github.com/risk-of-thunder/R2Wiki/wiki/Debugging-Your-Mods-With-dnSpy)
+
 
 ### Tips
 * [Build Events](https://github.com/risk-of-thunder/R2Wiki/wiki/Build-Events)
