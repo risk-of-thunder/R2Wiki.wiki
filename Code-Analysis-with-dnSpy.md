@@ -1,5 +1,6 @@
 ## SLIGHTLY OUT OF DATE, ILSPY IS LARGELY PREFERRED TO DNSPY DUE TO BETTER DECOMPILATION QUALITY #
 https://github.com/icsharpcode/ILSpy/releases/
+For linux users, take the avalonia version : https://github.com/icsharpcode/AvaloniaILSpy/releases
 
 # Guide #
 
@@ -27,5 +28,7 @@ It is possible to edit the method that you are viewing, which can be useful for 
 
 You can then view the corresponding IL code to your modified method
 ![IL viewer](https://i.imgur.com/gKMSrH0.png)
+If you use ILSpy, you need to switch to IL view here
+![ILSpy IL View](https://cdn.discordapp.com/attachments/562704639569428506/962043759120515102/unknown.png)
 
 With only the functions listed above, it becomes relatively easy to start to understand the codebase that you are working with, and to decide upon a course of action how you intend to accomplish a certain task.
