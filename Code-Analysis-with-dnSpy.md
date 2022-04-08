@@ -11,7 +11,7 @@ For linux users, take the avalonia version : https://github.com/icsharpcode/Aval
 
 ## Getting to grips with DnSpy
 
-Extract & open DnSpy.exe from the downloaded archive and then hit File->Open->Select \Risk of Rain 2\Risk of Rain 2_Data\Managed\Assembly-cSharp.dll. You should be presented with something like this:
+Extract & open DnSpy.exe from the downloaded archive and then hit File->Open->Select \Risk of Rain 2\Risk of Rain 2_Data\Managed\RoR2.dll. You should be presented with something like this:
 ![Opened DLL](https://i.imgur.com/5F3mZ20.png)
 
 You can explore the Namespace hierarchy in the left pane. For instance we can take a look through the RoR2.Run class by selecting it in the left pane.
