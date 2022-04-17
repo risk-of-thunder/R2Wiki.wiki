@@ -15,23 +15,23 @@ Most of these APIs were already marked as obsolete and had their functionality m
 ## Loading Assets
 * The games asset resources are now accessible using Addressables. 
   * The old method of Resources.Load will work once the RoR2 BepInEx package has been updated to re-route Resources.Load calls to the LegacyResourcesAPI provided by HG
- * The Shader.Find() is replaced by the LegacyShaderAPI.Find() call in order to easily find shaders in their new homes, using the old paths
- * If you want to migrate your code, you can use LegacyResourcesAPI directly before Bepinex is updated by calling
-RoR2.LegacyResourcesAPI.Load instead, you will need to reference the LegacyResourcesAPI.dll to do so
+ * The `Shader.Find()` is replaced by the `LegacyShaderAPI.Find()` call in order to easily find shaders in their new homes, using the old paths
+ * If you want to migrate your code, you can use `LegacyResourcesAPI` directly before Bepinex is updated by calling
+`RoR2.LegacyResourcesAPI.Load` instead, you will need to reference the `LegacyResourcesAPI.dll` to do so
    * Alternatively you can update your code to use addressables, like follows
-Addressables.LoadAssetAsync<GameObject>(key: "RoR2/Base/WarCryOnMultiKill/WarCryEffect.prefab").WaitForCompletion()
+`Addressables.LoadAssetAsync<GameObject>(key: "RoR2/Base/WarCryOnMultiKill/WarCryEffect.prefab").WaitForCompletion()`
 ## References
-* Code from Assembly-CSharp.dll has been moved primarily to RoR2.DLL
-* If you're using NetworkBehavior, you will now need to reference com.unity.multiplayer-hlapi.Runtime.dll
-* RoR2 is now on Unity 2019.4.26, if you use the Editor you will need to update to 2019.4.26
-* If you use CharacterMotor, you will now need to reference KinematicCharacterController.dll
-* The version of PostProcessing package ror2 uses is version `2.3.0`
+* Code from `Assembly-CSharp.dll` has been moved mostly to `RoR2.DLL`
+* If you're using `NetworkBehavior`, you will now need to reference `com.unity.multiplayer-hlapi.Runtime.dll`
+* RoR2 is now on Unity `2019.4.26`, if you use the Editor you will need to update to `2019.4.26`
+* If you use `CharacterMotor`, you will now need to reference `KinematicCharacterController.dll`
+* The version of `PostProcessing` package RoR2 uses is version `2.3.0`
 * The class `GameNetworkManager` has been renamed to `NetworkManagerSystem`
 * Unfinished content, such as Wicked Ring or Ancestral Incubator are now in the class `JunkContent` instead of `RoR2Content`
-* Wwise got updated to version 2019.2.12.7544
+* Wwise got updated to version `2019.2.12.7544`
+
 ## Addressables
-When writing new code to load assets from RoR2, we can now use Addressables, The following example shows how you can assign a material from a provided address (labeled Key in the code) to a MeshRenderer.
-https://www.raywenderlich.com/14494028-introduction-to-modding-unity-games-with-addressables
+When writing new code to load assets from RoR2, we can now use Addressables, [The following example shows how you can assign a material from a provided address (labeled Key in the code) to a MeshRenderer.](https://www.raywenderlich.com/14494028-introduction-to-modding-unity-games-with-addressables)
 
 <details>
   <summary>Click to expand!</summary>
