@@ -49,8 +49,8 @@ For loading the AssetBundle for your mod, you can use the following class as an 
 			get
 			{
 				//This returns the path to your assetbundle assuming said bundle is on the same folder as your DLL. If you have your bundle in a folder, you can uncomment the statement below this one.
-				return Path.Combine(MainClass.PInfo.Location, myBundle);
-				//return Path.Combine(MainClass.PInfo.Location, assetBundleFolder, myBundle);
+				return Path.Combine(Path.GetDirectoryName(MainClass.PInfo.Location), myBundle);
+				//return Path.Combine(Path.GetDirectoryName(MainClass.PInfo.Location), assetBundleFolder, myBundle);
 			}
 		}
 		
@@ -77,7 +77,7 @@ Loading the SoundBanks with Wwise's systems may prove a bit difficult, this is t
 		{
 			get
 			{
-				return Path.Combine(MainClass.PInfo.Location, soundBankFolder);
+				return Path.Combine(Path.GetDirectoryName(MainClass.PInfo.Location), soundBankFolder);
 			}
 		}
 		
@@ -106,8 +106,8 @@ Loading a soundBank with SoundAPI is as simple as reading all the bytes from the
 			get
 			{
 				//This returns the path to your assetbundle assuming said bundle is on the same folder as your DLL. If you have your bundle in a folder, you can uncomment the statement below this one.
-				return Path.Combine(MainClass.PInfo.Location, bankName);
-				//return Path.Combine(MainClass.PInfo.Location, bankFolder, bankName);
+				return Path.Combine(Path.GetDirectoryName(MainClass.PInfo.Location), bankName);
+				//return Path.Combine(Path.GetDirectoryName(MainClass.PInfo.Location), bankFolder, bankName);
 			}
 		}
 		
@@ -125,31 +125,27 @@ Loading your language files with ZIO allows them to be loaded directly to ROR2's
 
 # NOTE : THIS METHOD IS BROKEN CURRENTLY, HOPOO GAMES DID AN OOPSIE
 
-using RoR2;
-using System.Collections.Generic;
-using Zio;
-using Zio.FileSystems;
+	using RoR2;
+	using System.Collections.Generic;
 
 	public static class Languages
 	{
-		//The name of the folder that contains the language tree, be sure it follows the format of "/name/"
-		public const string LanguageFolder = "/Languages/";
-		public static FileSystem FileSystem { get; private set;}
+		//The name of the folder that contains the language tree
+		public const string LanguageFolder = "Languages";
+		public string RootLanguageFolderPath => Path.Combine(Path.GetDirectoryName(MainClass.PInfo.Location), LanguageFolder);
+		
 		public static void Init()
 		{
-			//Creates a Zio file system, the root of the system is where your DLL is located.
-			PhysicalFileSystem physicalFileSystem = new PhysicalFileSystem();
-			FileSystem = new SubFileSystem(physicalFileSystem, physicalFileSystem.ConvertPathFromInternal(MainClass.PInfo.Location), true);
-			if(FileSystem.DirectoryExists("LanguageFolder"))
+			if(Directory.Exists(RootLanguageFolderPath))
 			{
 				RoR2.Language.collectLanguageRootFolders += AddOurFolder;
 			}
 		}
 		
-		private static void AddOurFolder(List<DirectoryEntry> list)
+		private static void AddOurFolder(List<string> list)
 		{
 			//Adding our root folder with the languages means ror2 will automatically load our language files.
-			list.Add(FileSystem.GetDirectoryEntry(LanguageFolder);
+			list.Add(RootLanguageFolderPath);
 		}
 	}
 
@@ -166,6 +162,6 @@ Regardless, if you want to load the language file manually, you can do so with t
 		
 		public static void Init()
 		{
-			LanguageAPI.AddPath(MainClass.PInfo.Location, languageFileName);
+			LanguageAPI.AddPath(Path.GetDirectoryName(MainClass.PInfo.Location), languageFileName);
 		}
 	}
