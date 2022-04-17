@@ -11,6 +11,9 @@ This guide assumes that you are familiar with basic Windows OS use such as the f
 
 Most mods require [BepInEx (The Modloader)](https://thunderstore.io/package/tristanmcpherson/R2API/) and [R2API](https://thunderstore.io/package/tristanmcpherson/R2API/) typically, both of which can be found on the [Thunderstore](https://thunderstore.io/). Some mods might require other mods or libraries to work which can be seen in the "This mod requires the following mods to function" section of [Thunderstore](https://thunderstore.io/) but we shall focus on these two for your manual installation.
 
+![image](https://user-images.githubusercontent.com/72328339/163709400-1f5b6523-c443-4777-863f-f0f515514455.png)
+
+
 ### BepInEx
 
 1. Go to the [Thunderstore download page](https://thunderstore.io/package/ebkr/r2modman/).
@@ -61,6 +64,8 @@ You can install mods [manually](https://github.com/risk-of-thunder/R2Wiki/wiki/F
 
 1. Go to the [Thunderstore download page](https://thunderstore.io/package/ebkr/r2modman/).
 2. Click "Manual Download"
+![image](https://user-images.githubusercontent.com/72328339/163709493-60331866-158f-406d-a395-965744cd8753.png)
+
 3. Extract the contents of the downloaded .zip file.
 4. Run the "r2modman Setup X.X.X.exe" (The "X.X.X" is representative of the version number e.g. v1.1.1) and follow the steps in the installer (**Do not install r2modman inside the Risk of Rain 2 folder.**).
 
@@ -81,7 +86,7 @@ OR
 
 - Browse [Thunderstore](https://thunderstore.io/) and click "Install with Mod Manager", confirm "open r2modman?" (Tick the box for always allow if you never want to see the prompt again) and you're done.
 
-If you we're wondering what "Dependencies" are well.. To simplify it all mods are generally reliant on libraries which contain features for mods to utilize, thus these mods are dependent on them. All mods are dependent on BepEx(Allows execution of custom code in RoR2) and R2API(Full of all the basic features required to make mods) by default.
+"A dependency in programming is an essential functionality, library or piece of code that's essential for a different part of the code to work. For example, a specific library that a given line of code depends on."<sup>[source](https://airfocus.com/glossary/what-is-a-dependency/)</sup> All mods are dependent on BepInEx (allows execution of custom code). An example would be a mod that adds a skin for a modded character, it would have to have the dependency on the modded character, otherwise the code wouldn't be able to run properly.
 
 ***
 
@@ -91,15 +96,21 @@ Updating is once again very simple and can be done in two ways.
 
 One by one:
 
+![image](https://user-images.githubusercontent.com/72328339/163709755-d4491ec6-efef-4022-9b06-a250fdfd1da5.png)
+
 1. Open the profile for which mods you wish to update.
-2. Click "Installed".
-3. Click on the mod you wish to update(Mods with updates available will be indicated by a cloud icon).
+2. Click "Installed" if it is not already open.
+3. Click on the mod you wish to update (Mods with updates available will be indicated by a cloud icon).
 4. Click "Update"
 5. Confirm "Download with dependencies"
+
+Alternatively, you can click on the cloud icon to update the mod without expanding the info.
 
 OR
 
 All at once:
+
+![image](https://user-images.githubusercontent.com/72328339/163709686-ca686707-a21d-4be0-ad38-9d0d165c0275.png)
 
 1. Open the profile for which mods you wish to update.
 2. Click "Settings"
@@ -117,7 +128,7 @@ While some mods may have configuration in-game most have configuration files sto
 
 **r2modman Config Editor**
 1. Select the Profile whos mod settings you wish to configure.
-2. Click on "Config editor".
+2. Click on "Config editor". ![image](https://user-images.githubusercontent.com/72328339/163709779-652afcd8-3a6b-4642-baee-1d06cd291878.png)
 3. Click on the mod you wish to configure.
 4. Confirm "Edit Config"
 
@@ -159,6 +170,9 @@ What you do:
 
 What they do:
 
+If they are currently on their profile screen, they can go to Settings > Profile > Change profile
+![image](https://user-images.githubusercontent.com/72328339/163709841-0714ce4c-73b9-4c12-9271-e7123cb28aa4.png)
+
 1. Click "Import"
 2. Click "From code"
 3. Enter the code provided and confirm "Import"
@@ -192,22 +206,12 @@ This very bright UI hurts my eyes make it stop!
 ***
 
 ### Troubleshooting
-
-**I have an anti-virus that's not windows defender**
-
-Let me stop you right there. You will need to put an exception in for r2modman.exe with your anti-virus. If you've done that and are still experiencing problems then:
-1. Select the Profile you're experiencing producing problems with.
-2. Click on "Settings".
-3. Click on the "Debugging" tab.
-4. Click "Toggle download cache".
-5. Go back to profile selection and delete all your profiles so you can start over fresh.
-6. In your first new profile repeat steps 2-3 then click "Clean mod cache".
-7. Continue as normal with installing mods.
-8. If everything is now working repeat steps 2-4, the cache should be fine now.
+If you are facing any errors with r2modman check here.
+https://github.com/ebkr/r2modmanPlus/wiki/Why-aren%27t-my-mods-working%3F
 
 **I have previously installed mods manually before using r2modman**
 
-This will likely cause problems, I highly recommend you use r2modman with a clean Risk of Rain 2 install sooo.. delete your "steamapps\common\Risk of Rain 2" folder and verify your game files by:
+This will likely cause problems, I highly recommend you use r2modman with a clean Risk of Rain 2 install, so delete your "steamapps\common\Risk of Rain 2" folder and verify your game files by:
 1. Navigate to "\steamapps\common".
 2. Delete your "Risk of Rain 2" folder.
 3. Open Steam.
@@ -218,30 +222,15 @@ This will likely cause problems, I highly recommend you use r2modman with a clea
 8. Click "VERIFY INTEGRITY OF GAME FILES...".
 9. Wait and you're done, you can go back to r2modman now.
 
-**Directory/Location Errors**
+**Nothing works**
 
-Should you run into any of the following errors:
-- Unable to resolve steam install directory
-- An error occurred whilst searching Steam library locations
-- An error occurred whilst locating the Risk Of Rain 2 install directory from X
-
-Then you can solves these by:
-1. Select a Profile.
-2. Click on "Settings".
-3. Click on the "Locations" tab.
-3. Click "change 'X' directory" (X is the of the directory/location the error displayed(If you are unsure which one do all of the options)).
-4. Navigate and manually confirm the appropriate directory.
-
-**I'm experiencing a black screen once the game has launched**
-1. Select the Profile producing this problem.
-2. Click on "Settings".
-3. Click on the "Debugging" tab.
-3. Click "Run preloader fix".
-4. Wait until steam has finished validation and you're done.
-
-**Other Errors**
-
-For any other errors relating to r2modman please use the #tech-support section of the [Official Risk of Rain 2 Modding Discord](https://discord.gg/TvM8H8E) or contact the developer Ebkr #3660 directly on Discord.
+If issues persist and all the solutions fail:
+1. Select the Profile you're experiencing producing problems with.
+2. Click on "Settings". `Settings -> Debugging -> Toggle download cache`
+3. Go back to profile selection and delete all your profiles so you can start over fresh.
+4. In your first new profile repeat steps 2-3 then click "Clean mod cache".
+5. Continue as normal with installing mods.
+6. If everything is now working repeat steps 2-4, the cache should be fine now.
 
 # Reporting Bugs for Mods
 
@@ -269,4 +258,4 @@ ALTERNATE METHOD:
 
 **If the files are too big for Discords 8mb limit then store the .txt/.log in a .zip archive(It is very good at compressing text file types) and send that**
 
-Once you have both of these things please use the #tech-support section of the [Official Risk of Rain 2 Modding Discord](https://discord.gg/TvM8H8E) or and @ the developer(assuming you have a suspicion it's their mod causing it) with these otherwise post it without the @ and wait for a helpful user to respond OR contact the mod developer directly instead.
+Once you have both of these things please use the #tech-support section of the [Official Risk of Rain 2 Modding Discord](https://discord.gg/TvM8H8E) or and @ the developer (assuming you have a suspicion it's their mod causing it) with these otherwise post it without the @ and wait for a helpful user to respond OR contact the mod developer directly instead.
