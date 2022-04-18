@@ -150,9 +150,24 @@ Loading your language files with ZIO allows them to be loaded directly to ROR2's
 	}
 
 #### Loading LanguageFiles with R2API's LanguageAPI
-Enabling the LanguageAPI submodule will cause LanguageAPI to automatically load any file with extension .language, and try to add it to LanguageAPI's language dictionary. So you can simply have a file formatted in .json with the extension .language, and LanguageAPI will automatically load it.
+Enabling the LanguageAPI submodule will cause LanguageAPI to automatically load any file with extension .language, and try to add it to LanguageAPI's language dictionary. So you can simply have a file formatted in .json with the extension .language, and LanguageAPI will automatically load it. Here is an example:
 
-Regardless, if you want to load the language file manually, you can do so with this.
+```json
+// Language file is automatically loaded by R2API's LanguageAPI
+{
+    	"strings": {
+        	"EXAMPLE_TOKEN": "This will be loaded by default if there is no specific language token"
+    	},
+    	"en": {
+        	"EXAMPLE_TOKEN": "This will be loaded when the game is set to english"
+    	}
+    	"fr": {
+        	"EXAMPLE_TOKEN": "This will be loaded when the game is set to french"
+    	}
+}
+```
+
+If you want to load language files manually instead, you can do something like this:
 
 	//The code below assumes you only have 1 language file, and said file is in the same directory as your DLL.
 	using R2API;
@@ -165,3 +180,5 @@ Regardless, if you want to load the language file manually, you can do so with t
 			LanguageAPI.AddPath(Path.GetDirectoryName(MainClass.PInfo.Location), languageFileName);
 		}
 	}
+
+Either way, when deploying your mod, the language files should be placed in the same folder as your mod's .dll with the correct folder structure or your mod won't be able to access them.
