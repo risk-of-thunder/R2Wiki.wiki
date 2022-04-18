@@ -27,6 +27,7 @@ Please check the sidebar for available pages!
 * [Console Commands](https://github.com/risk-of-thunder/R2Wiki/wiki/Console-Commands)
 * [Creating Mods with Thunderkit](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Mods-with-Thunderkit)
 * [Custom Character Creation](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Character-Creation)
+* [Custom Language / Localization](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Language---Localization)
 * [Custom Item Creation](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Item-Creation)
 * [Skill creation & Customisation](https://github.com/risk-of-thunder/R2Wiki/wiki/Custom-Skill-Creation-&-Adding-skills)
 * [Custom Sounds - WWise](https://github.com/risk-of-thunder/R2Wiki/wiki/Wwise---Custom-Sounds)
