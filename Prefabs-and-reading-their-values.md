@@ -6,19 +6,11 @@ The Prefab Asset acts as a template from which you can create new Prefab instanc
 RoR2 isn't an exception and uses Prefabs to load most of its game objects, from bodies of all entities (classes, monsters...) to projectiles, skills and so on.
 
 ## Getting the values of the Prefabs
-Below is an already made .dll BepInEx plugin that will find all the Bodies Prefabs in the game and put their info in a /Bodys folder.
+Dumper code here : https://gist.github.com/xiaoxiao921/9d7f5aa50676b475f3cf750b5ef57955
 
-https://thunderstore.io/package/Arne-van-der-Lei/prefabs/
-
-This plugin will only gather the prefabs located in the `Prefabs/CharacterBodies/` folder. \
-If you want to gather the data for the others Prefabs, edit this line in the Start() method :
-
-`foreach (GameObject gameObject in Resources.LoadAll<GameObject>("Prefabs/CharacterBodies/"))`
-to
-`foreach (GameObject gameObject in Resources.LoadAll<GameObject>("Prefabs/"))`
-
-If you dont want to go through the process here is a link to an already made Prefabs folder, made for the Anniversary Update.\
-[Prefabs.zip](https://cdn.discordapp.com/attachments/562704639569428506/826597792436846592/Prefabs.zip)
+Already made dump here : 
+[prefabs.7z](https://github.com/risk-of-thunder/R2Wiki/files/8508041/prefabs.zip)
+ITS ACTUALLY A 7z FILE !!! change extension from .zip to .7z and use 7zip or winrar for opening
 
 ## An easier and less complicated way of reading the values of prefabs is by extracting the game into a unity project, there are two guides for doing this.
 
