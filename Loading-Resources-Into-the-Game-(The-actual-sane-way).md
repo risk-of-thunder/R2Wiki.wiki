@@ -120,10 +120,10 @@ Loading a soundBank with SoundAPI is as simple as reading all the bytes from the
 Loading LanguageFiles requires a special setup of the Languages folder, an example "Language Folder Tree" can be seen here.
 ![](https://cdn.discordapp.com/attachments/575431803523956746/946545906658975744/LangTreeExample.png)
 ###### Example language folder tree of starstorm, Notice how the root folder named Languages contains a set of subFolders, and each subFolder has the name of one of the Languages in ROR2, en is for English, es-419 for spanish, etc. While each of those subFolders has a .json file with the Language Tokens and strings.
-#### Loading Language Files with ZIO to ROR2's Language system
-Loading your language files with ZIO allows them to be loaded directly to ROR2's language systems, which means you're avoiding depending on LanguageAPI for loading tokens.
+#### Loading Language Files with RoR2's Language system
+Loading your language files with a delegate within the game allows them to be loaded directly to ROR2's language systems, which means you're avoiding depending on LanguageAPI for loading tokens.
+Keep in mind this has to be before the Language system is initialized.
 
-# NOTE : THIS METHOD IS BROKEN CURRENTLY, HOPOO GAMES DID AN OOPSIE
 
 	using RoR2;
 	using System.Collections.Generic;
@@ -136,7 +136,8 @@ Loading your language files with ZIO allows them to be loaded directly to ROR2's
 		
 		public static void Init()
 		{
-			if(Directory.Exists(RootLanguageFolderPath))
+			//This makes sure that there's no conflicts with R2API's Language systems. Important!
+			if(Directory.Exists(RootLanguageFolderPath)) 
 			{
 				RoR2.Language.collectLanguageRootFolders += AddOurFolder;
 			}
