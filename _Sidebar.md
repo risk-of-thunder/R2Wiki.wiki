@@ -50,6 +50,7 @@
 * [Networking & Multiplayer mods (MiniRPCLib)](https://github.com/risk-of-thunder/R2Wiki/wiki/Networking-&-Multiplayer-mods-(MiniRPCLib))
 * [Networking with R2API.NetworkingAPI (INetMessage)](https://github.com/risk-of-thunder/R2Wiki/wiki/Networking-with-R2API.NetworkingAPI-(INetMessage))
 * [Networking with Weaver: The Unity Way](https://github.com/risk-of-thunder/R2Wiki/wiki/Networking-with-Weaver:-The-Unity-Way)
+* [Server-side and client-side mods](https://github.com/risk-of-thunder/R2Wiki/wiki/Server-side-and-client-side-mods)
 
 ### References
 * [Item & Equipment IDs and Names](https://github.com/risk-of-thunder/R2Wiki/wiki/Item-&-Equipment-IDs-and-Names)
