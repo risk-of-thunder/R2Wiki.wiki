@@ -99,6 +99,7 @@ You can simply add these two lines at the bottom of each method to properly retu
 #### Complex:
 You can use the async functionality to have the game properly show how much more time it takes before all content is loaded, A great example on how to do this is by looking at how RoR2Content loads content.
 
+```csharp
 	public IEnumerator LoadStaticContentAsync(LoadStaticContentAsyncArgs args)
 	{
 		contentPack.identifier = identifier;  
@@ -126,10 +127,13 @@ You can use the async functionality to have the game properly show how much more
 			j = num;  
 		}
 	}
+```
+
 This piece of code showcases how we remap the progress data to match how many actions it takes for us to load the content, RoR2 uses this system only on LoadStaticContentAsync, the other 2 methods they use the simple method.
 
 #### Example IContentPackProvider class using only ContentPack
 
+```csharp
 	//Inherit interface
 	public class MyModContent : IContentPackProvider
 	{
@@ -170,26 +174,24 @@ This piece of code showcases how we remap the progress data to match how many ac
 			yield break;
 		}
 	}
+```
 
 #### Example IContentPackProvider class using a SerializableContentPack
 
+```csharp
 	public class MyModContent : IContentPackProvider
 	{
 		private ContentPack contentPack;
 		internal SerializableContentPack serializableContentPack;
 		public string identifier => MainClass.GUID;
-		public static MyModContent { get; private set; }
 		
 		private static void Init()
 		{
-			MyModContent = new MyModContent();
 			//Load your serializable content pack from your assetbundle, or create it directly, Commented out so you implement it
 			serializableContentPack = //Assets.MainAssetBundle.LoadAsset<SerializableContentPack>("ContentPack");
-			RoR2.ContentManagement.ContentManager.CollectContentPAckProvidersDelegate+= AddContentPack;
-		}
-		private static void AddContentPack(AddContentPAckProviderDelegate addContentPackProvider)
-		{
-			addContentPackProvider(MyModContent);
+			ContentManager.collectContentPackProviders += (addContentPackProvider) => {
+				addContentPackProvider(new MyModContent());
+			};
 		}
 		
 		public IEnumerator LoadStaticContentAsync(LoadStaticContentAsyncArgs args)
@@ -215,18 +217,23 @@ This piece of code showcases how we remap the progress data to match how many ac
 			yield break;
 		}
 	}
+```
 
 ### ProTip: Load Content using Reflection, LinQ and AssetBundle methods.
 If you have all your content in AssetBundles, you can easily load all the content of type T by doing assetBundle.LoadAllAssetsOfTypeT and use reflection.
 
+```csharp
 	//Loads all EffectPrefabs from an assetBundle and retunrs an array ready to be added to a ContentPack.
 	public GameObject[] LoadAllEffects(AssetBundle bundle)
 	{
 		return bundle.LoadAllAssetsOfType<GameObject>()
 			.Where(go => go.GetComponent<EffectDef>());
 	}
+```
+
 You can also use this to load things like EntityStates to your ContentPack.
 
+```csharp
 	//Finds all EntityStates from your assembly and returns an array ready to be added to a ContentPack
 	public SerializableEntityStateType[] GetEntityStateTypes()
 	{
@@ -236,3 +243,4 @@ You can also use this to load things like EntityStates to your ContentPack.
 				.Select(type => new SerializableEntityStateType(type))
 				.ToArray();
 	}
+```
