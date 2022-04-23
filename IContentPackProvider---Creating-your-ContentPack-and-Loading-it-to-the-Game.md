@@ -136,16 +136,17 @@ This piece of code showcases how we remap the progress data to match how many ac
 		internal ContentPack contentPack = new ContentPack();
 		//Your unique identifier, setting this to your mod's name or mod's GUID is recommended.
 		public string identifier => MainClass.GUID;
-		public static MyModContent { get; private set; }
 		
 		private static void Init()
 		{
-			MyModContent = new MyModContent();
-			RoR2.ContentManagement.ContentManager.CollectContentPAckProvidersDelegate+= AddContentPack;
+			ContentManager.collectContentPackProviders += (addContentPackProvider) => {
+				addContentPackProvider(new MyModContent());
+			};
 		}
-		private static void AddContentPack(AddContentPAckProviderDelegate addContentPackProvider)
+
+		private static void AddContentPack(ContentManager.AddContentPackProviderDelegate addContentPackProvider)
 		{
-			addContentPackProvider(MyModContent);
+			addContentPackProvider(Singleton);
 		}
 		
 		public IEnumerator LoadStaticContentAsync(LoadStaticContentAsyncArgs args)
