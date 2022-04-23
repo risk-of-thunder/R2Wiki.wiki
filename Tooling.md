@@ -6,7 +6,8 @@ This page contains categorical lists of relevant tools for Risk of Rain 2 moddin
 
 # Decompilers
 
-* [dnSpy](https://github.com/0xd4d/dnSpy)
+* [dnSpy](https://github.com/dnSpyEx/dnSpy/releases/)
+* [Non-windows compatible decompiler, ILSpy](https://github.com/icsharpcode/AvaloniaILSpy/releases/)
 * [dotPeek](https://www.jetbrains.com/decompiler/)
 
 # Assembly Tools
@@ -15,15 +16,12 @@ This page contains categorical lists of relevant tools for Risk of Rain 2 moddin
 * [Batch Assembly Stripper](https://github.com/risk-of-thunder/R2Wiki/wiki/Stripping-DLLs) - Strip CIL from Assemblies to prevent copyright infringement
 
 # Asset Tools
-* [UtinyRipper](https://github.com/mafaca/UtinyRipper)
-* [UABE](https://github.com/DerPopo/UABE)
-* [Prefabs](https://thunderstore.io/package/Arne-van-der-Lei/prefabs/) - way to get all the prefab script values
+* [Asset Ripper](https://github.com/AssetRipper/AssetRipper)
+* [Prefabs](https://github.com/risk-of-thunder/R2Wiki/wiki/Prefabs-and-reading-their-values) - way to get all the prefab script values
 
 # Libraries
 
 * [R2API](https://github.com/risk-of-thunder/R2API)
-* [MonoMod](https://github.com/0x0ade/MonoMod) - A general purpose .NET assembly modding framework
-* [BepInEx.MonoMod.Loader](https://github.com/BepInEx/BepInEx.MonoMod.Loader) - 
 
 # Project Templates
 
