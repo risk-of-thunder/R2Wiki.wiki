@@ -10,7 +10,7 @@ ThunderKit contains a good chunk of utilities and features that streamline the m
 - Give generally a close aproximation to what Hopoo uses to develop mods.
 - Easily manage DLL dependencies and mod dependencies.
 - Complete component access and editing via the Editor's Inspector
-- Loadable ingame assets using GameImporter.
+- Loadable ingame assets using AssetRipper.
 
 ## What do I need to get started?
 One thing to keep in mind: Just like getting used to and learning any mod creation enviroment, learning the basics of ThunderKit and how to use it to its fullest potential takes *time*. Do not be discouraged if you bump into a roadblock or you're not sure how to do something. You can always ask in the the [ThunderKit Discord Server](https://discord.gg/Xzf9qFj6WA)
@@ -39,5 +39,5 @@ The second is a [guide created by Kevin](https://github.com/risk-of-thunder/R2Wi
 
 The guides you see below contain examples and walkthroughs on creating Content for Risk of Rain 2 using ThunderKit. The guides *_Expect_* you to have at least watch Twiner's video guide and read Kevin's guide, alongside having a basic understanding on how the Unity Engine/Editor works.
 
-[Extracting The Game's Assets using Thunderkit and GameImporter](https://github.com/risk-of-thunder/R2Wiki/wiki/Asset-Extraction-using-Thunderkit-&-GameImporter)
+[Extracting The Game's Assets using Thunderkit and AssetRipper](https://github.com/risk-of-thunder/R2Wiki/wiki/Asset-Extraction-using-Thunderkit-&-AssetRipper)
 
