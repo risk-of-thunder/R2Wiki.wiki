@@ -1,6 +1,6 @@
 # Warning
 
-GameImporter no longer works for Risk of Rain 2 due to the migration to Addressables and a lack of support.  Use [AssetRipper](https://github.com/AssetRipper/AssetRipper) instead.
+GameImporter no longer works for Risk of Rain 2 due to the migration to Addressables and a lack of support. Use [AssetRipper](https://github.com/AssetRipper/AssetRipper) instead. This page needs to be updated for AssetRipper.
 
 # GameImporter
 [GameImporter](https://github.com/PassivePicasso/GameImporter) is a fork of UTinyRipper developed by Passive Picasso (AKA: Twiner). It is used for importing a game's assets and scripts into a Unity project for inspection.
