@@ -1,12 +1,15 @@
-# Working Shaders outside of GameImporter project
-While having access to shaders inside the game importer, it can make working materials for a custom mod a bit hectic, this is because you would need to keep switching between GameImporter and your unity project only to do few modifications to the material.
+# Working Shaders outside of an AssetRipper project
 
-There are ways of making the Hopoo Shaders work outside of the game importer project, albeit with a few caveats.
+TODO: The following needs to be updated from GameImporter to [AssetRipper](https://github.com/AssetRipper/AssetRipper), and additionally be updated for ThunderKit 5.
+
+While having access to shaders inside the GameImporter, it can make working materials for a custom mod a bit hectic, this is because you would need to keep switching between GameImporter and your Unity project only to do few modifications to the material.
+
+There are ways of making the Hopoo Shaders work outside of the GameImporter project, albeit with a few caveats.
 ![](![](https://i.gyazo.com/418533a9fefe25957736c1e46d372ae7.png)
-###### an example of shaders working outside of game importer. the porject on the right is the Lost in Transit project.
+###### an example of shaders working outside of GameImporter. the porject on the right is the Lost in Transit project.
 
-The Caveats of having hopoo shaders outside of game importer are the following:
-* Having to add the Hopoo shaders to your .gitIgnore
+The Caveats of having hopoo shaders outside of GameImporter are the following:
+* Having to add the Hopoo shaders to your `.gitignore`
 * Having to deal with the potential issues that come with multiple people working on your project (due to the repo not having the shaders)
 * Optional: Upgrading your project to use Thunderkit so you can build your assetbundle. for more information on this, click [here]
 
@@ -14,15 +17,15 @@ Keep in mind that you DO NOT need to port your entire mod to thunderkit, we're o
 
 ## Getting Started
 You'll need...:
-* A Game importer project.
+* A GameImporter project.
 * Your unity project.
 * Opotional: Very basic thunderkit knowledge.
 
 ### Setting up the Shaders.
 Due to the nature of the hopoo shaders, nobody in the risk of rain 2 community can give you the shaders you'll need pre-packaged, as such, you'll have to set up your project to accept the hopoo shaders. This guide will go step by step on how to do this.
 
-* Step 1: Close both your Unity Project and the Game Importer project.
-* Step 2: Have both your project's and game importer's root folders open.
+* Step 1: Close both your Unity Project and the GameImporter project.
+* Step 2: Have both your project's and GameImporter's root folders open.
 ![](https://i.gyazo.com/6a579b58f718d010a2b2cdb7d28eacb2.png)
 * Step 3: Copy over GameImporter's Project settings folder to your project's root folder, replace all the files.
 ![](https://i.gyazo.com/bbca3e02447d997e6c1d8bfc559339e7.png)
@@ -52,7 +55,7 @@ The final product should look something like this. where "StolenShaders" are all
 ### Dealing with Copyright issues.
 In case your mod doesnt have its editor in a github repository, then you do not need to worry about this. but if you do, you must know that you ***Cannot under any circumstance*** push right now, this is due to the fact that you'd be technically redistributing the real Hopoo shaders. which is a violation of Hopoo Games' Copyright.
 
-Assuming you followed the method here, and all the shaders in game importer are inside a folder, you can simply add a .gitignore there with the following contents.
+Assuming you followed the method here, and all the shaders in GameImporter are inside a folder, you can simply add a `.gitignore` there with the following contents.
 
 	*.*
 	!.gitignore
@@ -89,4 +92,4 @@ Once you click "execute". thunderkit will build your assetbundle with stubbed sh
 
 ![](https://i.gyazo.com/395f247fa7e66ce960c58530ce3e6adb.png)
 
-The pipeline expects you to use Kevin's [stubbed shader setup](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Mods-with-Thunderkit#using-stubbed-shaders) for this to work properly. And also expects you to follow the guide on using shaders outside of a game importer project. 
+The pipeline expects you to use Kevin's [stubbed shader setup](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Mods-with-Thunderkit#using-stubbed-shaders) for this to work properly. And also expects you to follow the guide on using shaders outside of a GameImporter project. 
