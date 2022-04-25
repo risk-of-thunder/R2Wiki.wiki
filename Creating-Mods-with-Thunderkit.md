@@ -1,5 +1,5 @@
 
-Thunderkit is a tool that assimilates mod creation into the Unity Editor. It gives access to all Components, ScriptableObjects, [and even allows for the loading of Risk of Rain 2 assets with GameImporter](https://github.com/PassivePicasso/GameImporter). It allows for more efficient and organized creation of characters, projectiles, items, maps, and many, many more things. In short, it reduces the workload of creation inside of Visual Studio and emulates a similar developing environment to the one used by Hopoo Games.
+Thunderkit is a tool that assimilates mod creation into the Unity Editor. It gives access to all Components, ScriptableObjects, [and even allows for the loading of Risk of Rain 2 assets with AssetRipper](https://github.com/AssetRipper/AssetRipper). It allows for more efficient and organized creation of characters, projectiles, items, maps, and many, many more things. In short, it reduces the workload of creation inside of Visual Studio and emulates a similar developing environment to the one used by Hopoo Games.
 
 Some examples of this tool's implementation:
 
@@ -13,7 +13,7 @@ You will need [Unity 2018.4.16f](https://download.unity3d.com/download_unity/e6e
 
 While Rain of Stages is not necessary if you aren't creating a stage, it can still be helpful because it imports some things like object layers.
 
-Thunderkit is now installed in your project and you should be able to use the Risk of Rain 2 assembly. **Note that this does not import the Risk of Rain 2 assets. Those must be imported using [GameImporter](https://github.com/PassivePicasso/GameImporter) which as of now is relatively unstable.**
+Thunderkit is now installed in your project and you should be able to use the Risk of Rain 2 assembly. **Note that this does not import the Risk of Rain 2 assets. Those must be imported using [AssetRipper](https://github.com/AssetRipper/AssetRipper).**
 
 If the RoR2 assembly does not appear to be loaded in your project, Navigate to packages under your project tab. If you see a Risk of Rain 2 folder and an Assembly-CSharp inside it, right click it and press "Reimport". 
 ![](https://i.imgur.com/9q7QBlP.png)
@@ -54,7 +54,7 @@ Store this inside of your assetbundle and plug in any of the listed objects into
 
 ![](https://i.imgur.com/6m21EJK.png)
 
-*(Two things of note about this. First, Unlockable Defs cannot be created in the Unity Editor. There are ways of getting around this by importing one that already exists using the [GameImporter](https://github.com/PassivePicasso/GameImporter). Second, EffectDefs are also included in the ContentPack, but do not show up in the menu and must be added through code. Both of these issues will be fixed in the next patch.)*
+*(TODO: As of Patch 1.2.3, the following is outdated: Two things of note about this. First, Unlockable Defs cannot be created in the Unity Editor. There are ways of getting around this by importing one that already exists using the [AssetRipper](https://github.com/AssetRipper/AssetRipper). Second, EffectDefs are also included in the ContentPack, but do not show up in the menu and must be added through code. Both of these issues will be fixed in the next patch.)*
 
 To load an assetbundle/contentpack, these two classes can be used by calling `Assets.PopulateAssets()` near the beginning of your `Awake()` method and `ContentPackProvider.Initialize()` at the end of it.
 
