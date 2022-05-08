@@ -51,7 +51,7 @@ In Komrade's ItemModCreationBoilerplate, an artifact is composed of 2 key classe
 				ArtifactDef.descriptionToken = "ARTIFACT_" + ArtifactLangTokenName + "_DESCRIPTION";
 				ArtifactDef.smallIconSelectedSprite = ArtifactEnabledIcon;
 				ArtifactDef.smallIconDeselectedSprite = ArtifactDisabledIcon;
-				ArtifactAPI.Add(ArtifactDef);
+				ContentAddition.AddArtifactDef(ArtifactDef);
 			}
 			public abstract void Hooks();
 		}
