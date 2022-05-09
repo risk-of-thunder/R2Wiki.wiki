@@ -109,7 +109,7 @@ MyKey = 10
 
 ## Adding multiple configurations
 
-You need to have a unique ConfigEntry and call Config.Wrap on each one for every configuration value your mod needs to use.
+You need to have a unique ConfigEntry and call `Config.Bind` on each one for every configuration value your mod needs to use.
 
 ```csharp
 [BepInDependency("com.bepis.r2api")]
