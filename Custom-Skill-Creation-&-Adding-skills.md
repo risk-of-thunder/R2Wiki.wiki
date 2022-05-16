@@ -82,15 +82,36 @@ namespace CustomSkillsTutorial
 ```
 
 ### Step 2: Coding Our Skill
-The actual code that governs the behavior of the skill exists in an entity state class. To create a new skill it needs to be inside a `public class` with its base class being `BaseState`, for this it must have `using RoR2`. The namespace of this class shouldn't be in EntityStates. 
+The actual code that governs the behavior of the skill exists in an entity state class. To create a new skill it needs to be inside a `public class` with its base class being `BaseState`; for this it must have `using RoR2`. The namespace of this class shouldn't be in EntityStates. 
 
-Each skill class **must** contain a `OnEnter()`, `OnExit()`, `FixedUpdate()`, and a `GetMinimumInterruptPriority()` with each being a `public override` and each returning a `void` except `GetMinimumInterruptPriority()` which needs to return an `InterruptPriority`.
+Each skill class **must** contain the following methods
+```cs
+public override void OnEnter()
+{
+    base.OnEnter();
+}
 
-`OnEnter()` **needs** to begin with `base.OnEnter()` after that you can add any code you like to the function an example being `Chat.AddMessage("IT'S ALIVE")` which shows "IT'S ALIVE" when it's called.
+public override void OnExit()
+{
+    base.OnExit();
+}
 
-`OnExit()` **needs** to end with `base.OnExit()` and before that you can add any code you like.
+public override void FixedUpdate()
+{
+    base.FixedUpdate();
+}
 
-`FixedUpdate()` **needs** to begin with `base.FixedUpdate` and needs to contain a part of the code which checks if the function can end, otherwise the character will get stuck in the skill state. Almost all function in the game have:
+public override InterruptPriority GetMinimumInterruptPriority()
+{
+    return InterruptPriority.ChooseYourPriorityHere;
+}
+```
+
+`OnEnter()` is run once at the start of the skill. It **needs** to begin with `base.OnEnter()` after that you can add any code you like to the function an example being `Chat.AddMessage("IT'S ALIVE")` which shows "IT'S ALIVE" when it's called.
+
+`OnExit()` is run once at the end of the skill. It **needs** to end with `base.OnExit()` and before that you can add any code you like.
+
+`FixedUpdate()` is run (almost) every frame of the skill. Example usage of this would be to add a delay to an attack, or to count down the attack interval for multi-hit moves like Commando's Barrage or Merc's Eviscerate. This **needs** to begin with `base.FixedUpdate` and needs to contain a part of the code which checks if the skill can end, otherwise the character will get stuck in the skill state. Almost all skills in the game have the following block of code:
 ```cs
 if (fixedAge >= this.totalDuration && isAuthority)
 {
