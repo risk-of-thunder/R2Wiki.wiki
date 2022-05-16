@@ -3,7 +3,7 @@ _(WIP)_
 Tutorial on how to use custom scripts in AssetBundles.
 
 ## Before you start
-* ### [Baby's First Mod](https://github.com/risk-of-thunder/R2Wiki/wiki/Baby's-First-Mod)
+* ### [Baby's First Mod](https://github.com/risk-of-thunder/R2Wiki/wiki/First-Mod)
 
 Read up on how to create a BepInEx plugin as we will be utilizing one.
 
