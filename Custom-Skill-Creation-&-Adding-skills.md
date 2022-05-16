@@ -1,4 +1,3 @@
-# WIP #
 This tutorial has been out of date for months now, so I have decided to clean it up a little.
 
 This walk-through assumes you know how to make a mod and implement it using BepInEx, if not go to [First Mod](https://github.com/risk-of-thunder/R2Wiki/wiki/First-Mod)
@@ -111,7 +110,7 @@ public override InterruptPriority GetMinimumInterruptPriority()
 
 `OnExit()` is run once at the end of the skill. It **needs** to end with `base.OnExit()` and before that you can add any code you like.
 
-`FixedUpdate()` is run (almost) every frame of the skill. Example usage of this would be to add a delay to an attack, or to count down the attack interval for multi-hit moves like Commando's Barrage or Merc's Eviscerate. This **needs** to begin with `base.FixedUpdate` and needs to contain a part of the code which checks if the skill can end, otherwise the character will get stuck in the skill state. Almost all skills in the game have the following block of code:
+`FixedUpdate()` is run (almost) every frame of the skill. Example usage of this would be to add a delay to an attack, or to count down the attack interval for multi-hit moves like Commando's Barrage or Merc's Eviscerate. This **needs** to begin with `base.FixedUpdate` and needs to contain a block of code which checks if the skill can end, otherwise the character will get stuck in the skill state. Almost all skills in the game have the following block of code, or something similar:
 ```cs
 if (fixedAge >= this.totalDuration && isAuthority)
 {
@@ -187,7 +186,7 @@ namespace CustomSkillsTutorial.MyEntityStates
             }
         }
         
-        //This method runs once at the end, assuming the skill is not interrupted
+        //This method runs once at the end
         //Here, we are doing nothing
         public override void OnExit()
         {
