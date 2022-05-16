@@ -29,12 +29,15 @@ namespace CustomSkillsTutorial
         public void Awake()
         {
             //First we must load our survivor's Body prefab. For this tutorial, we are making a skill for Commando
+            //If you would like to load a different survivor, you can find the key for their Body prefab at the following link
+            //https://xiaoxiao921.github.io/GithubActionCacheTest/assetPathsDump.html
             GameObject commandoBodyPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Commando/CommandoBody.prefab").WaitForCompletion();
 
             //We use LanguageAPI to add strings to the game, in the form of tokens
             LanguageAPI.Add("COMMANDO_PRIMARY_SIMPLEBULLET_NAME", "Simple Bullet Attack");
             LanguageAPI.Add("COMMANDO_PRIMARY_SIMPLEBULLET_DESCRIPTION", $"Fire a bullet from your right pistol for <style=cIsDamage>300% damage</style>.");
 
+            //Now we must create a SkillDef
             SkillDef mySkillDef = ScriptableObject.CreateInstance<SkillDef>();
 
             //Check step 2 for the code of the CustomSkillsTutorial.MyEntityStates.SimpleBulletAttack class
