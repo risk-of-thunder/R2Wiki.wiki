@@ -1,9 +1,11 @@
-# VERY OUT OF DATE #
+# WIP #
+This tutorial has been out of date for months now, so I have decided to clean it up a little.
 
 This walk-through assumes you know how to make a mod and implement it using BepInEx, if not go to [First Mod](https://github.com/risk-of-thunder/R2Wiki/wiki/First-Mod)
 
-### Step 1: Preparation Code
-To begin your mod, copy and paste the below, substituting for your own names where suitable.
+We will be creating a custom skill for the Commando, with as little fuss as possible
+### Step 1: Creating Our SkillDef
+To begin your mod, copy and paste the code below, substituting for your own names where suitable.
 ```cs
 using System;
 using BepInEx;
@@ -13,119 +15,82 @@ using R2API.Utils;
 using RoR2;
 using RoR2.Skills;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 
-namespace MyNameSpace
+namespace CustomSkillsTutorial
 {
     [BepInDependency("com.bepis.r2api")]
     [BepInPlugin(
         "com.MyName.IHerebyGrantPermissionToDeprecateMyModFromThunderstoreBecauseIHaveNotChangedTheName",
         "IHerebyGrantPermissionToDeprecateMyModFromThunderstoreBecauseIHaveNotChangedTheName",
         "1.0.0")]
-    [R2APISubmoduleDependency(nameof(LoadoutAPI), nameof(SurvivorAPI), nameof(LanguageAPI))]
-    public class ExamplePlugin : BaseUnityPlugin
+    [R2APISubmoduleDependency(nameof(LanguageAPI), nameof(ContentAddition))]
+    public class CustomSkillTutorial : BaseUnityPlugin
     {
         public void Awake()
         {
-            // myCharacter should either be
-            // Resources.Load<GameObject>("prefabs/characterbodies/BanditBody");
-            // or BodyCatalog.FindBodyIndex("BanditBody");
-            var myCharacter = Resources.Load<GameObject>("prefabs/characterbodies/BanditBody");
+            //First we must load our survivor's Body prefab. For this tutorial, we are making a skill for Commando
+            GameObject commandoBodyPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Commando/CommandoBody.prefab").WaitForCompletion();
 
-            // If you're confused about the language tokens, they're the proper way to add any strings used by the game.
-            // We use LanguageAPI for that
-            LanguageAPI.Add("MYBANDIT_DESCRIPTION", "The description of my survivor" + Environment.NewLine);
+            //We use LanguageAPI to add strings to the game, in the form of tokens
+            LanguageAPI.Add("COMMANDO_PRIMARY_SIMPLEBULLET_NAME", "Simple Bullet Attack");
+            LanguageAPI.Add("COMMANDO_PRIMARY_SIMPLEBULLET_DESCRIPTION", $"Fire a bullet from your right pistol for <style=cIsDamage>300% damage</style>.");
 
-            var mySurvivorDef = new SurvivorDef
-            {
-                //We're finding the body prefab here,
-                bodyPrefab = myCharacter,
-                //Description
-                descriptionToken = "MYBANDIT_DESCRIPTION",
-                //Display 
-                displayPrefab = Resources.Load<GameObject>("Prefabs/Characters/BanditDisplay"),
-                //Color on select screen
-                primaryColor = new Color(0.8039216f, 0.482352942f, 0.843137264f),
-                //Unlockable name
-                unlockableName = "",
-            };
-            SurvivorAPI.AddSurvivor(mySurvivorDef);
+            SkillDef mySkillDef = ScriptableObject.CreateInstance<SkillDef>();
 
-            LanguageAPI.Add("CHARACTERNAME_SKILLSLOT_SKILLNAME_NAME", "The name of this skill");
-            LanguageAPI.Add("CHARACTERNAME_SKILLSLOT_SKILLNAME_DESCRIPTION", "The description of this skill.");
-
-            var mySkillDef = ScriptableObject.CreateInstance<SkillDef>();
-            // Check step 2 for the code of the MyNameSpace.MyEntityStates.ExampleState class
-            mySkillDef.activationState = new SerializableEntityStateType(typeof(MyNameSpace.MyEntityStates.ExampleState));
+            //Check step 2 for the code of the CustomSkillsTutorial.MyEntityStates.SimpleBulletAttack class
+            mySkillDef.activationState = new SerializableEntityStateType(typeof(CustomSkillsTutorial.MyEntityStates.SimpleBulletAttack));
             mySkillDef.activationStateMachineName = "Weapon";
             mySkillDef.baseMaxStock = 1;
             mySkillDef.baseRechargeInterval = 0f;
             mySkillDef.beginSkillCooldownOnSkillEnd = true;
-            mySkillDef.canceledFromSprinting = true;
+            mySkillDef.canceledFromSprinting = false;
             mySkillDef.cancelSprintingOnActivation = true;
             mySkillDef.fullRestockOnAssign = true;
             mySkillDef.interruptPriority = InterruptPriority.Any;
-            mySkillDef.isCombatSkill = false;
+            mySkillDef.isCombatSkill = true;
             mySkillDef.mustKeyPress = false;
             mySkillDef.rechargeStock = 1;
             mySkillDef.requiredStock = 1;
             mySkillDef.stockToConsume = 1;
-            mySkillDef.icon = Resources.Load<Sprite>("NotAnActualPath");
-            mySkillDef.skillDescriptionToken = "CHARACTERNAME_SKILLSLOT_SKILLNAME_DESCRIPTION";
-            mySkillDef.skillName = "CHARACTERNAME_SKILLSLOT_SKILLNAME_NAME";
-            mySkillDef.skillNameToken = "CHARACTERNAME_SKILLSLOT_SKILLNAME_NAME";
+            //For the skill icon, you will have to load a Sprite from your own AssetBundle
+            mySkillDef.icon = null;
+            mySkillDef.skillDescriptionToken = "COMMANDO_PRIMARY_SIMPLEBULLET_DESCRIPTION";
+            mySkillDef.skillName = "COMMANDO_PRIMARY_SIMPLEBULLET_NAME";
+            mySkillDef.skillNameToken = "COMMANDO_PRIMARY_SIMPLEBULLET_NAME";
 
-            LoadoutAPI.AddSkillDef(mySkillDef);
             //This adds our skilldef. If you don't do this, the skill will not work.
+            ContentAddition.AddSkillDef(mySkillDef);
 
-            var skillLocator = myCharacter.GetComponent<SkillLocator>();
-
-            //Note; if your character does not originally have a skill family for this, use the following:
-            //skillLocator.special = gameObject.AddComponent<GenericSkill>();
-            //var newFamily = ScriptableObject.CreateInstance<SkillFamily>();
-            //LoadoutAPI.AddSkillFamily(newFamily);
-            //skillLocator.special.SetFieldValue("_skillFamily", newFamily);
-            //var specialSkillFamily = skillLocator.special.skillFamily;
-
-            
-            //Note; you can change component.primary to component.secondary , component.utility and component.special
-            var skillFamily = skillLocator.primary.skillFamily;
+            //Now we add our skill to one of the survivor's skill families
+            //You can change component.primary to component.secondary, component.utility and component.special
+            SkillLocator skillLocator = commandoBodyPrefab.GetComponent<SkillLocator>();
+            SkillFamily skillFamily = skillLocator.primary.skillFamily;
 
             //If this is an alternate skill, use this code.
-            // Here, we add our skill as a variant to the exisiting Skill Family.
+            //Here, we add our skill as a variant to the existing Skill Family.
             Array.Resize(ref skillFamily.variants, skillFamily.variants.Length + 1);
             skillFamily.variants[skillFamily.variants.Length - 1] = new SkillFamily.Variant
             {
                 skillDef = mySkillDef,
                 unlockableName = "",
                 viewableNode = new ViewablesCatalog.Node(mySkillDef.skillNameToken, false, null)
-            
             };
-            
-            //Note; if your character does not originally have a skill family for this, use the following:
-            //skillFamily.variants = new SkillFamily.Variant[1]; // substitute 1 for the number of skill variants you are implementing
-
-            //If this is the default/first skill, copy this code and remove the //,
-            //skillFamily.variants[0] = new SkillFamily.Variant
-            //{
-            //    skillDef = mySkillDef,
-            //    unlockableName = "",
-            //    viewableNode = new ViewablesCatalog.Node(mySkillDef.skillNameToken, false, null)
-            //};
         }
     }
 }
 ```
 
-### Step 2: Creating a new skill
-To create a new skill it needs to be inside a `public class` with an base class being `BaseState`, for this it must have `using RoR2`. The namespace of this class shouldn't be in EntityStates.`. As in this walkthrough we are creating a skill for Bandit we name it `Example`.
+### Step 2: Coding Our Skill
+The actual code that governs the behavior of the skill exists in an entity state class. To create a new skill it needs to be inside a `public class` with its base class being `BaseState`, for this it must have `using RoR2`. The namespace of this class shouldn't be in EntityStates. 
 
-Each skill class **must** contain a `OnEnter()`, `OnExit()`, `FixedUpdate()`, and a `GetMinimumInterruptPriority()` with each being a `public override` and each returning a `void` except `GetMinimumInterruptPriority()` which needs to return a `InterruptPriority`.
+Each skill class **must** contain a `OnEnter()`, `OnExit()`, `FixedUpdate()`, and a `GetMinimumInterruptPriority()` with each being a `public override` and each returning a `void` except `GetMinimumInterruptPriority()` which needs to return an `InterruptPriority`.
 
 `OnEnter()` **needs** to begin with `base.OnEnter()` after that you can add any code you like to the function an example being `Chat.AddMessage("IT'S ALIVE")` which shows "IT'S ALIVE" when it's called.
 
 `OnExit()` **needs** to end with `base.OnExit()` and before that you can add any code you like.
 
-`FixedUpdate()` **needs** to begin with `base.FixedUpdate` and needs to contain a part of the code which checks if the function can end. Almost all function in the game have:
+`FixedUpdate()` **needs** to begin with `base.FixedUpdate` and needs to contain a part of the code which checks if the function can end, otherwise the character will get stuck in the skill state. Almost all function in the game have:
 ```cs
 if (fixedAge >= this.totalDuration && isAuthority)
 {
@@ -133,32 +98,47 @@ if (fixedAge >= this.totalDuration && isAuthority)
     return;
 }
 ```
-This requires a variable in the skill `float totalDuration`. In this example we set it to 10f.
+This requires a variable in the skill `float totalDuration`.
 
-`GetMinimumInterruptPriority()` controls which skills get a priority over others. When a skill is called if it has the same or higher priority it calls `OnExit()` in the canceled skill function and calls its own `OnEnter()`. Skills with lower priority do nothing while the skill is running. `GetMinimumInterruptPriority()` **needs** to contain `return InterruptPriority.yourpriority;`
+`GetMinimumInterruptPriority()` controls which skills get a priority over others. When a skill is activated, if it has the same or higher priority than the priority returned by this method, it calls `OnExit()` in the canceled skill function and calls its own `OnEnter()`. Skills with lower priority do nothing while the skill is running. It is usually recommended that the `InterruptPriority` returned by this method be higher than the `InterruptPriority` defined in the `SkillDef`, otherwise a skill will be able to cancel itself on frame 1 as long as the button is held down. `GetMinimumInterruptPriority()` **needs** to contain `return InterruptPriority.yourpriority;`
 
-Our SkillState class is now:
+For this tutorial, we will simply be firing a single bullet from Commando's right pistol.
+
+Our skill state class will look like this:
 ```cs
 using EntityStates;
 using RoR2;
 using UnityEngine;
+//Since we are using effects from Commando's Barrage skill, we will also be using the associated namespace
+//You can also use Addressables or LegacyResourcesAPI to load whichever effects you like
+using EntityStates.Commando.CommandoWeapon;
 
-namespace MyNameSpace.MyEntityStates
+namespace CustomSkillsTutorial.MyEntityStates
 {
-    public class ExampleState : BaseSkillState
+    public class SimpleBulletAttack : BaseSkillState
     {
         public float baseDuration = 0.5f;
         private float duration;
-        public GameObject effectPrefab = Resources.Load<GameObject>("prefabs/effects/impacteffects/Hitspark");
-        public GameObject hitEffectPrefab = Resources.Load<GameObject>("prefabs/effects/impacteffects/critspark");
-        public GameObject tracerEffectPrefab = Resources.Load<GameObject>("prefabs/effects/tracers/tracerbanditshotgun");
+
+        public GameObject hitEffectPrefab = FireBarrage.hitEffectPrefab;
+        public GameObject tracerEffectPrefab = FireBarrage.tracerEffectPrefab;
+
+        //OnEnter() runs once at the start of the skill
+        //All we do here is create a BulletAttack and fire it
         public override void OnEnter()
         {
             base.OnEnter();
             this.duration = this.baseDuration / base.attackSpeedStat;
             Ray aimRay = base.GetAimRay();
             base.StartAimMode(aimRay, 2f, false);
-            base.PlayAnimation("Gesture, Override", "FireShotgun", "FireShotgun.playbackRate", this.duration * 1.1f);
+            base.PlayAnimation("Gesture Additive, Right", "FirePistol, Right");
+            Util.PlaySound(FireBarrage.fireBarrageSoundString, base.gameObject);
+            base.AddRecoil(-0.6f, 0.6f, -0.6f, 0.6f);
+            if (FireBarrage.effectPrefab)
+            {
+                EffectManager.SimpleMuzzleFlash(FireBarrage.effectPrefab, base.gameObject, "MuzzleRight", false);
+            }
+
             if (base.isAuthority)
             {
                 new BulletAttack
@@ -171,10 +151,11 @@ namespace MyNameSpace.MyEntityStates
                     maxSpread = base.characterBody.spreadBloomAngle,
                     bulletCount = 1U,
                     procCoefficient = 1f,
-                    damage = base.characterBody.damage,
+                    damage = base.characterBody.damage * 3f,
                     force = 3,
                     falloffModel = BulletAttack.FalloffModel.DefaultBullet,
                     tracerEffectPrefab = this.tracerEffectPrefab,
+                    muzzleName = "MuzzleRight",
                     hitEffectPrefab = this.hitEffectPrefab,
                     isCrit = base.RollCrit(),
                     HitEffectNormal = false,
@@ -184,10 +165,16 @@ namespace MyNameSpace.MyEntityStates
                 }.Fire();
             }
         }
+        
+        //This method runs once at the end, assuming the skill is not interrupted
+        //Here, we are doing nothing
         public override void OnExit()
         {
             base.OnExit();
         }
+
+        //FixedUpdate() runs almost every frame of the skill
+        //Here, we end the skill once it exceeds its intended duration
         public override void FixedUpdate()
         {
             base.FixedUpdate();
@@ -198,10 +185,39 @@ namespace MyNameSpace.MyEntityStates
             }
         }
 
+        //GetMinimumInterruptPriority() returns the InterruptPriority required to interrupt this skill
         public override InterruptPriority GetMinimumInterruptPriority()
         {
             return InterruptPriority.Skill;
         }
     }
 }
+```
+After building the solution and putting the DLL in your plugins folder, the Commando should now have an additional alt primary skill.
+
+# Addendum
+## Creating New Skill Families
+If you want to create a skill that does not fall into a survivor's existing skill families (primary, secondary, etc.), you can do so using the following code, inserted after you have added the `SkillDef` with the `ContentAddition` API.
+```cs
+//First we add a new GenericSkill component to the survivor's body prefab
+GenericSkill uniqueSkill = commandoBodyPrefab.AddComponent<GenericSkill>();
+uniqueSkill.skillName = commandoBodyPrefab.name + "UniqueSkill";
+
+//Then we create a new skill family
+SkillFamily uniqueFamily = ScriptableObject.CreateInstance<SkillFamily>();
+(uniqueFamily as ScriptableObject).name = commandoBodyPrefab.name + "UniqueFamily";
+uniqueSkill.SetFieldValue("_skillFamily", uniqueFamily);
+uniqueFamily.variants = new SkillFamily.Variant[0];
+
+//Now we add our skill to the new skill family's variants, same as before
+Array.Resize(ref uniqueFamily.variants, uniqueFamily.variants.Length + 1);
+uniqueFamily.variants[uniqueFamily.variants.Length - 1] = new SkillFamily.Variant
+{
+    skillDef = mySkillDef,
+    unlockableName = "",
+    viewableNode = new ViewablesCatalog.Node(mySkillDef.skillNameToken, false, null)
+};
+
+//Finally we add our new SkillFamily using the ContentAddition API
+ContentAddition.AddSkillFamily(uniqueFamily);
 ```
