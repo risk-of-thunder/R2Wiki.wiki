@@ -11,6 +11,7 @@ ThunderKit contains a good chunk of utilities and features that streamline the m
 - Easily manage DLL dependencies and mod dependencies.
 - Complete component access and editing via the Editor's Inspector
 - Loadable ingame assets using AssetRipper.
+- Simplified workload using Addressables with the AddressableBrowser
 
 ## What do I need to get started?
 One thing to keep in mind: Just like getting used to and learning any mod creation enviroment, learning the basics of ThunderKit and how to use it to its fullest potential takes *time*. Do not be discouraged if you bump into a roadblock or you're not sure how to do something. You can always ask in the the [ThunderKit Discord Server](https://discord.gg/Xzf9qFj6WA)
