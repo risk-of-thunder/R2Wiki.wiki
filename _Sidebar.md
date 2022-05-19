@@ -33,6 +33,7 @@
 
 ### ROR2 Modding using Thunderkit.
 * [Thunderkit Crashcourse](https://github.com/risk-of-thunder/R2Wiki/wiki/ThunderKit-Crashcourse)
+* [Your First Project](https://github.com/risk-of-thunder/R2Wiki/wiki/ThunderKit:-Your-First-Project)
 * [Creating Mods with Thunderkit](https://github.com/risk-of-thunder/R2Wiki/wiki/Creating-Mods-with-Thunderkit)
 * [Custom Artifact Creation]
 * [Working Shaders Outside of an AssetRipper Project](https://github.com/risk-of-thunder/R2Wiki/wiki/Working-Shaders-outside-of-an-AssetRipper-Project)
