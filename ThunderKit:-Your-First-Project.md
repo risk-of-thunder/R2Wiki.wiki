@@ -12,12 +12,12 @@ So, you want to begin a ThunderKit project but dont know what to do or where to 
 (*) Specifically the version that's listed under the RiskOfRain2.exe's Details. RoR2ModCord's !unityversion command is always kept up to date
 
 ## Steps
-* Step 0: Setting up your Git repo (Completely optional, if youre not interested, skip to Step 1)
-* Step 0.5: Wwise Integration
-* Step 1: Creating the project & installing ThunderKit
-* Step 2: Installing RoR2ImportExtensions
-* Step 3: Import Configuration, Explained
-* Step 4: The ThunderKit Package Manager
+* [Step 0](https://github.com/risk-of-thunder/R2Wiki/wiki/ThunderKit:-Your-First-Project#step-0-setting-up-the-repository): Setting up your Git repo (Completely optional, if youre not interested, skip to Step 1)
+* [Step 0.5](https://github.com/risk-of-thunder/R2Wiki/wiki/ThunderKit:-Your-First-Project#step-05-wwise-integration): Wwise Integration
+* [Step 1](https://github.com/risk-of-thunder/R2Wiki/wiki/ThunderKit:-Your-First-Project#step-1-creating-the-project--installing-thunderkit): Creating the project & installing ThunderKit
+* [Step 2](https://github.com/risk-of-thunder/R2Wiki/wiki/ThunderKit:-Your-First-Project#step-2-installing-ror2importextensions): Installing RoR2ImportExtensions
+* [Step 3](https://github.com/risk-of-thunder/R2Wiki/wiki/ThunderKit:-Your-First-Project#step-3-import-configuration-explained): Import Configuration, Explained
+* [Step 4](https://github.com/risk-of-thunder/R2Wiki/wiki/ThunderKit:-Your-First-Project#step-4-the-thunderkit-package-manager): The ThunderKit Package Manager
 
 ## Step 0: Setting up the Repository
 
