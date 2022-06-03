@@ -21,7 +21,7 @@ The code template may be obsolete. If someone wants to update it, you're welcome
     <summary>Text guide</summary>
 
 ## Ripping assets
-First of all, you need to import a character asset from the game to Blender. About how to do that you can read [here](https://github.com/KingEnderBrine/-RoR2-BlenderScripts/wiki)
+First of all, you need to import a character asset from the game to Blender. About how to do that you can read [here](https://github.com/RuneFox237/RoR2SotVBlenderScripts/wiki/Ripping-Characters-for-skins-from-RoR2-Post-SotV)
 
 ## Blender
 Once you've imported ripped character to Blender, you create/import the model that you want to be a skin.
