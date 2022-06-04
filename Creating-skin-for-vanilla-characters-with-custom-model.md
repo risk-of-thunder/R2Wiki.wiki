@@ -1,45 +1,192 @@
-This guide will describe a process of creating a mod that will add a skin with a custom model into `RiskOfRain 2`.
-I will not go deep into describing everything. So, before reading this you should be familiar with:
+This guide will go over the process for creating a mod that will add a skin with a custom model into `Risk of Rain 2`.
+We will be going over two different ways to create this mod. One will require little to no coding knowledge while the other will be the completely programmatic way.
 
-* How to create a simple mod ([wiki page](https://github.com/risk-of-thunder/R2Wiki/wiki/First-Mod))
-* How to work in Blender.
-* Unity
+These are the tools you'll need to make a skin:
+* Blender (2.9 or 3.X work, I personally use 2.93)
+* Unity 2019.4.26f1
+* Asset Studio GUI (See Ripping Assets)
 
-## WARNING
+It is recommended that you be familiar with how to use Blender before attempting either method of creating skins. Unity Experience is also recommended, though not required.
+
+### Video Tutorial
+There is an old video tutorial of KingEnderBrine's Skin Builder (the non-programmer path to creating skins), but a large portion of it it is now outdated.
+
+[The tutorial is located here](https://www.youtube.com/watch?v=NzrVKDw-vq4)
+
+The parts of the video tutorial that are still accurate are:
+* [Blender. Creating a skin model](https://www.youtube.com/watch?v=NzrVKDw-vq4&t=133s)
+* [Unity. Creating skin](https://www.youtube.com/watch?v=NzrVKDw-vq4&t=486s)
+* [VisualStudio. Optional code](https://www.youtube.com/watch?v=NzrVKDw-vq4&t=770s)
+* [Risk of Rain 2. Testing](https://www.youtube.com/watch?v=NzrVKDw-vq4&t=910s)
+
+You can likely supplement the missing portions of the video with this text tutorial, or use the video tutorial as a visual aid to help walk through parts of the text tutorial
+
+### WARNING
 Before making a skin mod it is recommended to backup your profile. There were some cases where people's logbook was wiped out during the development process.
 
-# Video guide
-Now there is a video guide (https://youtu.be/NzrVKDw-vq4) which covers how to create a skin with a package for Unity called `RoRSkinBuilder`. This way you can make a mod without opening the visual studio and writing any code, I recommend you to check it out.
-
-### Video and text guide differences
-It's important to know that a video version is different from a text version starting from the Unity section. Video version is recommended to follow if you don't know how (or don't want) to code. Otherwise, I would recommend you to check out both for a better understanding of how it all works.
-
-# Text guide
-The code template may be obsolete. If someone wants to update it, you're welcome. Or use Unity package from video guide.
+***
 
 <details>
-    <summary>Text guide</summary>
+ <summary>Ripping Assets</summary>
 
 ## Ripping assets
-First of all, you need to import a character asset from the game to Blender. About how to do that you can read [here](https://github.com/RuneFox237/RoR2SotVBlenderScripts/wiki/Ripping-Characters-for-skins-from-RoR2-Post-SotV)
+First of all, you need to import a character asset from the game to Blender. You can read about how to do that [here](https://github.com/RuneFox237/RoR2SotVBlenderScripts/wiki/Ripping-Characters-for-skins-from-RoR2-Post-SotV).
+</details>
+
+***
+
+<details>
+ <summary>Blender</summary>
 
 ## Blender
-Once you've imported ripped character to Blender, you create/import the model that you want to be a skin.
-For this guide, I will add skin for Commando and I will be using [model of lumberjack from TurboSquid.com](https://www.turbosquid.com/3d-models/male-character-3ds/525305).
+Once you've imported the ripped survivor to Blender, you create/import the model that you want to be a skin.
+If you're importing a model to create your skin you'll need to pose and scale it so that it matches as close to the survivor armature as possible.
+This is easy if your imported model has it's own skeleton, though more difficult if it does not.
 
-As you can see, the model I have chosen not fit into Commando's armature
-
-![](https://cdn.discordapp.com/attachments/706089456855154778/742381040806395954/ImportModel.jpg)
-
-I have distorted the model a bit and changed the armature's pose because the model is in T-pose.
+It is possible to move the survivor armature to match your imported model. But it is very likely to cause distortions in the final product. If you have to move the survivor armature. Try to only rotate the bones as this is the least likely to cause distortions compared to moving and scaling the bones.
 
 ![](https://cdn.discordapp.com/attachments/706089456855154778/742381045990817912/MatchMeshWithArmature.jpg)
 
-Once you've matched your model with armature you need to apply weights to mesh.
-I've done automatic weights (In `Object` mode select mesh, then armature, press ctrl+p and select `With automatic weights`), because this model is simple and similar to Commando, and automatic weights were good enough for guide purposes.
-You should be able to move bones in pose mode and mesh will be distorted as you like
+When you have the armature and mesh matching as close as possible it's now time to parent the mesh to the armature. For our example we'll be doing this the simple way with automatic weights. Though if you have more blender experience, it is recommended to do this in the way that works for you.
+To automatically apply weights make sure you're in Object mode then select the mesh followed by the armature. Press ctrl+p and select 'with automatic weights'. If this worked correctly, you should be able to go to pose mode and move the bones around, the mesh should follow the bones.
 
 ![](https://cdn.discordapp.com/attachments/706089456855154778/742381050600357989/AppliedWeights.jpg)
+
+Now we need to manage the materials and meshes of the model so that they will work in RoR2. RoR2's shader can only support one material per mesh, and each character only has a limited number of meshes. When possible try to merge all of your meshes into a single mesh. In order to merge meshes and materials, it is recommended to do this via blender addons like Material Combiner, or through third party programs like SubstancePainter + TextureSetCombiner.
+
+When you have your model finalized you can now export it to FBX, no special export options are needed. If you're using a blender version older than blender 3.0, you may be able to just drag the blend file into unity without exporting it to fbx.
+
+</details>
+
+***
+
+This is where the guide diverges based on the whether or not you want to go the programming or non-programming route. Both routes require you to create a unity project though, so make a project using the unity version listed above(2019.4.26f1). This project can be used for not just your current skin mod, but any additional skin mods you want to make in the future.
+
+***
+
+<details>
+ <summary>KEB's Skin Builder (Non-programming Route)</summary>
+
+![]()
+
+This is the guide for making a skin mod using King EnderBrine's Skin Builder. This requires little to no programming knowledge in order to build the mod. 
+
+<details>
+ <summary>Unity</summary>
+
+## Unity
+
+### Importing the package
+After creating your unity project and opening it up. Go to Window->"Package Manager" on the toolbar at the top of the unity window. In the window that appears hit the "+" in the top left and select "Add package from Git URL".
+
+![](https://i.imgur.com/HIdQ9Ju.png)
+
+Copy and Paste the link below into the field and hit 'add'
+
+`https://github.com/KingEnderBrine/RoRSkinBuilder.git`
+
+This will import the skin builder package. There will likely be a popup asking if you've backed up your project. It is safe to hit proceed on this popup.
+
+### Importing your assets
+You can import your mesh and textures now by dragging and dropping them into the unity project's assets folder. If you're model file is an fbx, select it in the unity Explorer and uncheck the "Convert Units" check box and then scroll down and hit Apply. This should keep the model's scale the same.
+![image](https://user-images.githubusercontent.com/8129796/171987507-fca260d1-4848-4292-8b61-f3dd05555eb9.png)
+
+### Creating the Materials
+You will need to create materials using Hopoo's shaders for your mesh. Create a new material in unity each material you need. To do this, in the projects window in unity, Right Click -> Create -> Material. In each material, make sure the Shader is set to "Fake RoR/Hopoo Games/Deferred/Standard" and assign your textures to the relevant areas.
+
+TODO: add a link to a tutorial going over how Hopoo shader works.
+
+### Skin Definition
+For each skin in your mod you're going to need to make a Skin Defenition. Right Click in the project window and select "Create->RoR Skins->SkinDefinition"
+
+You'll need to fill out all the fields of the SkinDef that you'll need for your skin. Descriptions of all the fields are located below.
+For all text fields, DO NOT start your text with a numerical number 0-9 i.e. (text numbers like one are fine though) or special characters(!, @, $, etc.) unless otherwise stated as this will cause errors in the build process. 
+
+<details>
+<summary>Parts of the SkinDefinition</summary>
+
+![]()
+
+_**Mod Dependency**_: add this if your mod requires another mod also be installed for it to work correctly. i.e. if your skin mod is for a custom modded character. **Value** is the mod dependency that you can find by looking at the mod's thunderstore page. **Type ** can be either hard or soft. Hard means the mod in value is required, while soft means that the mod is not required but some functionality of your skin mod may require it.
+
+_**Generate Enable Config**_: When Checked, this allows the mod to generate a config that allows the skins in the mod to be disabled/enabled
+
+_**Body Name**_: This is the name of the suvivor body that the skin is for. This is the internal name for the survivor and usually the name of the survivor mesh when it's originally extracted from the game. i.e. Acrid's survivor body is CrocoBody, Rex is TreebotBody, etc.
+
+_**Name Token Localization**_: This is a list of localization tokens. Input the number of languages you want to localize for in the size field. Each expandable element in the list has a **language** field that and a **value **field. The **Language **field takes ISO 2-letter language codes, like EN for English. The **Value **field is the translated name that you want your skin to display when highlighted in-game.
+
+_**Icon**_: This is the icon that represents the skin in the skins list in-game. You can specify a sprite or check the "Create from Colors" and build one from the color picker there.
+
+_**Unlockable Name**_: Name of the achievement that you want the skin to be locked behind. Useful for mastery skins and hooking into special acheviments.
+
+_**Base Skins**_: The Base Skins that the skin will use for meshes and materials that are not replaced. These skins can be referenced by Index or Name. 
+
+_**Renderers Source**_: Source of the renderers for the renderers collection, mouse over the text in unity for more details. I would suggest leaving it on "All Render Components"
+
+_**Mesh Replacements**_: This list is where you add the meshes you want to replace the base survivor meshes with. Size is the size of the list. You can also add/remove elements by right clicking on an element in the list and selecting duplicate or delete respectively. Each element in the list has:
+* a **Mesh** field - This is where you can add a mesh from your custom model. To do so you can target symbol on the right side of the field and select your mesh from the window that appears.
+* a **Renderer Reference** field - This is the renderer that contains the mesh the mod will be trying to replace with the mesh in the mesh field. To find this renderer refer to [this txt file](https://github.com/RuneFox237/RoR2SotVBlenderScripts/blob/main/RoR2_SotV%20Blender%20Scripts/SotVSurvivorRenderIndexes.txt) which contains the indexes and names of all the renderers for all vanilla survivors. Find your survivor's BodyName in the list, you'll want to replace the mesh in one of the SkinnedMeshRenderers so use either the index or the name of the skinnedMeshRenderer, make sure to switch the Access Type to the one you want. **You cannot use the same Renderer for multiple meshes. Each Renderer can only support one mesh**
+
+_**Game Object Activations**_: This list is used to make sure certain Renderer Game Objects are active/inactive. Each element in the list has:
+* a Render Index field - See the Render Reference field in Mesh Replacements above for more info. 
+* a "Should Activate" toggle - Checking this makes sure this game object is activated when the skin is equipped. Leaving it Unchecked makes sure this game object is deactivated when the skin is equipped. Deactivating a game object also disables any renderers that are components of this object. Useful for disabling meshes that you aren't using/replacing and particle systems that don't match your skin.
+
+_**Render Infos**_: This list is used to replace the materials in the renderers with materials of your choosing, if a renderer is not included in this list, it will use the material provided by the base skin. Each element in this list has:
+* A Default Material field - This is the material you want the mod to replace the base material with. i.e. this should be one of the custom materials you set up earlier.
+* Default Shadow Casting Mode - The way this renderer/mesh generates shadows. See the Cast Shadows field in the [official unity documentation](https://docs.unity3d.com/510/Documentation/Manual/class-MeshRenderer.html) for more info.
+* Ignore Overlays - Whether or not overlays in-game are applied to this renderer/mesh. i.e. things like Personal Shield Generator or some other buff effects.
+* Render Reference - See Render Reference in Mesh Replacements for more info.
+
+_**Minion Skin Replacements**_: This list is for replacing minions like the Engineers Turrets. Each minion needs it's own SkinDefinition. Each element in the list has:
+* BodyName: This is the name of the body that the skin is for. i.e. regular Engineer turrets are EngiTurretBody and walkers are EngiWalkerTurretBody.
+* Find Skin By Reference: Check this if your skin uses turret skins from the base game/other mods. Then you set the skin similar to how you set Base Skin
+* Skin Definition: The skin def of the minion skin you want to use.
+
+_**Projectile Ghost Replacements**_: List used to replace the projectile ghosts of a character. TODO: add a tutorial on how to do this.
+
+</details>
+
+
+### Skin Mod Info
+
+Your mod will need a Mod Info in order for it to be created. Right Click in the project window and select "Create->RoR Skins->SkinModInfo"
+
+You'll need to fill out most of the fields of the ModInfo in order to build your mod. Descriptions of all the fields are located below.
+For all text fields, DO NOT start your text with a numerical number 0-9 i.e. (text numbers like one are fine though) or special characters(!, @, $, etc.) unless otherwise stated as this will cause errors in the build process. 
+
+<details>
+<summary>Parts of the SkinDefinition</summary>
+
+![]()
+
+_**Mod Name**_: The name of your mod
+
+_**Author**_: The name of the author of the mod (You!)
+
+_**Version**_: Version number of the mod. Follows semantic version format i.e. 1.0.0.
+
+_**Skins**_: This is the list of skins you want to include in your mod. Set the size and assign the skins by clicking the target on the right of each element and selecting the skin. If one of your skins has minion replacement(s) with corresponding skin(s) make sure you include them as well.
+
+_**Additional Resources**_: A list where you can specify additional resources to the asset bundle built for the mod. You can leave this alone unless you know you need to add additional resources. Materials and meshes assigned in skindefs are automatically added to the bundle and DO NOT need to be added here.
+
+_**Regenerate Code**_: This toggle when checked regenerates the code that is generated by the builder when the build button is pressed. Keep this checked if you made any changes to skindefs or additional resources. Only toggle this off if you want to make edits to the autogenerated code.
+
+_**Regenerate Assembly Definition**_: This toggle when checked regenerates the assembly definition generated by the builder when the build button is pressed. Only toggle this off if you want to manually make edits to the Assembly Definition.
+
+_**Build Button**_: Hit this when you want to build your mod. A progress bar pop-up may appear and Unity will likely freeze for a moment. If the mod builds with no errors then a separate windows explorer window will appear with your mod dll inside it. If there are errors an error sound will play and the window will not appear. Check the unity console for errors, fix them and try again.
+
+</details>
+
+</details>
+
+</details>
+
+***
+
+<details>
+ <summary>Manual Programming route</summary>
+
+## Note: This is copied from an older version of the skin creation wiki verbatim and may not work correctly. Proceed with caution
 
 ## Unity
 First of all, you need to use the [`2018.4.16f` version of Unity](https://download.unity3d.com/download_unity/e6e9ca02b32a/Windows64EditorInstaller/UnitySetup64-2018.4.16f1.exe), otherwise, the game will not be able to load your Assetundle.
@@ -69,765 +216,8 @@ Then select this file and set `Build Action` property to `Embedded resource`
 I will provide the code snippet for how to add the skin with some commentaries.
 
 # Renderers
-In the example code, there is an array of renderers. Here are the tables for vanilla survivors with mesh names and renderer indices.
-<details>
-    <summary>Survivor tables</summary>
-<details>
-    <summary>Bandit (Bandit2Body)</summary>
-    <table>
-       <thead>
-           <tr>
-               <th>Renderer index</th>
-               <th>Renderer object name</th>
-               <th>Renderer type</th>
-               <th>Exists in display model</th>
-           </tr>
-       </thead>
-       <tbody
-           <tr>
-               <td>0</td>
-               <td>Bandit2AccessoriesMesh</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>1</td>
-               <td>Bandit2ArmsMesh</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>2</td>
-               <td>Bandit2BodyMesh</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>3</td>
-               <td>Bandit2CoatMesh</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>4</td>
-               <td>BanditShotgunMesh</td>
-               <td>MeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>5</td>
-               <td>BladeMesh</td>
-               <td>MeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>6</td>
-               <td>Bandit2HatMesh</td>
-               <td>MeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>7</td>
-               <td>BanditPistolMesh</td>
-               <td>MeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>8</td>
-               <td>SwingTrail, Distortion</td>
-               <td>ParticleSystemRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>9</td>
-               <td>SwingTrail</td>
-               <td>ParticleSystemRenderer</td>
-               <td>No</td>
-           </tr>
-       </tbody>
-   </table>
-</details>
-<details>
-    <summary>Captain (CaptainBody)</summary>
-    <table>
-       <thead>
-           <tr>
-               <th>Renderer index</th>
-               <th>Renderer object name</th>
-               <th>Renderer type</th>
-               <th>Exists in display model</th>
-           </tr>
-       </thead>
-       <tbody
-           <tr>
-               <td>0</td>
-               <td>Captain</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>1</td>
-               <td>CaptainHat</td>
-               <td>MeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>2</td>
-               <td>CaptainChestArmor</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>3</td>
-               <td>CaptainCoat</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>4</td>
-               <td>CaptainGunArm</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>5</td>
-               <td>CaptainHead</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>6</td>
-               <td>CaptainUndercoat</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-       </tbody>
-   </table>
-</details>
-<details>
-    <summary>Commando (CommandoBody)</summary>
-    <table>
-       <thead>
-           <tr>
-               <th>Renderer index</th>
-               <th>Renderer object name</th>
-               <th>Renderer type</th>
-               <th>Exists in display model</th>
-           </tr>
-       </thead>
-       <tbody
-           <tr>
-               <td>0</td>
-               <td>GunMesh.001</td>
-               <td>MeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>1</td>
-               <td>SwingTrail, Distortion</td>
-               <td>ParticleSystemRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>2</td>
-               <td>SwingTrail</td>
-               <td>ParticleSystemRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>3</td>
-               <td>GunMesh</td>
-               <td>MeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>4</td>
-               <td>SwingTrail, Distortion</td>
-               <td>ParticleSystemRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>5</td>
-               <td>SwingTrail</td>
-               <td>ParticleSystemRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>6</td>
-               <td>CommandoMesh</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-       </tbody>
-   </table>
-</details>
-<details>
-    <summary>Acrid (CrocoBody)</summary>
-    <table>
-       <thead>
-           <tr>
-               <th>Renderer index</th>
-               <th>Renderer object name</th>
-               <th>Renderer type</th>
-               <th>Exists in display model</th>
-           </tr>
-       </thead>
-       <tbody
-           <tr>
-               <td>0</td>
-               <td>Goo</td>
-               <td>MeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>1</td>
-               <td>Goo</td>
-               <td>ParticleSystemRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>2</td>
-               <td>CrocoMesh</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>3</td>
-               <td>CrocoSpineMesh</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-       </tbody>
-   </table>
-</details>
-<details>
-    <summary>Engineer (EngiBody)</summary>
-    <table>
-       <thead>
-           <tr>
-               <th>Renderer index</th>
-               <th>Renderer object name</th>
-               <th>Renderer type</th>
-               <th>Exists in display model</th>
-           </tr>
-       </thead>
-       <tbody
-           <tr>
-               <td>0</td>
-               <td>Distortion</td>
-               <td>ParticleSystemRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>1</td>
-               <td>Jet</td>
-               <td>ParticleSystemRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>2</td>
-               <td>Distortion</td>
-               <td>ParticleSystemRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>3</td>
-               <td>Jet</td>
-               <td>ParticleSystemRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>4</td>
-               <td>EngiMesh</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>5</td>
-               <td>SprintDust</td>
-               <td>ParticleSystemRenderer</td>
-               <td>No</td>
-           </tr>
-       </tbody>
-   </table>
-</details>
-<details>
-    <summary>Heretic (HereticBody)</summary>
-    <table>
-       <thead>
-           <tr>
-               <th>Renderer index</th>
-               <th>Renderer object name</th>
-               <th>Renderer type</th>
-               <th>Exists in display model</th>
-           </tr>
-       </thead>
-       <tbody
-           <tr>
-               <td>0</td>
-               <td>Mesh_HereticBandArms</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>1</td>
-               <td>Mesh_HereticBandTorso</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>2</td>
-               <td>Mesh_HereticBodyFeathers</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>3</td>
-               <td>Mesh_HereticBodyNew</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>4</td>
-               <td>Mesh_HereticCape</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>5</td>
-               <td>Mesh_HereticClothes</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>6</td>
-               <td>Mesh_HereticEyes</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>7</td>
-               <td>Mesh_HereticFeathersLarge</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>8</td>
-               <td>Mesh_HereticFeathersSmall</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>9</td>
-               <td>Mesh_HereticSash</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>10</td>
-               <td>Mesh_HereticTabard</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>No</td>
-           </tr>
-       </tbody>
-   </table>
-</details>
-<details>
-    <summary>Huntress (HuntressBody)</summary>
-    <table>
-       <thead>
-           <tr>
-               <th>Renderer index</th>
-               <th>Renderer object name</th>
-               <th>Renderer type</th>
-               <th>Exists in display model</th>
-           </tr>
-       </thead>
-       <tbody
-           <tr>
-               <td>0</td>
-               <td>BowString</td>
-               <td>LineRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>1</td>
-               <td>BowMesh</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>2</td>
-               <td>Quad 1</td>
-               <td>MeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>3</td>
-               <td>Quad 2</td>
-               <td>MeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>4</td>
-               <td>Flash</td>
-               <td>ParticleSystemRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>5</td>
-               <td>Quad Cluster 1</td>
-               <td>MeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>6</td>
-               <td>Quad Cluster 2</td>
-               <td>MeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>7</td>
-               <td>Quad Cluster 3</td>
-               <td>MeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>8</td>
-               <td>Quad Cluster 4</td>
-               <td>MeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>9</td>
-               <td>Quad Cluster 5</td>
-               <td>MeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>10</td>
-               <td>HuntressMesh</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>11</td>
-               <td>HuntressScarfMesh</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-       </tbody>
-   </table>
-</details>
-<details>
-    <summary>Loader (LoaderBody)</summary>
-    <table>
-       <thead>
-           <tr>
-               <th>Renderer index</th>
-               <th>Renderer object name</th>
-               <th>Renderer type</th>
-               <th>Exists in display model</th>
-           </tr>
-       </thead>
-       <tbody
-           <tr>
-               <td>0</td>
-               <td>LoaderMechMesh</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>1</td>
-               <td>PilotFemaleFoldedOverJumpsuit</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>2</td>
-               <td>PilotFemaleMesh</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-       </tbody>
-   </table>
-</details>
-<details>
-    <summary>Artificer (MageBody)</summary>
-    <table>
-       <thead>
-           <tr>
-               <th>Renderer index</th>
-               <th>Renderer object name</th>
-               <th>Renderer type</th>
-               <th>Exists in display model</th>
-           </tr>
-       </thead>
-       <tbody
-           <tr>
-               <td>0</td>
-               <td>Jets, Right</td>
-               <td>MeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>1</td>
-               <td>Jets, Left</td>
-               <td>MeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>2</td>
-               <td>Fire</td>
-               <td>ParticleSystemRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>3</td>
-               <td>JetsL</td>
-               <td>MeshRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>4</td>
-               <td>JetsR</td>
-               <td>MeshRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>5</td>
-               <td>FireRing</td>
-               <td>ParticleSystemRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>6</td>
-               <td>MageCapeMesh</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>7</td>
-               <td>MageMesh</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-       </tbody>
-   </table>
-</details>
-<details>
-    <summary>Mercenary (MercBody)</summary>
-    <table>
-       <thead>
-           <tr>
-               <th>Renderer index</th>
-               <th>Renderer object name</th>
-               <th>Renderer type</th>
-               <th>Exists in display model</th>
-           </tr>
-       </thead>
-       <tbody
-           <tr>
-               <td>0</td>
-               <td>ContractingEnergy</td>
-               <td>ParticleSystemRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>1</td>
-               <td>FireEmission</td>
-               <td>ParticleSystemRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>2</td>
-               <td>BrightRing</td>
-               <td>ParticleSystemRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>3</td>
-               <td>MercMesh</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>4</td>
-               <td>MercSwordMesh</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-       </tbody>
-   </table>
-</details>
-<details>
-    <summary>MUL-T (ToolbotBody)</summary>
-    <table>
-       <thead>
-           <tr>
-               <th>Renderer index</th>
-               <th>Renderer object name</th>
-               <th>Renderer type</th>
-               <th>Exists in display model</th>
-           </tr>
-       </thead>
-       <tbody
-           <tr>
-               <td>0</td>
-               <td>GenericFootstepDust</td>
-               <td>ParticleSystemRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>1</td>
-               <td>SparkEmitter</td>
-               <td>ParticleSystemRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>2</td>
-               <td>GenericFootstepDust</td>
-               <td>ParticleSystemRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>3</td>
-               <td>SparkEmitter</td>
-               <td>ParticleSystemRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>4</td>
-               <td>RebarMesh</td>
-               <td>MeshRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>5</td>
-               <td>ToolbotMesh</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-       </tbody>
-   </table>
-</details>
-<details>
-    <summary>REX (TreebotBody)</summary>
-    <table>
-       <thead>
-           <tr>
-               <th>Renderer index</th>
-               <th>Renderer object name</th>
-               <th>Renderer type</th>
-               <th>Exists in display model</th>
-           </tr>
-       </thead>
-       <tbody
-           <tr>
-               <td>0</td>
-               <td>TreebotBotMesh</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>1</td>
-               <td>TreebotFlowerMesh</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>2</td>
-               <td>TreebotLeafletMesh</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>3</td>
-               <td>TreebotRootMesh</td>
-               <td>SkinnedMeshRenderer</td>
-               <td>Yes</td>
-           </tr>
-           <tr>
-               <td>4</td>
-               <td>Debris</td>
-               <td>ParticleSystemRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>5</td>
-               <td>Dust</td>
-               <td>ParticleSystemRenderer</td>
-               <td>No</td>
-           </tr>
-           <tr>
-               <td>6</td>
-               <td>Roots</td>
-               <td>ParticleSystemRenderer</td>
-               <td>No</td>
-           </tr>
-       </tbody>
-   </table>
-</details>
+In the example code, there is an array of renderers. The render indices for vanilla survivors can be seen [here](https://github.com/RuneFox237/RoR2SotVBlenderScripts/blob/main/RoR2_SotV%20Blender%20Scripts/SotVSurvivorRenderIndexes.txt)
 
-<details>
-    <summary>EngiTurret (both variants)</summary>
-    <table>
-       <thead>
-           <tr>
-               <th>Renderer index</th>
-               <th>Renderer object name</th>
-               <th>Renderer type</th>
-           </tr>
-       </thead>
-       <tbody
-           <tr>
-               <td>0</td>
-               <td>EngiTurretMesh</td>
-               <td>SkinnedMeshRenderer</td>
-           </tr>
-       </tbody>
-   </table>
-</details>
-<details>
-    <summary>Bandit Pre-aniversary (BanditBody)</summary>
-    <table>
-       <thead>
-           <tr>
-               <th>Renderer index</th>
-               <th>Renderer object name</th>
-               <th>Renderer type</th>
-           </tr>
-       </thead>
-       <tbody
-           <tr>
-               <td>0</td>
-               <td>BanditPistolMeshHip</td>
-               <td>MeshRenderer</td>
-           </tr>
-           <tr>
-               <td>1</td>
-               <td>BanditShotgunMesh</td>
-               <td>MeshRenderer</td>
-           </tr>
-           <tr>
-               <td>2</td>
-               <td>BanditPistolMeshHand</td>
-               <td>MeshRenderer</td>
-           </tr>
-           <tr>
-               <td>3</td>
-               <td>BanditCoatMesh</td>
-               <td>SkinnedMeshRenderer</td>
-           </tr>
-           <tr>
-               <td>4</td>
-               <td>BanditMesh</td>
-               <td>SkinnedMeshRenderer</td>
-           </tr>
-       </tbody>
-   </table>
-</details>
-</details>
 
 # Example code
 
@@ -971,4 +361,14 @@ namespace SkinTest
 ![](https://cdn.discordapp.com/attachments/706089456855154778/742381034691231775/EndResult.jpg)
 
 You can check out how it looks in motion: https://youtu.be/N5WPOxIErI0
+</details>
+
+<details>
+ <summary>Testing your mod</summary>
+
+## Testing your mod
+
+Once you have a dll of your mod, you can drop it into your bepinex plugins folder and launch your modded RoR2. If everything is working, you should be able to select your skin in the character select screen.
+
+TODO: Create a list of Common issues and solutions that appear when building skins.
 </details>
