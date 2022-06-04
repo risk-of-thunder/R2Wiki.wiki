@@ -364,12 +364,10 @@ namespace SkinTest
 You can check out how it looks in motion: https://youtu.be/N5WPOxIErI0
 </details>
 
-<details>
- <summary>Testing your mod</summary>
-
-
 ***
 
+<details>
+ <summary>Testing your mod</summary>
 
 ## Testing your mod
 
