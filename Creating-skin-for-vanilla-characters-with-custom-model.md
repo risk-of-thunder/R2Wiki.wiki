@@ -156,7 +156,7 @@ You'll need to fill out most of the fields of the ModInfo in order to build your
 For all text fields, DO NOT start your text with a numerical number 0-9 i.e. (text numbers like one are fine though) or special characters(!, @, $, etc.) unless otherwise stated as this will cause errors in the build process. 
 
 <details>
-<summary>Parts of the SkinDefinition</summary>
+<summary>Parts of the Skin Mod Info</summary>
 
 ![]()
 
