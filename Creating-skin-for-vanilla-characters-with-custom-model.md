@@ -89,6 +89,7 @@ This will import the skin builder package. There will likely be a popup asking i
 
 ### Importing your assets
 You can import your mesh and textures now by dragging and dropping them into the unity project's assets folder. If you're model file is an fbx, select it in the unity Explorer and uncheck the "Convert Units" check box and then scroll down and hit Apply. This should keep the model's scale the same.
+
 ![image](https://user-images.githubusercontent.com/8129796/171987507-fca260d1-4848-4292-8b61-f3dd05555eb9.png)
 
 ### Creating the Materials
