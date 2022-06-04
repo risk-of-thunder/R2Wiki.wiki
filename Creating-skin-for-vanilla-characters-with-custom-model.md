@@ -186,10 +186,10 @@ _**Build Button**_: Hit this when you want to build your mod. A progress bar pop
 <details>
  <summary>Manual Programming route</summary>
 
-## Note: This is copied from an older version of the skin creation wiki verbatim and may not work correctly. Proceed with caution
+## Note: This is copied from an older version of the skin creation wiki pretty much verbatim and may not work correctly. Proceed with caution
 
 ## Unity
-First of all, you need to use the [`2018.4.16f` version of Unity](https://download.unity3d.com/download_unity/e6e9ca02b32a/Windows64EditorInstaller/UnitySetup64-2018.4.16f1.exe), otherwise, the game will not be able to load your Assetundle.
+First of all, you need to use the `2019.4.26f` version of Unity, otherwise, the game will not be able to load your Assetundle.
 
 Create a new Unity project, drag the Blender file into assets. Open the imported asset, select mesh, and press ctrl+d it will duplicate mesh into its asset, so you can build AssetBundle without excessive things from the Blender file. You can do the same thing with the material, or create new in Unity.
 Should be looking something like this
@@ -365,6 +365,10 @@ You can check out how it looks in motion: https://youtu.be/N5WPOxIErI0
 
 <details>
  <summary>Testing your mod</summary>
+
+
+***
+
 
 ## Testing your mod
 
