@@ -1,3 +1,5 @@
+# IL Hooking
+
 ## What is CIL?
 In short, [CIL](https://en.wikipedia.org/wiki/Common_Intermediate_Language) is a stack based language that can manipulate arbitrary high level objects within a low level, stack based environment. CIL is a powerful tool which can provide access to restricted/protected areas of code, such as local variables within methods, private fields, private subtypes/objects, or allow the interception of readonly values. IL Hooks will allow you to manipulate method logic in ways that are not possible with On.Event hooks.
 
