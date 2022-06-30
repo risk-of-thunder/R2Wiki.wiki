@@ -1,4 +1,4 @@
-# Beginner's Guide
+# Getting Started
 
 ## Foreword
 **If you do not like to read then skip to downloading the mod manager, you can always refer back to this if you're stuck**
