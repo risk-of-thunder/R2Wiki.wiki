@@ -1,3 +1,5 @@
+# Character
+
 Here is a link to rob's character template. This is the recommended method of adding a custom survivor as it is the most up to date and involves the least amount of jank.
 https://github.com/ArcPh1r3/HenryTutorial
 
