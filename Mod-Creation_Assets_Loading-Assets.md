@@ -1,4 +1,6 @@
-# Overview
+# Loading Assets
+
+## Overview
 
 This guide covers a method for loading different resources (Such as Soundbanks, Assetbundles, and Language files) without the need to Embed your resources.
 
