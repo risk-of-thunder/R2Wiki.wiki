@@ -1,29 +1,28 @@
-# Scene, GameObject, and Component
+# Unity and MonoBehaviour
+
+## Scene, GameObject, and Component
 Every Unity game is running a scene that is composed of GameObject's which have a collection of components attached to them.
 Components are the main source of game logic.
 A MonoBehaviour is the main class you want to derive from to create your own GameObject component.
 
-# MonoBehaviour Messages
+## MonoBehaviour Messages
 Every instance of MonoBehaviour has some special functions that are called by the engine at specific events.
 Here is the game loop: https://docs.unity3d.com/uploads/Main/monobehaviour_flowchart.svg
 
 All MonoBehaviour callbacks are described in unity documentation: [Check under "Messages" header](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html)
 But down below we'll talk about some of them.
-# Constructing a MonoBehaviour
+## Constructing a MonoBehaviour
 
-## Constructor
+### Constructor
 Generally, you shouldn't use constructors in classes derived from MonoBehaviour.
 https://ilkinulas.github.io/development/unity/2016/05/30/monobehaviour-constructor.html
 
 
-## Awake
+### Awake
 Awake on your main plugin class occurs prior to all catalog init, so it should be used for any hooks or catalog events.
-more stuff todo
 
-## Start
-Start occurs after all catalog init, so is best for making edits to prefabs after they are loaded into the game.
-
-todo
+### Awake
+Happens after all plugin mods are loaded in the appdomain and their metadata available  through the BepInEx Chainloader
 
 ## Update
 The update is called every frame if the MonoBehaviour is enabled.
