@@ -1,3 +1,5 @@
+# Mod Compatibility: Soft Dependency
+
 # Implementation
 Follow this guide step-by-step.
 
