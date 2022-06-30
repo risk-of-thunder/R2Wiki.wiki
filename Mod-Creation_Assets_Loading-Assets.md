@@ -17,7 +17,7 @@ The structure of your Plugin folder is one of the most important things to load 
 ###### example folder structure of Starstorm2 nightly, all the assetbundles are in the assetbundles folder, all the language files are in languages, and the soundbank is in soundbanks.
 
 The easiest and safest way of getting the location of your DLL is thru your main plugin, via the Info property. To easily get access to the Info property, you can create a static field in your MainPlugin of type PluginInfo, and set it on Awake.
-
+```cs
 	public class MainClass : BaseUnityPlugin
 	{
 		public static PluginInfo PInfo {get; private set;}
@@ -26,10 +26,10 @@ The easiest and safest way of getting the location of your DLL is thru your main
 			PInfo = Info;
 		}
 	}
-
+```
 ### Loading AssetBundles
 For loading the AssetBundle for your mod, you can use the following class as an example.
-
+```cs
 	using UnityEngine;
 	using System.IO;
 	
@@ -60,11 +60,12 @@ For loading the AssetBundle for your mod, you can use the following class as an 
 			mainBundle = AssetBundle.LoadFromFile(AssetBundlePath);
 		}
 	}
+```
 You can also load multiple assetBundles for your mod, but the loading of multiple bundles is outside of the scope of this guide.
 ### Loading SoundBanks
 #### Loading SoundBanks with Wwise's Systems
 Loading the SoundBanks with Wwise's systems may prove a bit difficult, this is the only known method so far. it requires that your SoundBank ends with the .PCK extension.
-	
+```cs
 	using System.IO;
 	
 	public static class SoundBank
@@ -88,9 +89,10 @@ Loading the SoundBanks with Wwise's systems may prove a bit difficult, this is t
 			AKSoundEngine.LoadBank(soundBankName, -1, out var bank);
 		}
 	}
+```
 #### Loading Soundbanks with R2API's SoundAPI
 Loading a soundBank with SoundAPI is as simple as reading all the bytes from the bank, and adding them directly with SoundAPI's methods. This method is recommended if your bank ends with the .bnk extension.
-
+```cs
 	using System.IO;
 	
 	public static class SoundBank
@@ -116,6 +118,7 @@ Loading a soundBank with SoundAPI is as simple as reading all the bytes from the
 			SoundAPI.SoundBanks.Add(File.ReadAllBytes(SoundBankPath));
 		}
 	}
+```
 ### Loading Language Files
 Loading LanguageFiles requires a special setup of the Languages folder, an example "Language Folder Tree" can be seen here.
 ![](https://cdn.discordapp.com/attachments/575431803523956746/946545906658975744/LangTreeExample.png)
@@ -124,7 +127,7 @@ Loading LanguageFiles requires a special setup of the Languages folder, an examp
 Loading your language files with a delegate within the game allows them to be loaded directly to ROR2's language systems, which means you're avoiding depending on LanguageAPI for loading tokens.
 Keep in mind this has to be before the Language system is initialized.
 
-
+```cs
 	using RoR2;
 	using System.Collections.Generic;
 
@@ -149,7 +152,7 @@ Keep in mind this has to be before the Language system is initialized.
 			list.Add(RootLanguageFolderPath);
 		}
 	}
-
+```
 #### Loading LanguageFiles with R2API's LanguageAPI
 Enabling the LanguageAPI submodule will cause LanguageAPI to automatically load any file with extension .language, and try to add it to LanguageAPI's language dictionary. So you can simply have a file formatted in .json with the extension .language, and LanguageAPI will automatically load it. Here is an example:
 
@@ -169,7 +172,7 @@ Enabling the LanguageAPI submodule will cause LanguageAPI to automatically load 
 ```
 
 If you want to load language files manually instead, you can do something like this:
-
+```cs
 	//The code below assumes you only have 1 language file, and said file is in the same directory as your DLL.
 	using R2API;
 	public static class Languages
@@ -181,5 +184,5 @@ If you want to load language files manually instead, you can do something like t
 			LanguageAPI.AddPath(Path.GetDirectoryName(MainClass.PInfo.Location), languageFileName);
 		}
 	}
-
+```
 Either way, when deploying your mod, the language files should be placed in the same folder as your mod's .dll with the correct folder structure or your mod won't be able to access them.
