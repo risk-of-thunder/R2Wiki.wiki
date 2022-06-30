@@ -1,3 +1,5 @@
+# Scene Names
+
 All scene names and their respective in-game English titles (from `SceneCatalog`). Grouped by stage type, in no particular order.
 
 ### Main Stages (`Stage`)
