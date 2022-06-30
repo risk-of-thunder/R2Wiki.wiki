@@ -1,3 +1,5 @@
+# Localization
+
 No code is required for custom tokens, you can use R2API as a dependency of your mod for this.
 
 Download the following template :
