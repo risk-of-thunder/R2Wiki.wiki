@@ -1,4 +1,4 @@
-# Custom Item Creation
+# Items
 ***A detailed tutorial on how to make custom items for Risk of Rain 2.***
 
 ## Table of Contents
