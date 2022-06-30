@@ -1,7 +1,4 @@
-
-
-
-# Creating Custom Artifacts
+# Artifacts
 Artifacts ingame can be useful for giving your RoR2 run a bit of a twist, this guide walks you through creating an Artifact for your mod.
 
 While there are certainly a number of ways to create Artifacts, this guide uses KomradeSpectre's [ItemModCreationBoilerplate](https://github.com/KomradeSpectre/ItemModCreationBoilerplate) as a base for creating the Artifact. more methods for creating custom Artifacts may come in the future...
