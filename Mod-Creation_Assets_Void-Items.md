@@ -1,4 +1,4 @@
-# How to Setup Void Item Transformations
+# Void Items
 
 First things first, this wiki is expecting you to already know how to make your own custom items in the game. If you do not, go check out the other tutorials on the wiki as well as KomradeSpectre's video tutorial.
 
