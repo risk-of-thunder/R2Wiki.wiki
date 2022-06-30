@@ -1,3 +1,5 @@
+# R2API.NetworkingAPI
+
 ## Step 1: Add Submodule Dependency
 Add an `R2APISubmoduleDependency` attribute to your `BaseUnityPlugin`. Add `nameof(NetworkingAPI)` as a parameter.
 ```c#
