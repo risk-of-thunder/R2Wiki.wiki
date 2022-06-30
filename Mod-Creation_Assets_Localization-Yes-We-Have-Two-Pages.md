@@ -1,3 +1,5 @@
+# Localization Yes We Have Two Pages
+
 # Work In Progress!!!
 A beginner may start off by using hard-coded strings for text: `item.name = "My First Item"`.
 Later on, it may feel necessary to instead use variables to store all the item names in a class file:
