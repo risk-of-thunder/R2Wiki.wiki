@@ -1,4 +1,6 @@
-# Foreword
+# Beginner's Guide
+
+## Foreword
 **If you do not like to read then skip to downloading the mod manager, you can always refer back to this if you're stuck**
 
 Reading mod descriptions and doing research on issues is recommended if you want a pleasant modding experience. If you think you can skip doing these to save time now, you may end up spending time troubleshooting all because you missed something simple like single player only, not compatible with X, etc. 
