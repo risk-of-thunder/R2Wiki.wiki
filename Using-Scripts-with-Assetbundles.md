@@ -1,9 +1,13 @@
+# Using Scripts with Assetbundles
+
+## TODO FIXME : JUST REWRITE THAT WHOLE THING: USE THUNDERKIT AND EITHER USE THE ASMDEF WORKFLOW AND USE THE UNITY EDITOR COMPILER / OR SHOW HOW TO IMPORT YOUR C# PROJECT DLL ASSEMBLY IN YOUR UNITY EDITOR PROJECT DRAG AND DROP AND REFER THE SCRIPTS FROM THAT ASSEMBLY DIRECTLY
+
 _(WIP)_
 
 Tutorial on how to use custom scripts in AssetBundles.
 
 ## Before you start
-* ### [Baby's First Mod](https://github.com/risk-of-thunder/R2Wiki/wiki/First-Mod)
+* ### [First Mod](https://github.com/risk-of-thunder/R2Wiki/wiki/First-Mod)
 
 Read up on how to create a BepInEx plugin as we will be utilizing one.
 
