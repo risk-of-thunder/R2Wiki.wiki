@@ -1,3 +1,5 @@
+# Playing - FAQ
+
 ## Foreword
 Hi there, and welcome to the faq page. Thank you for taking your time reading this. In here you will hopefully find answers to your questions. If you're still looking for an answer or further details on a specific question, please do not be afraid to ask in the [modding discord server]( https://discord.gg/5MbXZvd) in the channel #tech-support-read-faq.
 
