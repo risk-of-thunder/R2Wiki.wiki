@@ -1,6 +1,6 @@
-This tutorial has been out of date for months now, so I have decided to clean it up a little.
+# Skills
 
-This walk-through assumes you know how to make a mod and implement it using BepInEx, if not go to [First Mod](https://github.com/risk-of-thunder/R2Wiki/wiki/First-Mod)
+This walk-through assumes you know how to make a mod and implement it using BepInEx, if not go to [First Mod](https://risk-of-thunder.github.io/R2Wiki/First-Mod/)
 
 We will be creating a custom skill for the Commando, with as little fuss as possible
 ### Step 1: Creating Our SkillDef
