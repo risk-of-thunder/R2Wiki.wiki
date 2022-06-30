@@ -12,7 +12,6 @@ Already made dump here :
 [prefabs.7z](https://github.com/risk-of-thunder/R2Wiki/files/8508041/prefabs.zip)
 ITS ACTUALLY A 7z FILE !!! change extension from .zip to .7z and use 7zip or winrar for opening
 
-## An easier and less complicated way of reading the values of prefabs is by extracting the game into a unity project, there are two guides for doing this.
+## A more natural approach of reading the values of prefabs is by using Thunderkit with its Addressable Browser
 
-* [Asset Extraction using AssetRipper](https://github.com/risk-of-thunder/R2Wiki/wiki/Asset-Extraction-using-Thunderkit-&-AssetRipper)
-* [Asset Extraction](https://github.com/risk-of-thunder/R2Wiki/wiki/Asset-Extraction)
+TODO FIXME: LINK
