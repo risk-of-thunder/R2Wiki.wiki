@@ -1,4 +1,4 @@
-# Custom Music with WWise
+# Sounds
 
 - Setup WWise with that [tutorial](https://github.com/risk-of-thunder/R2Wiki/wiki/Wwise---Custom-Sounds)
 
