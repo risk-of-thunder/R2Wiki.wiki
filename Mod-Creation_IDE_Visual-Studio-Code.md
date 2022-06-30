@@ -1,4 +1,4 @@
-# Using Visual Studio Code
+# Visual Studio Code
 
 Caution: You may be more comfortable using VSCode, but most modders use Visual Studio Community for writing mods, and Visual Studio supports more .NET configurations than VSCode currently does. It's still possible to use VSCode, but requires some setup.
 
