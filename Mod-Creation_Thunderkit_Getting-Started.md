@@ -1,4 +1,4 @@
-# ThunderKit Crashcourse
+# Getting Started
 ThunderKit is a Unity Extension developed by Passive Picasso (AKA: Twiner) that provides an expansive and expandable environment for mod development. It can be used for developing multiple mods in a single project, ease of testing by streamlining the building and testing processes with automation.
 
 ## Why ThunderKit?
