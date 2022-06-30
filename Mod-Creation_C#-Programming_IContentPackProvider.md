@@ -1,4 +1,4 @@
-# Overview
+# IContentPackProvider
 
 This guide provides how to Create, Load and Manage content via RoR2's ContentPackProvider system.
 
