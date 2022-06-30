@@ -1,3 +1,5 @@
+# Merging Materials
+
 This guide you help you fellow dev get your model nicely textured in-game with no issues. 
 
 # Requirements
