@@ -1,4 +1,4 @@
-# Your First ThunderKit project
+# ThunderKit: Your First Project
 So, you want to begin a ThunderKit project but dont know what to do or where to start with? no problems, this guide will look into setting up your basic ThunderKit project. However, this guide will not cover the concepts of your mod's Manifest, Pipeline building, and so on
 
 (This guide uses TK 5.2.2 and RoR2ImporterExtensions 1.0.0)
