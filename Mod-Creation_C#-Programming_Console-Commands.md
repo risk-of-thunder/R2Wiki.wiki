@@ -1,3 +1,5 @@
+# Console Commands
+
 ## Getting started
 
 The console is a hidden in-game window in which you can view game logs and you can type developer commands. In this tutorial we will learn how to write our own commands.
