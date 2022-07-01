@@ -1,3 +1,5 @@
+# Post Build Events
+
 Say you want to automate the process of moving your mod to your plugin folder, or maybe run custom commands after. Maybe some files need to be moved before hand. To do this, visual studio has things called "Pre-Build Events" and "Post-Build Events". You can find these under your project properties _(You find these under "Project" at the top, followed by "Properties" all the way at the bottom `alt, P, P`)_
 Under Build Events, you will see two text fields: Pre-build and Post-Build.
 
