@@ -1,9 +1,5 @@
 # Tips and Tricks
 
-### MonoBehaviour process flow:
-
-https://docs.unity3d.com/uploads/Main/monobehaviour_flowchart.svg
-
 ### Existing Methods
 RoR2.Util has a lot of existing helping methods such as CheckRoll, ApplySpread, QuaternionSafeLookRotation, and PlaySound. Consider taking a look there before making any existing methods.
 
