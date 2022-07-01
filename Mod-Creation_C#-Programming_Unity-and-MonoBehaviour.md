@@ -54,11 +54,7 @@ Avoid, same as Invoke.
 
 Starts an asynchronous process similar to a thread. Use this to repeat a function a specific number of times or Lerp a value without slowdown.
 
-
-
 interesting article about coroutine vs threading: https://gamedev.stackexchange.com/questions/143454/unity-coroutine-vs-threads
-
-helful diagram: https://docs.unity3d.com/uploads/Main/monobehaviour_flowchart.svg
 
 ## AddComponent
 
