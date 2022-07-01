@@ -1,3 +1,5 @@
+# Common Components, Events and Methods
+
 ## RoR2
 The RoR2 Namespace contains all game specific objects & references. For the most part, everything you might need to refer too, modify, or call is either here, or within the EntityStates namespace. EntityStates contains all the class definitions for any game object. Survivors, chests, AI/Monsters, and their respective behaviours is all defined within EntityStates.
 
