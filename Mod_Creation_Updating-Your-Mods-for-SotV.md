@@ -1,6 +1,5 @@
+# Updating Your Mods for SotV
 This page is a repository of information detailing information that is useful for developers updating mods.
-
-# Updating from Anniversary to Survivors of the Void
 *(Source: ROR2 Modding Discord, #development, "Modders Need to know" thread)*
 ## Other
 * Survivors need to have `SurvivorDef.cachedName` set before contentpack loading starts for eclipse tracking to work properly
