@@ -49,10 +49,7 @@ After importing it should appear in the hierarchy as seen below.
 ![p2](https://i.imgur.com/izyvCeO.png)
 
 ## Playing your audioclips from script:
-* For this tutorial, im going to import my soundbank.bnk as an embedded resource in my mods .dll to make it easier. To do that simply copy your bnk from your soundbank output folder and paste it in your visual studio project. Now when you build your project your sounds will be embedded in your plugins dll.
-![p3](https://i.imgur.com/NN1MB1W.png)
-* Now you can register your SoundBank using the code below in your Init methods, such as Awake()
-![p4](https://i.imgur.com/aVaGaw1.png)
+[Check how to import a soundbank here](https://risk-of-thunder.github.io/R2Wiki/Mod-Creation/Assets/Loading-Assets/#loading-soundbanks)
 * Now to finally get a sound to play, just call
 AkSoundEngine.PostEvent( <Event Id>, <GameObject Source>);
 * To get your sounds event id, just locate the text file with the same name as your generated soundbank.bnk in your wwise projects output folder.
