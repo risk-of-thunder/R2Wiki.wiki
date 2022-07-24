@@ -20,14 +20,14 @@ The structure of your Plugin folder is one of the most important things to load 
 
 The easiest and safest way of getting the location of your DLL is thru your main plugin, via the Info property. To easily get access to the Info property, you can create a static field in your MainPlugin of type PluginInfo, and set it on Awake.
 ```csharp
-	public class MainClass : BaseUnityPlugin
+public class MainClass : BaseUnityPlugin
+{
+	public static PluginInfo PInfo {get; private set;}
+	public void Awake()
 	{
-		public static PluginInfo PInfo {get; private set;}
-		public void Awake()
-		{
-			PInfo = Info;
-		}
+		PInfo = Info;
 	}
+}
 ```
 ### Loading AssetBundles
 For loading the AssetBundle for your mod, you can use the following class as an example.
@@ -154,16 +154,16 @@ R2API automatically load any file with extension .language if it detects one in 
 
 If you want to load language files manually instead, you can do something like this:
 ```csharp
-	//The code below assumes you only have 1 language file, and said file is in the same directory as your DLL.
-	using R2API;
-	public static class Languages
+//The code below assumes you only have 1 language file, and said file is in the same directory as your DLL.
+using R2API;
+public static class Languages
+{
+	public const string LanguageFileName = "LITLanguage.language";
+	
+	public static void Init()
 	{
-		public const string LanguageFileName = "LITLanguage.language";
-		
-		public static void Init()
-		{
-			LanguageAPI.AddPath(Path.GetDirectoryName(MainClass.PInfo.Location), languageFileName);
-		}
+		LanguageAPI.AddPath(Path.GetDirectoryName(MainClass.PInfo.Location), languageFileName);
 	}
+}
 ```
 Either way, when deploying your mod, the language files should be placed in the same folder as your mod's .dll with the correct folder structure or your mod won't be able to access them.
