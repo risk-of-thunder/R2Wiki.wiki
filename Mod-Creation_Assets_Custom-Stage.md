@@ -4,7 +4,7 @@
 -   Create a new project with the 3D template
 -   Add these lines in your `MyUnityProject/Packages/manifest.json` file
     -   ```json
-        "com.passivepicasso.thunderkit": "https://github.com/PassivePicasso/ThunderKit.git",
+        "com.passivepicasso.thunderkit": "https://github.com/PassivePicasso/ThunderKit.git#1aeb51e18e41f65801f49f7ed290de5f54a90ebb",
         "riskofthunder-ror2importextensions": "https://github.com/risk-of-thunder/RoR2ImportExtensions.git",
         ```
 -   In the `ThunderKit Settings`:
