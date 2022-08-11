@@ -5,7 +5,7 @@
 -   Add these lines in your `MyUnityProject/Packages/manifest.json` file
     -   ```json
         "com.passivepicasso.thunderkit": "https://github.com/PassivePicasso/ThunderKit.git",
-        "riskofthunder-ror2importextensions": "https://github.com/PassivePicasso/RoR2ImportExtensions.git",
+        "riskofthunder-ror2importextensions": "https://github.com/risk-of-thunder/RoR2ImportExtensions.git",
         ```
 -   In the `ThunderKit Settings`:
     -   `Import Configuration`:
