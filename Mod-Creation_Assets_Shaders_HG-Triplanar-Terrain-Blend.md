@@ -42,6 +42,15 @@ Bias controls how "dominating" each channel is. All the channels share the same 
 
 ---
 
+### Vertex Colors
+
+Each channel in the TTB material can be controlled if you have "Use Vertex Colors Instead" checked. This is so that each channel refers to the vertex colors on your mesh as a reference of where each of the textures should (approximately) go. You can paint a mesh's vertex colors in a 3D program such as Blender.
+
+![](https://cdn.discordapp.com/attachments/492876113454956554/1014354792233050142/unknown.png)
+
+---
+
+
 
 Still finishing this page sorry! :)
 -Jace
