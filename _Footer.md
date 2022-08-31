@@ -1,1 +1,1 @@
-I (Jace) don't completely understand everything with this shader yet, but I will keep this page updated as I go.
+footer
