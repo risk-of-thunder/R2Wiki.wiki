@@ -34,6 +34,15 @@ The Specular Strength controls how reflective that channel's texture is while th
 
 ![](https://cdn.discordapp.com/attachments/492876113454956554/1014345930318819429/unknown.png)
 
+---
+
+### Bias
+
+Bias controls how "dominating" each channel is. All the channels share the same mesh so a value needs to be given to each channel to tell them how much they can step on each other. The higher the bias, the more space that channel will take up. However, a difference in bias can be so big that a channel's texture may never be present, be careful!
+
+---
+
+
 Still finishing this page sorry! :)
 -Jace
 
