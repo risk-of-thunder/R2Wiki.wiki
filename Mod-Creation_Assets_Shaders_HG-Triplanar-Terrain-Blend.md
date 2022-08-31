@@ -75,5 +75,3 @@ Think of the Splatmap as extra "paint" you want to splatter all over the surface
 
 ---
 
-
-I (Jace) don't completely understand everything with this shader yet, but I will keep this page updated as I go.
