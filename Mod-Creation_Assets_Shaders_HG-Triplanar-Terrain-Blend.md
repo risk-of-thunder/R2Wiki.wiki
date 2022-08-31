@@ -34,5 +34,6 @@ The Specular Strength controls how reflective that channel's texture is while th
 
 ![](https://cdn.discordapp.com/attachments/492876113454956554/1014345930318819429/unknown.png)
 
-
+Still finishing this page sorry! :)
+-Jace
 
