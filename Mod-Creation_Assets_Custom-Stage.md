@@ -2,10 +2,6 @@
 
 This guide will cover the details of stage making and good practices to keep yourself organized. This guide will be assuming you already have a solid way to load a stage; if not, click [here](#nuketown) to learn how to download IDeath's Nuketown project to get a good reference on how everything works.
 
-- TLDR: You need a ``SceneDef`` and the actual Unity Scene to load into the game. Under ``Base Scene Name Override``, insert the internal name of the Unity Scene so the scene gets associated with the ``SceneDef``.
-
-![](https://cdn.discordapp.com/attachments/829943783412072479/1017160370881826878/unknown.png)
-
 ## Warning
 
 Let it be known that it is **heavily** suggested to use Thunderkit to build your stages. Making a stage requires heavy amounts of visual feedback and not using it will cripple your workflow. If you aren't familiar with Thunderkit, refer to [this page](https://github.com/risk-of-thunder/R2Wiki/wiki/Mod-Creation_Thunderkit_Creating-Mods-with-Thunderkit). If you need more help, go to the Risk of Rain 2 Modding or Thunderkit Discord servers.
@@ -19,7 +15,7 @@ Will the stage be a normal stage in a run like Titanic Plains or will it be a ti
 Your stage needs a list of established rules to follow by to streamline the stage's intended experience. Luckily, these rules can be declared (mostly) in the Scene's Hierarchy and ``SceneDef``.
 
 ### SceneDef
-In the stage's SceneDef, you can declare things like the tokens, required expansions, logbook entry fields, and music (though you may have to fill the ``MusicTrackDef`` fields at runtime if you want to reuse vanilla RoR2 music). This is very similar to how the ``ItemDef`` scriptable object is populated. One of the most important fields though is the ``Scene Type`` field. Each option for the dropdown goes as follows:
+In the stage's ``SceneDef``, you can declare things like the tokens, required expansions, logbook entry fields, and music (though you may have to fill the ``MusicTrackDef`` fields at runtime if you want to reuse vanilla RoR2 music). This is very similar to how the ``ItemDef`` scriptable object is populated. One of the most important fields though is the ``Scene Type`` field. Each option for the dropdown goes as follows:
 
 - ``Menu`` is something like the main menu or logbook.
 - ``Stage`` is a normal stage in a run like Titanic Plains or Sky Meadow
@@ -27,6 +23,10 @@ In the stage's SceneDef, you can declare things like the tokens, required expans
 - ``Cutscene`` is a cutscene. Nothing more nothing less.
 
 ![](https://cdn.discordapp.com/attachments/829943783412072479/1017167147534913596/unknown.png)
+
+Another important field is ``Base Scene Name Override``. Insert the internal name of the Unity Scene so the scene gets associated with the ``SceneDef``.
+
+![](https://cdn.discordapp.com/attachments/829943783412072479/1017160370881826878/unknown.png)
 
 ### Scene Hierarchy
 There are four main parts in the Scene Hierarchy that makes the stage work properly: the SceneInfo, Director (only if it has enemies spawning in it), GameManager, and World. 
