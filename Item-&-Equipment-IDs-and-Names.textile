@@ -1,7 +1,3 @@
-y'all lazy assholes
-
-
-
 AlienHead  (Alien Head)
 ArmorPlate  (Repulsion Armor Plate)
 ArmorReductionOnHit  (Shattering Justice)
