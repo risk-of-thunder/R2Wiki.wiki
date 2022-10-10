@@ -2,8 +2,8 @@
 
 This guide will cover the details of stage making and good practices to keep yourself organized. This guide will be assuming you already have a solid way to load a stage; if not, click [here](#nuketown) to learn how to download IDeath's Nuketown project to get a good reference on how everything works.
 
-## Video Version
-https://www.youtube.com/watch?v=JX4eGSaGCHk&t=547s
+### Video Version
+https://youtu.be/JX4eGSaGCHk
 
 ## Warning
 
