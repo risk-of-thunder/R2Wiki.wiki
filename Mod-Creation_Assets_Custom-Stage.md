@@ -7,8 +7,8 @@ This guide will cover the details of stage making and good practices to keep you
 ### Video Version
 https://youtu.be/JX4eGSaGCHk
 
-[Zip of scripts](https://discordapp.com/channels/1032031189546049566/1032031189546049569/1032031212392415302) showcased in videos
-Github page of the project showcased in the video: 
+[Zip of scripts](https://cdn.discordapp.com/attachments/1032031189546049569/1032031212077850764/FBLScripts.zip) showcased in videos
+Github page of the project showcased in the video: https://github.com/JaceDaDorito/Fogbound-Lagoon
 
 ## Warning
 
