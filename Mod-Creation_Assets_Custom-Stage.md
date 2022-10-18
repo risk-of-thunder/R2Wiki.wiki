@@ -5,7 +5,9 @@
 This guide will cover the details of stage making and good practices to keep yourself organized. This guide will be assuming you already have a solid way to load a stage; if not, click [here](#nuketown) to learn how to download IDeath's Nuketown project to get a good reference on how everything works.
 
 ### Video Version
-https://youtu.be/JX4eGSaGCHk
+
+Video playlist
+https://www.youtube.com/watch?v=JX4eGSaGCHk&list=PLCOIQPnp6wD1YV1P0MP4dWYsvzkq5P6_T
 
 [Zip of scripts](https://cdn.discordapp.com/attachments/1032031189546049569/1032031212077850764/FBLScripts.zip) showcased in videos
 
