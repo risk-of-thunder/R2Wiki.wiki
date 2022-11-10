@@ -623,7 +623,7 @@ namespace ExampleDifficultyMod
 
         private void Run_onRunSetRuleBookGlobal(Run arg1, RuleBook arg2)
         {
-            Run.ambientLevelCap = (arg1.selectedDifficulty == ExampleModDiffIndex) ? 1234 : 99;
+            Run.ambientLevelCap = (arg1.selectedDifficulty == ExampleModDiffIndex) ? 1234 : Run.ambientLevelCap;
         }
 
         private string Language_GetLocalizedStringByToken(On.RoR2.Language.orig_GetLocalizedStringByToken orig, Language self, string token)
