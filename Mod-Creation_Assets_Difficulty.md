@@ -402,7 +402,7 @@ self.someProperty
 ```
 
 
-It's important to note that not every field is readily accessible. I would recommend joining the Risk of Rain 2 Modding discord and using the !publicize command in the #bot-chat channel to know how to bypass this.
+It's important to note that not every field is readily accessible. I would recommend joining the Risk of Rain 2 Modding discord and using the `!publicize` command in the `#bot-chat` channel to know how to bypass this.
 
 
 ### And for the last part, the stats.
