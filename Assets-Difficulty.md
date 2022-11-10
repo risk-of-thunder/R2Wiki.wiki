@@ -36,7 +36,10 @@ After that, we can add our difficulty to the game, in a somewhat playable state:
 * And finally, the last bool indicates whether the difficulty can unlock Monsoon specific achievements and whether it has Monsoon's -40% health regeneration modifier.
 
 We're leaving the difficulty icon sprite null for now.
-**Found icon sprite always true, don't ask me why - I don't know.**
+
+
+_Found icon sprite always true, don't ask me why - I don't know._
+
 
 Now to fill the tokens.
 
@@ -49,7 +52,7 @@ Now to fill the tokens.
                                                                 ">Difficulty Scaling: <style=cIsHealth>+50%</style></style>");
         }
 ```
-Not really much to talk here, we supply LanguageAPI with our token, then set its value.
+Not really much to talk here, we supply `LanguageAPI` with our token, then set its value.
 
 Our new code should look like this:
 ```cs
@@ -116,25 +119,25 @@ First of all, we make a ConfigEntry in our class,
 ```cs
 public static ConfigEntry<float> Scaling { get; set; }
 ```
-then Bind it in **Awake()**.
+then Bind it in `Awake()`.
 ```cs
 Scaling = Config.Bind("First Section", "Difficulty Scaling", 150f, "Percentage of difficulty scaling, 150% is +50%. Default is 150");
 ```
 
-Now, we have to go back to our **AddDifficulty()** method, and replace the 3f with this below, in order for our difficulty to update when restarting the game.
+Now, we have to go back to our `AddDifficulty()` method, and replace the 3f with this below, in order for our difficulty to update when restarting the game.
 ```cs
 ExampleModDiffDef = new(Scaling.Value / 50f, // ...
 ```
 
 As for realtime updating...
 
-In **Awake()**, we hook RoR2.Language.GetLocalizedStringByToken:
+In `Awake()`, we hook RoR2.Language.GetLocalizedStringByToken:
 ```cs
 On.RoR2.Language.GetLocalizedStringByToken += // Hit tab here, should autocomplete.
 ```
 
-In our hook method, we set our DifficultyDef's scalingValue again, to the same value in AddDifficulty.
-We check if the token equals our description token and return our actual description, the same exact one as our LanguageAPI's additions.
+In our hook method, we set our `DifficultyDef's scalingValue` again, to the same value in `AddDifficulty()`.
+We check if the token equals our description token and return our actual description, the same exact one as our `LanguageAPI's` additions.
 Of course, we replace the shown difficulty scaling in both of our descriptions as well.
 
 **Don't forget to call orig!**
@@ -199,16 +202,19 @@ Add our dependency (should be above your class):
 [BepInDependency("com.rune580.riskofoptions")]
 ```
 
-Add a StepSlider in our **Awake()** like so:
+Add a StepSlider in our `Awake()` like so:
 ```cs
 ModSettingsManager.AddOption(new StepSliderOption(Scaling, new StepSliderConfig() { increment = 25f, min = 0f, max = 300f }));
 ```
 
 The mod page has a **guide**, so I highly recommend reading that if you're confused.
 
-When running the mod now, make sure to have Risk of Options installed. In your settings menu, there should be a new tab called Mod Settings, where your mod's Scaling config is displayed.
+When running the mod now, make sure to have `Risk of Options` installed. In your settings menu, there should be a new tab called Mod Settings, where your mod's Scaling config is displayed.
+
 
 ## How do I change the ambient level cap?
+
+
 Use the event Run.onRunSetRuleBookGlobal:
 ```cs
 Run.onRunSetRuleBookGlobal += // *tab*
@@ -220,7 +226,10 @@ Run.ambientLevelCap = (arg1.selectedDifficulty == ExampleModDiffIndex) ? 1234 : 
 ```
 As you can see, we don't actually need the second overload. You can rename the overloads however you want, the **1234** here is our desired cap.
 
+
 ## Hmm, how can I change monster stats or give them items?
+
+
 Now this is where other modders would argue, but I'm gonna be showing my way of doing it. And no, I'm not sure if this is the best or most optimized way, so please bear with me.
 
 We can use the run events to add and remove our hooks, depending on the difficulty.
@@ -228,7 +237,8 @@ Declare a bool in your Class like so:
 ```cs
         public static bool shouldRun = false;
 ```
-Then, write a base in **Awake()** like this:
+
+Then, write a base in `Awake()` like this:
 ```cs
 Run.onRunStartGlobal += (Run run) =>
             {
@@ -253,7 +263,10 @@ Run.onRunStartGlobal += (Run run) =>
 ```
 This makes all of your code only run at the start of a run, when your difficulty is selected.
 After ending a run, it always removes your modifiers, no matter the difficulty selected.
+
+
 The performance impact should be **small**, unless you're doing something incorrectly. At most, every hook **increases load times** slightly after hitting the "Ready" button.
+
 
 There's a couple more useful events we can use right now, let's go over them.
 
@@ -263,7 +276,7 @@ There's a couple more useful events we can use right now, let's go over them.
 
 `CharacterBody.onBodyAwakeGlobal` is useful for changing stats in a more "precise" way - potentially per body.
 
-For this tutorial, we're going to be using both and some hooks, to give enemies items, change AI, a skill and their stats.
+For this tutorial, we're going to be using both + a hook, to give enemies items, change AI, a skill and their stats.
 
 We use our event in our base like so:
 ```cs
@@ -274,8 +287,10 @@ if (run.selectedDifficulty == ExampleModDiffIndex)
                 }
 ```
 
-And in our newly created method, we check if the CharacterMaster's teamindex, to see whether it's a player or not.
+
+And in our newly created method, we check if the `CharacterMaster's` teamindex, to see whether it's a player or not.
 If it isn't, we give them a Cautious Slug.
+
 
 ```cs
         private void CharacterMaster_onStartGlobal(CharacterMaster obj)
@@ -287,11 +302,14 @@ If it isn't, we give them a Cautious Slug.
         }
 ```
 
-It is important to "null check" things (obj.inventory here), as not every master has an inventory for example. If you try to add a Cautious Slug to a Pot, the game will likely break.
+It is important to **null check** things (obj.inventory here), as not every master has an inventory for example. If you try to add a Cautious Slug to a Pot, the game will likely break.
 
 [**Here**](https://risk-of-thunder.github.io/R2Wiki/Mod-Creation/Developer-Reference/Items-and-Equipments-Data/) is a quick reference to internal item names used in Risk of Rain 2.
 
+
 ### For the AI change...
+
+
 ...let's say I want to make enemies more accurate with their aim and want to make Lemurians shoot from farther away. I'm also gonna make the change exclusive to enemies.
 
 ```cs
@@ -311,8 +329,11 @@ It is important to "null check" things (obj.inventory here), as not every master
         }
 ```
 
+
 ### Now to get a bit more in-depth...
-...I'd recommending knowing how **AISkillDrivers** work. This is what we'll be using to change how far away a Lemurian shoots from. It is the way I do it, again it might not be perfect.
+
+
+...I'd recommending knowing how `AISkillDrivers` work. This is what we'll be using to change how far away a Lemurian shoots from. It is the way I do it, again it might not be perfect.
 
 The code below is still in our team check.
 ```cs
@@ -335,12 +356,14 @@ var cmaster = obj.GetComponent<CharacterMaster>();
                         break;
                 }
 ```
-This code searches in the Scene Hierarchy for a given Object name, in this case it's "LemurianMaster(Clone)". You can see the Hierarchy by getting mods such as [**this one**](https://thunderstore.io/package/Twiner/RuntimeInspector/) or [**this one**](https://thunderstore.io/package/sinai-dev/UnityExplorer/).
+This code searches in the `Scene Hierarchy` for a given Object name, in this case it's "LemurianMaster(Clone)". You can see the Hierarchy by getting mods such as [**this one**](https://thunderstore.io/package/Twiner/RuntimeInspector/) or [**this one**](https://thunderstore.io/package/sinai-dev/UnityExplorer/).
 
-After that, it iterates through every AISkillDriver Component on the Master, and finds one with a specific name.
+After that, it iterates through every `AISkillDriver` on the Master, and finds one with a specific name.
 These make them shoot from a minimum distance of 10m, and a maximum of 100m.
 
-In general, I recommend using switches for more than 2 if else cases and caching values. It can make the difference between a lag spike every monster spawn and smooth gameplay.
+
+In general, I recommend using switches for **more than 2** if else cases and **caching** values. It can make the difference between a lag spike every monster spawn and smooth gameplay.
+
 
 ### The skill hook...
 ...is also gonna be smooth sailing, thanks to our base. Remember to do everything in our base, under our DifficultyIndex.
@@ -366,8 +389,8 @@ Logger.LogWarning("ChargeFireball Base Duration is " + EntityStates.LemurianMons
 ```
 **Don't forget to call orig!**
 
-Oh nice, now it shows 0.6 (seconds) in the BepInEx console every time a lemurian charges its fireball.
-It's important to note that not every field is readily accessible. I would recommend joining the Risk of Rain 2 Modding discord and using the !publicize command in the #bot-chat channel to know how to bypass this.
+Oh nice, now it shows 0.6 (seconds) in the **BepInEx console** every time a lemurian charges its fireball.
+
 
 In the case that
 ```cs
@@ -378,7 +401,13 @@ doesn't exist, also try doing this:
 self.someProperty
 ```
 
+
+It's important to note that not every field is readily accessible. I would recommend joining the Risk of Rain 2 Modding discord and using the !publicize command in the #bot-chat channel to know how to bypass this.
+
+
 ### And for the last part, the stats.
+
+
 We use the event that I provided earlier to edit individual stats.
 Let's say I want to make lemurians and beetles extremely fast.
 ```cs
@@ -404,13 +433,17 @@ This is done in a similar way to our AI/Master changes, where we can utilize a s
         }
 ```
 
-We can also make monsters gain additional stats with levels this way, as the CharacterBody has fields such as levelMoveSpeed (aside from health and damage, which we'd just be overwriting).
+We can also make monsters gain additional stats with levels this way, as the `CharacterBody` has fields such as **levelMoveSpeed** (aside from health and damage, which we'd just be overwriting).
 This scales with the Ambient Level, the formula is:
+
+
 `Total added stat = levelStat * (Ambient Level - 1)`
+
 
 For the second way, we can make particular types of enemies (such as elites, bosses, etc) gain stats, but they aren't as "precise".
 
-Again, in our base we want to use the RecalculateStatsAPI event:
+
+Again in our base, we want to use the `RecalculateStatsAPI` event:
 ```cs
 RecalculateStatsAPI.GetStatCoefficients += // *tab*
 ```
@@ -433,11 +466,12 @@ In our generated method we check if the body exists, and its team. After that, w
         }
 ```
 
-This gives +100% movement speed to elite enemies and +25% to everyone else.
+This gives **+100% movement speed** to elite enemies and **+25%** to everyone else.
 
 Don't forget to remove our hooks in `Run.onRunDestroyGlobal`.
 
-Our final final code should look like this:
+
+Our _final final_ code should look like this:
 ```cs
 using BepInEx;
 using BepInEx.Configuration;
@@ -599,7 +633,7 @@ namespace ExampleDifficultyMod
             {
                 return "My example difficulty description.\n\n" +
                        "<style=cStack>>Player Health Regeneration: <style=cIsHealth>-40%</style>\n" +
-                       ">Difficulty Scaling: <style=cIsHealth>+" + Scaling.Value / 3f + "%</style></style>";
+                       ">Difficulty Scaling: <style=cIsHealth>+" + (Scaling.Value - 100) + "%</style></style>";
             }
             return orig(self, token);
         }
@@ -609,7 +643,7 @@ namespace ExampleDifficultyMod
             LanguageAPI.Add("EXAMPLEDIFFICULTYMOD_NAME", "Example Difficulty");
             LanguageAPI.Add("EXAMPLEDIFFICULTYMOD_DESCRIPTION", "My example difficulty description.\n\n" +
                                                                 "<style=cStack>>Player Health Regeneration: <style=cIsHealth>-40%</style>\n" +
-                                                                ">Difficulty Scaling: <style=cIsHealth>+" + Scaling.Value / 3f + "%</style></style>");
+                                                                ">Difficulty Scaling: <style=cIsHealth>+" + (Scaling.Value - 100) + "%</style></style>");
         }
 
         public void AddDifficulty()
