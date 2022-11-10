@@ -591,7 +591,7 @@ namespace ExampleDifficultyMod
         {
             if (obj.teamIndex != TeamIndex.Player)
             {
-                if (!obj.inventory) obj.inventory.GiveItem(RoR2Content.Items.HealWhileSafe, 1);
+                if (obj.inventory) obj.inventory.GiveItem(RoR2Content.Items.HealWhileSafe, 1);
 
                 if (obj.GetComponent<BaseAI>() != null)
                 {
