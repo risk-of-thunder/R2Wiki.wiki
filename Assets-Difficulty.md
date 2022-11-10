@@ -300,8 +300,8 @@ It is important to "null check" things (obj.inventory here), as not every master
                 if (obj.GetComponent<BaseAI>() != null)
                 {
                     var ba = obj.GetComponent<BaseAI>();
-                    ba.aimVectorDampTime = Mathf.Max(0.03f);
-                    ba.aimVectorMaxSpeed = 250f;
+                    ba.aimVectorDampTime = 0.03f; // lower value is better aim
+                    ba.aimVectorMaxSpeed = 250f; // higher value is better aim
                 }
             }
         }
@@ -558,8 +558,8 @@ namespace ExampleDifficultyMod
                 if (obj.GetComponent<BaseAI>() != null)
                 {
                     var ba = obj.GetComponent<BaseAI>();
-                    ba.aimVectorDampTime = Mathf.Max(0.03f);
-                    ba.aimVectorMaxSpeed = 250f;
+                    ba.aimVectorDampTime = 0.03f; // lower value is better aim
+                    ba.aimVectorMaxSpeed = 250f; // higher value is better aim
                 }
 
                 var cmaster = obj.GetComponent<CharacterMaster>();
