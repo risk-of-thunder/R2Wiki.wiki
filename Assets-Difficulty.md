@@ -374,7 +374,7 @@ doesn't exist, also try doing this:
 self.someProperty
 ```
 
-###And for the last part, the stats.
+### And for the last part, the stats.
 We use the event that I provided earlier to edit individual stats.
 Let's say I want to make lemurians and beetles extremely fast.
 ```cs
