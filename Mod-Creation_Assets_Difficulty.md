@@ -4,14 +4,14 @@
 We're going to be starting out with this nearly empty project. Make sure you already know the modding **basics** for this tutorial.
 
 A difficulty needs a **DifficultyIndex** and a **DifficultyDef** to function. We add those to our class and make them **public** for other mods to access easier.
-```cs
+```csharp
         public static DifficultyDef ExampleModDiffDef;
 
         public static DifficultyIndex ExampleModDiffIndex;
 ```
 
 After that, we can add our difficulty to the game, in a somewhat playable state:
-```cs
+```csharp
         public void AddDifficulty()
         {
             ExampleModDiffDef = new(3f,
@@ -43,7 +43,7 @@ _Found icon sprite always true, don't ask me why - I don't know._
 
 Now to fill the tokens.
 
-```cs
+```csharp
         public void FillTokens()
         {
             LanguageAPI.Add("EXAMPLEDIFFICULTYMOD_NAME", "Example Difficulty");
@@ -55,7 +55,7 @@ Now to fill the tokens.
 Not really much to talk here, we supply `LanguageAPI` with our token, then set its value.
 
 Our new code should look like this:
-```cs
+```csharp
 using BepInEx;
 using BepInEx.Logging;
 using R2API;
@@ -116,23 +116,23 @@ At this point, our difficulty should appear in-game, much like this:
 This is actually pretty simple, but for adding an **in-game mod settings menu**, it's a little more complicated. I will now go over both.
 
 First of all, we make a ConfigEntry in our class,
-```cs
+```csharp
 public static ConfigEntry<float> Scaling { get; set; }
 ```
 then Bind it in `Awake()`.
-```cs
+```csharp
 Scaling = Config.Bind("First Section", "Difficulty Scaling", 150f, "Percentage of difficulty scaling, 150% is +50%. Default is 150");
 ```
 
 Now, we have to go back to our `AddDifficulty()` method, and replace the 3f with this below, in order for our difficulty to update when restarting the game.
-```cs
+```csharp
 ExampleModDiffDef = new(Scaling.Value / 50f, // ...
 ```
 
 As for realtime updating...
 
 In `Awake()`, we hook RoR2.Language.GetLocalizedStringByToken:
-```cs
+```csharp
 On.RoR2.Language.GetLocalizedStringByToken += // Hit tab here, should autocomplete.
 ```
 
@@ -143,7 +143,7 @@ Of course, we replace the shown difficulty scaling in both of our descriptions a
 **Don't forget to call orig!**
 
 Our code should now look like this:
-```cs
+```csharp
 // ...
         public static ConfigEntry<float> Scaling { get; set; }
 
@@ -191,19 +191,19 @@ And we're just missing our in-game mod settings menu now. Head on over to [**thi
 ![image](https://user-images.githubusercontent.com/68250081/201145133-ba47d89f-1f4d-4092-8245-7201387e6612.png)
 
 Add our imports:
-```cs
+```csharp
 using RiskOfOptions;
 using RiskOfOptions.Options;
 using RiskOfOptions.OptionConfigs;
 ```
 
 Add our dependency (should be above your class):
-```cs
+```csharp
 [BepInDependency("com.rune580.riskofoptions")]
 ```
 
 Add a StepSlider in our `Awake()` like so:
-```cs
+```csharp
 ModSettingsManager.AddOption(new StepSliderOption(Scaling, new StepSliderConfig() { increment = 25f, min = 0f, max = 300f }));
 ```
 
@@ -216,12 +216,12 @@ When running the mod now, make sure to have `Risk of Options` installed. In your
 
 
 Use the event Run.onRunSetRuleBookGlobal:
-```cs
+```csharp
 Run.onRunSetRuleBookGlobal += // *tab*
 ```
 
 In it, we perform a simple ternary or if else statement:
-```cs
+```csharp
 Run.ambientLevelCap = (arg1.selectedDifficulty == ExampleModDiffIndex) ? 1234 : 99;
 ```
 As you can see, we don't actually need the second overload. You can rename the overloads however you want, the **1234** here is our desired cap.
@@ -234,12 +234,12 @@ Now this is where other modders would argue, but I'm gonna be showing my way of 
 
 We can use the run events to add and remove our hooks, depending on the difficulty.
 Declare a bool in your Class like so:
-```cs
+```csharp
         public static bool shouldRun = false;
 ```
 
 Then, write a base in `Awake()` like this:
-```cs
+```csharp
 Run.onRunStartGlobal += (Run run) =>
             {
                 shouldRun = false;
@@ -279,7 +279,7 @@ There's a couple more useful events we can use right now, let's go over them.
 For this tutorial, we're going to be using both + a hook, to give enemies items, change AI, a skill and their stats.
 
 We use our event in our base like so:
-```cs
+```csharp
 if (run.selectedDifficulty == ExampleModDiffIndex)
                 {
                     shouldRun = true;
@@ -292,7 +292,7 @@ And in our newly created method, we check if the `CharacterMaster's` teamindex, 
 If it isn't, we give them a Cautious Slug.
 
 
-```cs
+```csharp
         private void CharacterMaster_onStartGlobal(CharacterMaster obj)
         {
             if (obj.teamIndex != TeamIndex.Player && obj.inventory)
@@ -312,7 +312,7 @@ It is important to **null check** things (obj.inventory here), as not every mast
 
 ...let's say I want to make enemies more accurate with their aim and want to make Lemurians shoot from farther away. I'm also gonna make the change exclusive to enemies.
 
-```cs
+```csharp
         private void CharacterMaster_onStartGlobal(CharacterMaster obj)
         {
             if (obj.teamIndex != TeamIndex.Player)
@@ -336,7 +336,7 @@ It is important to **null check** things (obj.inventory here), as not every mast
 ...I'd recommending knowing how `AISkillDrivers` work. This is what we'll be using to change how far away a Lemurian shoots from. It is the way I do it, again it might not be perfect.
 
 The code below is still in our team check.
-```cs
+```csharp
 var cmaster = obj.GetComponent<CharacterMaster>();
                 switch (obj.name)
                 {
@@ -369,12 +369,12 @@ In general, I recommend using switches for **more than 2** if else cases and **c
 ...is also gonna be smooth sailing, thanks to our base. Remember to do everything in our base, under our DifficultyIndex.
 
 Say I want to change how many times a second a Lemurian shoots its fireball, I need to lower its fireball charging duration.
-```cs
+```csharp
 On.EntityStates.LemurianMonster.ChargeFireball.OnEnter += // *tab*
 ```
 
 Generates us a method, in which we can change its duration like so:
-```cs
+```csharp
         private void ChargeFireball_OnEnter(On.EntityStates.LemurianMonster.ChargeFireball.orig_OnEnter orig, EntityStates.LemurianMonster.ChargeFireball self)
         {
             EntityStates.LemurianMonster.ChargeFireball.baseDuration = 0.9f;
@@ -384,7 +384,7 @@ Generates us a method, in which we can change its duration like so:
 
 Now this is a bit deceptive. DnSpy clearly shows the baseDuration as 1, yet it's slower than it used to be...
 What you can do is Log it in the method to get the actual value like so:
-```cs
+```csharp
 Logger.LogWarning("ChargeFireball Base Duration is " + EntityStates.LemurianMonster.ChargeFireball.baseDuration);
 ```
 **Don't forget to call orig!**
@@ -393,11 +393,11 @@ Oh nice, now it shows 0.6 (seconds) in the **BepInEx console** every time a lemu
 
 
 In the case that
-```cs
+```csharp
 EntityStates.SomeMonster.SomeState.someProperty
 ```
 doesn't exist, also try doing this:
-```cs
+```csharp
 self.someProperty
 ```
 
@@ -410,12 +410,12 @@ It's important to note that not every field is readily accessible. I would recom
 
 We use the event that I provided earlier to edit individual stats.
 Let's say I want to make lemurians and beetles extremely fast.
-```cs
+```csharp
 CharacterBody.onBodyAwakeGlobal += // *tab*
 ```
 
 This is done in a similar way to our AI/Master changes, where we can utilize a switch and check for the Object name:
-```cs
+```csharp
         private void CharacterBody_onBodyAwakeGlobal(CharacterBody obj)
         {
             var cb = obj.GetComponent<CharacterBody>();
@@ -444,12 +444,12 @@ For the second way, we can make particular types of enemies (such as elites, bos
 
 
 Again in our base, we want to use the `RecalculateStatsAPI` event:
-```cs
+```csharp
 RecalculateStatsAPI.GetStatCoefficients += // *tab*
 ```
 
 In our generated method we check if the body exists, and its team. After that, we can start customizing, for example like so:
-```cs
+```csharp
         private void RecalculateStatsAPI_GetStatCoefficients(CharacterBody sender, RecalculateStatsAPI.StatHookEventArgs args)
         {
             if (sender && sender.teamComponent.teamIndex != TeamIndex.Player)
@@ -472,7 +472,7 @@ Don't forget to remove our hooks in `Run.onRunDestroyGlobal`.
 
 
 Our _final final_ code should look like this:
-```cs
+```csharp
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
