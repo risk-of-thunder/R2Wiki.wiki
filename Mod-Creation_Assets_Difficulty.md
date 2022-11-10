@@ -656,3 +656,35 @@ namespace ExampleDifficultyMod
     }
 }
 ```
+
+# AssetBundle/Difficulty Icon
+
+
+I don't have the difficulty outline template unfortunately. [This tutorial's](https://risk-of-thunder.github.io/R2Wiki/Mod-Creation/Assets/Items/) Unity section covers how to get an AssetBundle. However...
+* The correct unity version is currently `2019.4.26f1`, so you must install that.
+* We will be loading our AssetBundle differently for better performance.
+
+
+## Loading an AssetBundle externally
+
+
+We declare an AssetBundle in our Class like so:
+```cs
+public AssetBundle exampleDifficultyModBundle;
+```
+After that, we have to load it in our `Awake()`:
+```cs
+exampleDifficultyModBundle = AssetBundle.LoadFromFile(Assembly.GetExecutingAssembly().Location.Replace("myModName.dll", "myBundleFileName"));
+```
+Now, make sure your AssetBundle is placed in the same folder as your .dll when launching modded.
+You can also set your RiskOfOptions mod icon now, with
+```cs
+ModSettingsManager.SetModIcon(exampleDifficultyModBundle.LoadAsset<Sprite>("texMyModIcon.png"));
+```
+Remember to include the extension, and have `texMyModIcon` be set as Sprite in Unity.
+
+
+# Publishing
+
+
+While publishing the mod, don't forget to add RiskOfOptions as a dependency in your `manifest.json` and don't forget to include your assetbundle file. It's also nice to provide a screenshot of the lobby with your difficulty modifiers shown, and if it's big enough, an extensive list in your `readme.MD` file.
