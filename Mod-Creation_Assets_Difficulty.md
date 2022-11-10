@@ -222,7 +222,7 @@ Run.onRunSetRuleBookGlobal += // *tab*
 
 In it, we perform a simple ternary or if else statement:
 ```csharp
-Run.ambientLevelCap = (arg1.selectedDifficulty == ExampleModDiffIndex) ? 1234 : 99;
+Run.ambientLevelCap = (arg1.selectedDifficulty == ExampleModDiffIndex) ? 1234 : Run.ambientLevelCap;
 ```
 As you can see, we don't actually need the second overload. You can rename the overloads however you want, the **1234** here is our desired cap.
 
