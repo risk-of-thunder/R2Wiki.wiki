@@ -256,8 +256,12 @@ After ending a run, it always removes your modifiers, no matter the difficulty s
 The performance impact should be **small**, unless you're doing something incorrectly. At most, every hook **increases load times** slightly after hitting the "Ready" button.
 
 There's a couple more useful events we can use right now, let's go over them.
-**CharacterMaster.onStartGlobal** is useful for changing AI and giving items.
-**CharacterBody.onBodyAwakeGlobal** is useful for changing stats in a more "precise" way - potentially per body.
+
+
+`CharacterMaster.onStartGlobal` is useful for changing AI and giving items.
+
+
+`CharacterBody.onBodyAwakeGlobal` is useful for changing stats in a more "precise" way - potentially per body.
 
 For this tutorial, we're going to be using both and some hooks, to give enemies items, change AI, a skill and their stats.
 
