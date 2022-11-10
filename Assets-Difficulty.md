@@ -287,7 +287,7 @@ It is important to "null check" things (obj.inventory here), as not every master
 
 [**Here**](https://risk-of-thunder.github.io/R2Wiki/Mod-Creation/Developer-Reference/Items-and-Equipments-Data/) is a quick reference to internal item names used in Risk of Rain 2.
 
-###For the AI change...
+### For the AI change...
 ...let's say I want to make enemies more accurate with their aim and want to make Lemurians shoot from farther away. I'm also gonna make the change exclusive to enemies.
 
 ```cs
@@ -307,7 +307,7 @@ It is important to "null check" things (obj.inventory here), as not every master
         }
 ```
 
-###Now to get a bit more in-depth...
+### Now to get a bit more in-depth...
 ...I'd recommending knowing how **AISkillDrivers** work. This is what we'll be using to change how far away a Lemurian shoots from. It is the way I do it, again it might not be perfect.
 
 The code below is still in our team check.
@@ -338,7 +338,7 @@ These make them shoot from a minimum distance of 10m, and a maximum of 100m.
 
 In general, I recommend using switches for more than 2 if else cases and caching values. It can make the difference between a lag spike every monster spawn and smooth gameplay.
 
-###The skill hook...
+### The skill hook...
 ...is also gonna be smooth sailing, thanks to our base. Remember to do everything in our base, under our DifficultyIndex.
 
 Say I want to change how many times a second a Lemurian shoots its fireball, I need to lower its fireball charging duration.
