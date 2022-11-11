@@ -215,7 +215,7 @@ When running the mod now, make sure to have `Risk of Options` installed. In your
 ## How do I change the ambient level cap?
 
 
-Use the event Run.onRunSetRuleBookGlobal:
+Use the event `Run.onRunSetRuleBookGlobal`:
 ```csharp
 Run.onRunSetRuleBookGlobal += // *tab*
 ```
