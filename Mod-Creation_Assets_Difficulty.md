@@ -67,8 +67,8 @@ namespace ExampleDifficultyMod
 {
     [BepInDependency(R2API.R2API.PluginGUID)]
     [BepInDependency(LanguageAPI.PluginGUID)]
+    [BepInDependency(DifficultyAPI.PluginGUID)]
     [BepInPlugin(PluginGUID, PluginName, PluginVersion)]
-    [R2APISubmoduleDependency(nameof(LanguageAPI), nameof(DifficultyAPI))]
     public class Main : BaseUnityPlugin
     {
         public const string PluginGUID = PluginAuthor + "." + PluginName;
@@ -446,7 +446,7 @@ Again in our base, we want to use the `RecalculateStatsAPI` event:
 RecalculateStatsAPI.GetStatCoefficients += // *tab*
 ```
 
-**Remember to add `RecalculateStatsAPI` as a R2API Submodule Dependency!**
+**Remember to add `RecalculateStatsAPI` as a BepInDependency!**
 
 In our generated method we check if the body exists, and its team. After that, we can start customizing, for example like so:
 ```csharp
@@ -466,7 +466,7 @@ In our generated method we check if the body exists, and its team. After that, w
         }
 ```
 
-This gives **+100% movement speed** to elite enemies and **+25%** to everyone else.
+This gives **+100% movement speed** to elite enemies and **+25%** to every other enemy that isn't an elite.
 
 Don't forget to remove our hooks in `Run.onRunDestroyGlobal`.
 
@@ -490,8 +490,10 @@ namespace ExampleDifficultyMod
 {
     [BepInDependency(R2API.R2API.PluginGUID)]
     [BepInDependency("com.rune580.riskofoptions")]
+    [BepInDependency(LanguageAPI.PluginGUID)]
+    [BepInDependency(DifficultyAPI.PluginGUID)]
+    [BepInDependency(RecalculateStatsAPI.PluginGUID)]
     [BepInPlugin(PluginGUID, PluginName, PluginVersion)]
-    [R2APISubmoduleDependency(nameof(LanguageAPI), nameof(DifficultyAPI), nameof(RecalculateStatsAPI))]
     public class Main : BaseUnityPlugin
     {
         public const string PluginGUID = PluginAuthor + "." + PluginName;
