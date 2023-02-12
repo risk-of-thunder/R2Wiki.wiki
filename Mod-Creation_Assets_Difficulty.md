@@ -66,6 +66,7 @@ using UnityEngine;
 namespace ExampleDifficultyMod
 {
     [BepInDependency(R2API.R2API.PluginGUID)]
+    [BepInDependency(LanguageAPI.PluginGUID)]
     [BepInPlugin(PluginGUID, PluginName, PluginVersion)]
     [R2APISubmoduleDependency(nameof(LanguageAPI), nameof(DifficultyAPI))]
     public class Main : BaseUnityPlugin
@@ -337,17 +338,16 @@ It is important to **null check** things (obj.inventory here), as not every mast
 
 The code below is still in our team check.
 ```csharp
-var cmaster = obj.GetComponent<CharacterMaster>();
                 switch (obj.name)
                 {
                     case "LemurianMaster(Clone)":
-                        AISkillDriver LemurianShoot = (from x in cmaster.GetComponents<AISkillDriver>()
+                        AISkillDriver LemurianShoot = (from x in obj.GetComponents<AISkillDriver>()
                                                        where x.customName == "StrafeAndShoot"
                                                        select x).First();
                         LemurianShoot.minDistance = 10f;
                         LemurianShoot.maxDistance = 100f;
 
-                        AISkillDriver LemurianStrafe = (from x in cmaster.GetComponents<AISkillDriver>()
+                        AISkillDriver LemurianStrafe = (from x in obj.GetComponents<AISkillDriver>()
                                                         where x.customName == "StrafeIdley"
                                                         select x).First();
 
@@ -416,11 +416,9 @@ CharacterBody.onBodyAwakeGlobal += // *tab*
 
 This is done in a similar way to our AI/Master changes, where we can utilize a switch and check for the Object name:
 ```csharp
-        private void CharacterBody_onBodyAwakeGlobal(CharacterBody obj)
+        private void CharacterBody_onBodyAwakeGlobal(CharacterBody cb)
         {
-            var cb = obj.GetComponent<CharacterBody>();
-
-            switch (obj.name)
+            switch (cb.name)
             {
                 case "LemurianBody(Clone)":
                     cb.baseMoveSpeed = 25f;
@@ -567,10 +565,8 @@ namespace ExampleDifficultyMod
             }
         }
 
-        private void CharacterBody_onBodyAwakeGlobal(CharacterBody obj)
+        private void CharacterBody_onBodyAwakeGlobal(CharacterBody cb)
         {
-            var cb = obj.GetComponent<CharacterBody>();
-
             switch (obj.name)
             {
                 case "LemurianBody(Clone)":
@@ -602,17 +598,16 @@ namespace ExampleDifficultyMod
                     ba.aimVectorMaxSpeed = 250f; // higher value is better aim
                 }
 
-                var cmaster = obj.GetComponent<CharacterMaster>();
                 switch (obj.name)
                 {
                     case "LemurianMaster(Clone)":
-                        AISkillDriver LemurianShoot = (from x in cmaster.GetComponents<AISkillDriver>()
+                        AISkillDriver LemurianShoot = (from x in obj.GetComponents<AISkillDriver>()
                                                        where x.customName == "StrafeAndShoot"
                                                        select x).First();
                         LemurianShoot.minDistance = 10f;
                         LemurianShoot.maxDistance = 100f;
 
-                        AISkillDriver LemurianStrafe = (from x in cmaster.GetComponents<AISkillDriver>()
+                        AISkillDriver LemurianStrafe = (from x in obj.GetComponents<AISkillDriver>()
                                                         where x.customName == "StrafeIdley"
                                                         select x).First();
 
