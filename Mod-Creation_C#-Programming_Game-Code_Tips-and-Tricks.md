@@ -3,26 +3,26 @@
 ### Existing Methods
 RoR2.Util has a lot of existing helping methods such as CheckRoll, ApplySpread, QuaternionSafeLookRotation, and PlaySound. Consider taking a look there before making any existing methods.
 
-### Iterate through all players
+### Iterate through all living entities
 ```C#
-for (int i = 0; i < CharacterMaster.readOnlyInstancesList.Count; i++)
+foreach (var characterBody in CharactBody.readOnlyInstancesList)
 { 
-    //CharacterMaster.readOnlyInstancesList[i] is the player.
+    // characterBody is a living entity (like a monster, or a player / survivor body)
 }
 ```
-or
+### PlayerCharacterMasterController are objects that hold information about a player that played during this run (still there even when the player get disconnected)
 ```C#
 var instances = PlayerCharacterMasterController.instances;
-foreach (PlayerCharacterMasterController playerCharacterMaster in instances)
+foreach (var playerCharacterMaster in PlayerCharacterMasterController.instances)
 {
     //You can get the master via playerCharacterMaster.master
     //and the body via playerCharacterMaster.master.GetBody()
 }
 ```
-### Get reference to local player
+### Get reference to local players (split-screen is a thing)
 
 ```C#
-PlayerCharacterMasterController.instances[0].master
+var localPlayers = LocalUserManager.readOnlyLocalUsersList;
 ```
 
 ### GodMode for players
@@ -48,11 +48,6 @@ public int ToggleCursor()
     pes.cursorOpenerCount = pes.cursorOpenerCount > 0 ? 0 : 1;
     return pes.cursorOpenerCount;
 }
-```
-
-### Redirect the log output from the logfile to the game console
-```C#
-On.RoR2.RoR2Application.UnitySystemConsoleRedirector.Redirect += orig => { };
 ```
 
 ### Broadcast chat message:
