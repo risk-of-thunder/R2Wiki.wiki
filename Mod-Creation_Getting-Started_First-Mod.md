@@ -79,6 +79,12 @@ https://risk-of-thunder.github.io/R2Wiki/Mod-Creation/C%23-Programming/Code-Anal
 
 ## How to load / modify any game assets
 
+Explaining the concept of prefabs:
+
+https://risk-of-thunder.github.io/R2Wiki/Mod-Creation/Developer-Reference/Prefabs/
+
+Load game assets / prefabs:
+
 https://risk-of-thunder.github.io/R2Wiki/Mod-Creation/Developer-Reference/Addressables-Assets-Keys/
 
 ## Hooks
