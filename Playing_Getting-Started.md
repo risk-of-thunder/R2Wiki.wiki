@@ -4,6 +4,8 @@
 
  There are four managers that you can choose from currently. Three are for windows and one is for Linux. For now we will focus on [r2modman](https://thunderstore.io/package/ebkr/r2modman/), if you use Overwolf, you can use [TMM](https://www.overwolf.com/app/Thunderstore-Thunderstore_Mod_Manager)
 
+For linux based systems you can use either [r2modman](https://github.com/ebkr/r2modmanPlus/releases) or [r2mod_cli](https://thunderstore.io/package/Foldex/r2mod_cli/)
+
 ## R2MODMAN - Recommended
  
 ### Installation
