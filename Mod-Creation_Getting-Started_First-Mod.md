@@ -26,6 +26,8 @@ Download [R2API Items](https://thunderstore.io/package/RiskofThunder/R2API_Items
 
 Download [R2API Language](https://thunderstore.io/package/RiskofThunder/R2API_Language/).
 
+For installing them just drop the dll files into `BepInEx/plugins`
+
 ## Getting the boilerplate
 
 Download the boilerplate [from here](https://github.com/risk-of-thunder/R2Boilerplate/archive/master.zip).
