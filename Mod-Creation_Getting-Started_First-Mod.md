@@ -111,6 +111,6 @@ This step isn't strictly necessary but it is good practice to use source control
 
 You should be using this and synchronising your repository with github.
 
-To do this from Visual Studio follow these simple steps in this link: https://github.com/github/VisualStudio/blob/master/docs/getting-started/authenticating-to-github.md
+[To do this from Visual Studio follow these simple steps](https://github.com/github/VisualStudio/blob/master/docs/getting-started/authenticating-to-github.md)
 
 If you encounter any problem following this tutorial or have suggestions to make it better, feel free to edit the wiki page directly and drop a message in the [modding discord](https://discord.gg/5MbXZvd)
