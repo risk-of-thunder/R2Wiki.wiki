@@ -1,4 +1,4 @@
-# Elite 
+# Creating an Elite 
 
 ## Choosing colors for Elites
 The following is an excerpt taken from a conversation between Nebby and Buns on Risk of Rain 2 modcord. Original message chain starts here: https://discord.com/channels/562704639141740588/562704639569428506/1169002235368317000
