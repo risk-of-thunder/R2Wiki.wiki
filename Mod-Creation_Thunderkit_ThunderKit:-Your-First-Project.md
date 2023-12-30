@@ -143,7 +143,7 @@ At first glance, the options in the import configuration may look intimidating. 
 	Automatically publicizes the assemblies listed in "Assembly Names", these assemblies will be publicized with specific arguments using N-Strip, recommended to leave on
 4. Import Assemblies (Default): Imports the assemblies of the game into the project, the assembly identity algorithm will define what kind of GUIDs the assemblies will obtain, it is recommended to set this to "AssetRipper Compatibility".
 5. RoR2 LegacyResourceAPI Patcher (RoR2ImportExtension):
-	Patches the LegacyResourceAPI to increase stability, as its incredibly unstable normally since it can cause hangs and errors in the editor
+	DISABLE THIS! It was used to fix certain editor issues, but since the "meteor update" the patcher just results in a broken assembly. Since that update, using the existing LegacyResourceAPI seems to be free of those issues. This option will be removed in a future update.
 6. Import Project Settings (Default):
 	Imports the game's project settings (such as nav mesh agents, layers, physics layers, tags, etc) into your project, recommended to leave on and choose "Everything"
 7. Create Game Package (Default):
