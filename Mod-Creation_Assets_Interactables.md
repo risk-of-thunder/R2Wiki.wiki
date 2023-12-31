@@ -138,7 +138,7 @@ stageList.Add(DirectorAPI.Stage.AbyssalDepthsSimulacrum);
 
 foreach (DirectorAPI.Stage stage in stageList)
 {
-  DirectorAPI.Helpers.AddNewInteractableToStage(directorCard, DirectorCategory.Value, stage);
+  DirectorAPI.Helpers.AddNewInteractableToStage(directorCardHolder, stage);
 }
 ```
 * Congrats! You can now pay respect to the beetles who bravely gave their lives in the Great Lunar War
