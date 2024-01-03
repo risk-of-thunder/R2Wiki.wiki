@@ -19,9 +19,7 @@ public class MyPlugin : BaseUnityPlugin
 
 This is optional but much cleaner just for the sake of project organization.
 
-Adding a soft dependency from a mod does not end there.
-
-The wrapper class will house all the API from the mod that we are soft-dependending on.
+The wrapper class will house all the APIs from the mod that we are soft-dependending on.
 
 ```csharp
 public static class OtherModCompatibility
@@ -32,7 +30,7 @@ public static class OtherModCompatibility
 
 ## MethodImpl
 
-The important part is that any methods that require any stuff coming from the soft dependency assembly we are interested in only used behind methods that have these two attributes.
+The important thing is that anything that require elements from the soft dependencies are only used behind methods that have these two attributes.
 
 ```csharp
 [MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
@@ -40,7 +38,7 @@ The important part is that any methods that require any stuff coming from the so
 
 This is due to internal details on how the c# runtime works.
 
-If these are not here you'll most likely get Exceptions thrown at you telling you the soft dependency is not loaded.
+If these are not here you'll most likely get exceptions thrown at you telling you the soft dependency is not loaded, even though we properly check with the `PluginInfos.ContainsKey`!
 
 ```csharp
 public static class OtherModCompatibility
