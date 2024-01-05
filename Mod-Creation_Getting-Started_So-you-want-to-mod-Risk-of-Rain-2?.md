@@ -9,13 +9,13 @@ This page is meant to be a learning reference for any skills you might feel weak
 ## Programming
 [This](https://www.youtube.com/watch?v=GhQdlIFylQ8) free video course from freecodecamp will explain to you the basics of c# programming.
 
-If reading is more your style, you can find a written guide you follow along with from microsoft [here](https://dotnet.microsoft.com/en-us/learn/csharp)
+If reading is more your style, you can find a written guide you follow along with from microsoft [here](https://dotnet.microsoft.com/en-us/learn/csharp).
 ## Unity
 
 ## Modeling
-You can find the iconic blender donut tutorial [here](https://www.youtube.com/watch?v=B0J27sf9N1Y&list=PLjEaoINr3zgEPv5y--4MKpciLaoQYZB1Z)
+You can find the iconic blender donut tutorial [here](https://www.youtube.com/watch?v=B0J27sf9N1Y&list=PLjEaoINr3zgEPv5y--4MKpciLaoQYZB1Z).
 
-< nuxlar I will add yours later >
+Other channels you can learn from include [Grant Abbitt](https://www.youtube.com/@grabbitt) and [Ian McGlasham](https://www.youtube.com/@ianmcglasham).
 
 ## Animating
 
