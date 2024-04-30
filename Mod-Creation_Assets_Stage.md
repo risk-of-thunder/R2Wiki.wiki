@@ -24,6 +24,7 @@ To find the scripting define symbols you need to go to ``Edit`` > ``Project Sett
 - **[RoR2EditorKit](https://github.com/risk-of-thunder/RoR2EditorKit)** - A package that currently hosts the node placer and an abundance of other Unity editor utilites.
 - **[R2API.Stages](https://thunderstore.io/package/RiskofThunder/R2API_Stages/)** - Not necessarily required but it is heavily urged to have your mod depend on this to make sure stages are implemented and balanced correctly, especially if you are making a variant.
 - **[R2API.Addressables](https://thunderstore.io/package/RiskofThunder/R2API_Addressables/)** and **[R2API.Director](https://thunderstore.io/package/RiskofThunder/R2API_Director/)** - Not required but it hosts the Monster / Interactable Pool Addressable Scriptable objects explained later in the tutorial. Feel free to make your own means of making pools.
+- **[R2API.Sound](https://thunderstore.io/package/RiskofThunder/R2API_Sound/)** - Not required but if you want to have custom music, it is required by this guide.
 - **[LocationsOfPrecipitation](https://github.com/JaceDaDorito/jace-locationsofprecipitation/tree/main) (AKA "LoP")** - Required to populate certain fields (like the teleporter) or use certain prefabs (like newt statues). However, if you made an alternative to this that is also completely fine.
 - Other usual Thunderkit project packages like **BepInEx** and **[RoR2MultiplayerHLAPI](https://thunderkit.thunderstore.io/package/RiskofThunder/RoR2MultiplayerHLAPI/)**.
 
@@ -487,7 +488,7 @@ With that, your stage should be fully functioning by now. However, there are sti
 
 This section assumes that you use Jace's scripts for setting up the stage used in WaffleHouse. 
 
-Despite the fact that we use Thunderkit to create both assembly and asset bundles, we actually don't need to integrate Wwise into our project, since as of writing this section I've found no way to make `MusicTrackDefs` created in editor and filled with integrated Wwise to work. So instead we are going to do it on code.
+Despite the fact that we use Thunderkit to create both assembly and asset bundles, we actually don't need to integrate Wwise into our project, since as of writing this section I've found no way to make `MusicTrackDefs` created in editor and filled with integrated Wwise to work. So instead we are going to do it in code.
 
 Forst thing first, follow this [guide](https://risk-of-thunder.github.io/R2Wiki/Mod-Creation/Assets/Sounds/WWise/Custom-Music/) to get a Wwise project going. After generating soundbanks note State Group ID for your custom `gameplaySongChoice` and State IDs for your main and boss songs. 
 
