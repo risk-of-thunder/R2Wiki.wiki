@@ -173,7 +173,7 @@ Open up command prompt and navigate to this same Risk of Rain 2 directory.
 Use the following command:
 
 `NStrip.exe -p -cg -cg-exclude-events -remove-readonly -n "FULL PATH TO DLL FILE"`
-Replace `FULL PATH TO DLL FILE` with e.g. "P:\Steam\steamapps\common\Risk of Rain 2\Risk of Rain 2_Data\Managed\Deputy.dll"), quotation marks are important to include.
+Replace `FULL PATH TO DLL FILE` with e.g. `"P:\Steam\steamapps\common\Risk of Rain 2\Risk of Rain 2_Data\Managed\Deputy.dll")`, quotation marks are important to include.
 
 This should give you a new `.dll` file called `Deputy-nstrip.dll`.
 
