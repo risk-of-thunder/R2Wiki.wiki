@@ -299,6 +299,8 @@ To know its dependency string, you can navigate over to its [mod page](https://t
 
 Include any and all `.language` or `.dll` files you have where your icon, manifest, readme, etc are.
 
+It's important to note that you shouldn't, and don't need to include the NStripped or original `.dll` file of the mod you translated.
+
 Then select all of the files and zip them. When you open your zip, those files should appear first. No folder inside, or Thunderstore won't see them. Then simply head on over to the Upload page, select the `.zip` file, fill out other data and submit.
 
 # Updating the mod
