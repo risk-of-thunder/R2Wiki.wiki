@@ -94,27 +94,27 @@ public static class SoundBank
 
 	public static void Init()
 	{
-		var akResult = AkSoundEngine.AddBasePath(assetsFolderFullPath);
+		var akResult = AkSoundEngine.AddBasePath(SoundBankDirectory);
 		if (akResult == AKRESULT.AK_Success)
 		{
-			Log.Info($"Added bank base path : {assetsFolderFullPath}");
+			Log.Info($"Added bank base path : {SoundBankDirectory}");
 		}
 		else
 		{
 			Log.Error(
-				$"Error adding base path : {assetsFolderFullPath} " +
+				$"Error adding base path : {SoundBankDirectory} " +
 				$"Error code : {akResult}");
 		}
 
-		akResult = AkSoundEngine.LoadBank(SoundBankFileName, out _soundBankId);
+		akResult = AkSoundEngine.LoadBank(soundBankFileName, out _soundBankId);
 		if (akResult == AKRESULT.AK_Success)
 		{
-			Log.Info($"Added bank : {SoundBankFileName}");
+			Log.Info($"Added bank : {soundBankFileName}");
 		}
 		else
 		{
 			Log.Error(
-				$"Error loading bank : {SoundBankFileName} " +
+				$"Error loading bank : {soundBankFileName} " +
 				$"Error code : {akResult}");
 		}
 	}
