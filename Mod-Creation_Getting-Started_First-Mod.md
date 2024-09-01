@@ -6,7 +6,7 @@
 - <a href="https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16" target="_blank">Visual Studio 2022 Community</a>
 - Make sure that when installing Visual Studio that the **.NET desktop development** workload is ticked
 
-![netstandard2.0 visual studio installer](https://cdn.discordapp.com/attachments/575431803523956746/1115689633586630728/image.png)
+![netstandard2.0 visual studio installer](https://github.com/user-attachments/assets/7cfd1cf3-d3bd-4be7-abf1-493f05c31071)
 
 ***
 
