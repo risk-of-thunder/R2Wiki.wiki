@@ -100,7 +100,7 @@ If its your first time ever launching the game with the latest BepInEx Pack, you
 
 - Can close the game and the GUI very quickly by pressing CTRL + F5 while the GUI is focused
 
-- [Full feature list available at](https://github.com/risk-of-thunder/BepInEx.GUI)
+- [Full feature list available here](https://github.com/risk-of-thunder/BepInEx.GUI)
 
 The console overall is very useful for debugging your code alongside the Visual Studio debugger if you follow this [tutorial](https://risk-of-thunder.github.io/R2Wiki/Mod-Creation/C%23-Programming/Debugging-Your-Mods/)
 
