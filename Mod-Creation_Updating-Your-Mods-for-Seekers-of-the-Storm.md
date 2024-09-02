@@ -19,7 +19,7 @@ if you have a class named `Assets` (all henry survivors will), code attempting t
 - update your unity project to version 2021.3.33
 - update your wwise project to v2023.1.4.8496 and rebuild your soundbanks
   - I had issues loading the soundbank through code, so I just cut that code and renamed my soundbank from .bnk to .sound and let r2api do it
-- if your weaver doesn't weave, make sure your post build is targeting the right destination (2.1 folder instead of 2.0) and throw this in your libs folder haha woops who put that there https://cdn.discordapp.com/attachments/1279030064192950382/1279663585189953577/netstandard.dll?ex=66d54315&is=66d3f195&hm=aabf2c9d2c7931a1fd4e044a960e0f755e2a3d0fd461c68453e9376855b3894d&
+- if your weaver doesn't weave, make sure your post build is targeting the right destination (2.1 folder instead of 2.0) and throw [this dll](https://cdn.discordapp.com/attachments/1279030064192950382/1279663585189953577/netstandard.dll?ex=66d54315&is=66d3f195&hm=aabf2c9d2c7931a1fd4e044a960e0f755e2a3d0fd461c68453e9376855b3894d&) in your libs folder haha woops who put that there 
 
 ## code changes
 - places that used `TemporaryOverlay` might need to be changed to `TemporaryOverlayInstance` instead
@@ -27,7 +27,8 @@ if you have a class named `Assets` (all henry survivors will), code attempting t
   - mastery skins give 10
   - some skill achievements give 3, some 5. check the game's achievements for more examples
   - On that, UnlockableAPI hasn't been updated to work with this. I believe it's ripperino for that. you should update your achievements to just use the registerachievementattribute. [Henry Tutorial](https://github.com/ArcPh1r3/HenryTutorial/wiki/Tutorial#6-unlockables-and-achievements) has a good way of doing this.
-- a lot of catalog.init functions have been changed to be coroutines returning `IEnumerator` intead of `void`. I'm not smart enough to summarize but there's discussion about it here https://discord.com/channels/562704639141740588/562704639569428506/1279478137004228650
+- a lot of catalog.init functions have been changed to be coroutines returning `IEnumerator` intead of `void`. I'm not smart enough to summarize but there's discussion about it [here](https://discord.com/channels/562704639141740588/562704639569428506/1279478137004228650)
+  - long story short, `yield return Orig()`
 - `DamageType` changed to `DamageTypeCombo` (due to the addition of `DamageTypeExtended` which is just `DamageType` again cause they ran out of room for more damagetypes
   - This doesn't affect r2api damageapi. that should be working the same. if you are seeing issues with that, report them
 
