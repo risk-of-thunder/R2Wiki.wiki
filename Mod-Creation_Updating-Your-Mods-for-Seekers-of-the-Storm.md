@@ -45,6 +45,7 @@ if you have a class named `Assets` (all henry survivors will), code attempting t
 you are verly likely going to be impacted by the framreate issues of the update/fixedupdate changes. There are a few things you can do to combat this.
 - in your entitystates, change any `fixedDeltaTime`s in your `FixedUpdate`s to be `deltaTime` instead.
 - if you have any custom `SkillDefs` with `OnFixedUpdate` code, do the same there
+
 If they end up reverting their changes and bringing these back to FixedUpdate, `deltaTime` will still return the same as `fixedDeltaTime`, so it should be good
 
 ## misc
