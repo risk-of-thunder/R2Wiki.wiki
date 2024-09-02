@@ -38,6 +38,7 @@ if you have a class named `Assets` (all henry survivors will), code attempting t
 - in `HenryMod.Modules.Prefabs`, change `characterModel.temporaryOverlays = new List<TemporaryOverlayInstance>();`
 - if you set up your `KinematicCharacterController` yourself, set the `playerCharacter` value to true for survivors.
   - Henry clones commando's body for his setup so you're likely not to need to
+- keep an eye out for any of your skills that may have "landing" behavior. changes to updates have made detecting this from entitystates inconsistent
 
 ## the dreaded deltatime
 you are verly likely going to be impacted by the framreate issues of the update/fixedupdate changes. There are a few things you can do to combat this.
