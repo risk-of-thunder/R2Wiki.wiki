@@ -40,6 +40,9 @@ if you have a class named `Assets` (all henry survivors will), code attempting t
 - if you set up your `KinematicCharacterController` yourself, set the `playerCharacter` value to true for survivors.
   - Henry clones commando's body for his setup so you're likely not to need to
 - keep an eye out for any of your skills that may have "landing" behavior. changes to updates have made detecting this from entitystates inconsistent
+- Chronic Expansion has code related for the item display added to CharacterBody. There will be buff related errors if your character doesn't have an item display for it. 
+  - Either add an item display, or rely on the FixInvincibleMithrix mod.
+  - hopefully I remove this section soon as gearbox fixes it
 
 ## the dreaded deltatime
 you are verly likely going to be impacted by the framreate issues of the update/fixedupdate changes. There are a few things you can do to combat this.
