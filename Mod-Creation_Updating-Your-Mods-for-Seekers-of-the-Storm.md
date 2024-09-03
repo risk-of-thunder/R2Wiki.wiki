@@ -31,8 +31,7 @@ if you have a class named `Assets` (all henry survivors will), code attempting t
   - mastery skins give 10
   - some skill achievements give 3, some 5. check the game's achievements for more examples
   - On that, UnlockableAPI hasn't been updated to work with this. I believe it's ripperino for that. you should update your achievements to just use the registerachievementattribute. [Henry Tutorial](https://github.com/ArcPh1r3/HenryTutorial/wiki/Tutorial#6-unlockables-and-achievements) has a good way of doing this.
-- a lot of catalog.init functions have been changed to be coroutines returning `IEnumerator` intead of `void`. I'm not smart enough to summarize but there's discussion about it [here](https://discord.com/channels/562704639141740588/562704639569428506/1279478137004228650)
-  - long story short, `yield return Orig()`
+- a lot of catalog.init functions have been changed to be coroutines returning `IEnumerator` instead of `void`. `yield return Orig()` instead of just `return orig()`
 - `DamageType` changed to `DamageTypeCombo` (due to the addition of `DamageTypeExtended` which is just `DamageType` again cause they ran out of room for more damagetypes
   - This doesn't affect r2api damageapi. that should be working the same. if you are seeing issues with that, report them
 
