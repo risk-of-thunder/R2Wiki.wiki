@@ -22,7 +22,10 @@ if you have a class named `Assets` (all henry survivors will), code attempting t
 - if your weaver doesn't weave, make sure your post build is targeting the right destination (2.1 folder instead of 2.0) and throw [this dll](https://cdn.discordapp.com/attachments/1279030064192950382/1279663585189953577/netstandard.dll?ex=66d54315&is=66d3f195&hm=aabf2c9d2c7931a1fd4e044a960e0f755e2a3d0fd461c68453e9376855b3894d&) in your libs folder haha woops who put that there 
 
 ## code changes
-- places that used `TemporaryOverlay` might need to be changed to `TemporaryOverlayInstance` instead
+- `TemporaryOverlay` changed to `TemporaryOverlayInstance`
+  - instead of `TemporaryOverlay overlay = someModelGameObject.AddComponent<TemporaryOverlay>();`
+    - `TemporaryOverlayInstance temporaryOverlayInstance = TemporaryOverlayManager.AddOverlay(someModelGameObject);`
+  - instead of destroying the component, now do `if(temporaryOverlayInstance != null) temporaryOverlayInstance.Destroy()`
 - Achievements now give lunar coins. `RegisterAchievementAttribute` now has a field for lunar coin rewards
   - mastery skins give 10
   - some skill achievements give 3, some 5. check the game's achievements for more examples
