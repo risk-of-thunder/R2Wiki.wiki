@@ -37,6 +37,7 @@ if you have a class named `Assets` (all henry survivors will), code attempting t
 - `BulletAttack.BulletHit` is pooled now. If, for whatever reason, you were instantiating any directly (with e.g. = default(BulletHit)), it'll now cause some weird NREs -- capable of, among other things, completely killing the BepInEx logger if you try to log it directly. 
   - This needs to be replaced with BulletAttack.GetBulletHit(), and probably something to clear the pool manually later if you aren't doing stuff during existing BulletAttack code
 - function `GenericSkill.OnFixedUpdate` now has a `float deltaTime` parameter
+- `EntityStateCatalog.InstantiateState` now needs `ref` before the `SerializableEntityStateType` parameter
 
 ## Character Stuff
 - some Effects and ProjectileGhosts are pooled now. 
