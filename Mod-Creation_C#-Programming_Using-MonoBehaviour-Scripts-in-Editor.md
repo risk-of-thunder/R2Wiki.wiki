@@ -23,15 +23,16 @@ Consider the next option if you want to use many RoR2 scripts.
 ## Option 2: Importing all RoR2 scripts
 Preferred if you are using many RoR2 scripts, namely if you are creating projectiles.
 
-This will take some setup, but if you are using components a lot, and if you want to work with projectiles, it is definitely worth it.
-
 If you are currently creating your mod in code, and only using Unity to build assetbundles, you can use ThunderKit to import the RoR2 codebase into your unity project, and you will have access to all unity components.  
+
+This will take some setup, but if you are using components a lot, and if you want to work with projectiles, it is definitely worth it.
 
 If you are creating a character using the Henry Template, refer to [this article](https://github.com/ArcPh1r3/HenryTutorial/wiki/Using-RoR2-Scripts-in-Unity-Editor-(Thunderkit-Import)).  
 
-[Here](https://risk-of-thunder.github.io/R2Wiki/Mod-Creation/Thunderkit/Getting-Started/) is a video guide on how to import thunderkit into unity. Once RoR2 is imported, you can build your assetbundle and continue building your mod in code like normal. You don't have to worry about the other thunderkit-specific stuff, unless you want to go that route.
+1. [Here](https://risk-of-thunder.github.io/R2Wiki/Mod-Creation/Thunderkit/Getting-Started/) is a video guide on how to import thunderkit into unity.
+1. Once RoR2 is imported, you can build your assetbundle and continue building your mod in code like normal. You don't have to worry about the other thunderkit-specific stuff, unless you want to go that route.
 
-If you are working with other people or in any case uploading your mod on github, make sure you .gitignore the RoR2 package. Otherwise, you are redistributing game assets and that's a big no-no.
+#### If you are working with other people or in any case uploading your mod on github, make sure you .gitignore the RoR2 package. Otherwise, you are redistributing game assets and that's a big no-no.
 
 ## Option Bonus: Just Use Thunderkit
 If you are more unity-minded, Thunderkit is an mod creating workflow where everything is in editor.
