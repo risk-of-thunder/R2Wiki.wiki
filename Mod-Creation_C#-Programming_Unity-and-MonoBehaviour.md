@@ -7,7 +7,6 @@ A MonoBehaviour is the main class you want to derive from to create your own Gam
 Generally when people say "component" they are talking about classes derived from MonoBehaviour, and visa versa.
 
 ## Constructing a MonoBehaviour
-don't
 
 ### Constructor
 Generally, you shouldn't use constructors in classes derived from MonoBehaviour. If you need to initialize something, do it in Awake.
