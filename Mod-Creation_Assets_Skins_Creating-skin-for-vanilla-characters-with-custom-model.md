@@ -88,7 +88,7 @@ If you're using a blender version older than blender 3.0, you may be able to jus
 
 This is where the guide diverges based on the whether or not you want to go the programming or non-programming route.
 
-Both routes require you to create a unity project though, so make a project using the unity version listed above. This project can be used for not just your current skin mod, but any additional skin mods you want to make in the future.
+Both routes require you to create a unity project though, so make a project using the unity version listed top of the page. This project can be used for not just your current skin mod, but any additional skin mods you want to make in the future.
 
 ## KEB's Skin Builder (Non-programming Route)
 
