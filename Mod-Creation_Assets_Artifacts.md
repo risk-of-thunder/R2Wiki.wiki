@@ -294,7 +294,7 @@ namespace YourNamespaceHere
 		private void MyArtifactEffect(Run run)
 		{
 			   if(NetworkServer.active && RunArtifactManager.instance.IsArtifactEnabled(MyArtifactDef))
-			  Chat.AddMessage("My Artifact has been enabled!"
+			  Chat.AddMessage("My Artifact has been enabled!")
 		}
 	}
 }
