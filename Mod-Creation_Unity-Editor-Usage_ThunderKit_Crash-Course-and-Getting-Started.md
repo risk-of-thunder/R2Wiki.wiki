@@ -372,11 +372,11 @@ You may appreciate a couple of new files in the folder.
 
 This is what our pipeline is doing:
 
-I. Build and Stage the selected manifest (ours)'s Assemblies, using a Release flag and staging debug databases for logging purposes.
-II. Build and Stage the selected manifest (ours)'s AssetBundles, utilizing no compression and building for Windows
-III. Stage the selected manifest (ours)'s Files. (README, CHANGELOG, icon, etc)
-IV. Stage the selected manifest (ours)'s manifest.json file
-V. Copy all of the selected manifest (ours)'s file located within "ManifestPluginStaging" to "DeploymentFolder"
+    I. Build and Stage the selected manifest (ours)'s Assemblies, using a Release flag and staging debug databases for logging purposes.
+    II. Build and Stage the selected manifest (ours)'s AssetBundles, utilizing no compression and building for Windows
+    III. Stage the selected manifest (ours)'s Files. (README, CHANGELOG, icon, etc)
+    IV. Stage the selected manifest (ours)'s manifest.json file
+    V. Copy all of the selected manifest (ours)'s file located within "ManifestPluginStaging" to "DeploymentFolder"
 
 ![image](https://github.com/user-attachments/assets/bd2f48e7-5898-4c9c-9c06-bcf50cc082bd)
 
