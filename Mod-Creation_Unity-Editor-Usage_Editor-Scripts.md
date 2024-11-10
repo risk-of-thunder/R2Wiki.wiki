@@ -186,3 +186,21 @@ To ensure proper saving of our modified asset, we can utilize ``EditorUtility.Se
     }
 
 Of course, it is worth mentioning that any code encapsulated by the ``#if UNITY_EDITOR`` statement will not be present in builds of your content.
+
+## IMGUI UI in Visual Elements
+
+Sometimes you may encounter the need to utilize IMGUI inside an UI created with Visual Elements. This can be due to some limitation of UIElements that hasnt been developed yet, or for ease of utilization of certain features such as dropdown menus.
+
+For situations like this, you can utilize the ``IMGUIContainer`` element, which is a special VisualElement that can be used to draw UI using IMGUI.
+
+    public void SetupElement(VisualElement rootElement)
+    {
+        rootElement.Add(new IMGUIContainer(MyIMGUIMethod);
+    }
+
+    private void MyIMGUIMethod()
+    {
+        EditorGUILayout.LabelField("This label was written using IMGUI!");
+    }
+
+Due to limitations, you cannot use Visual Elements in an IMGUI UI
