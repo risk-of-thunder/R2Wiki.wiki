@@ -48,6 +48,7 @@ RoR2EditorKit comes bundled with a total of 7 inspector subclasses. These are th
 The ``Inspector<T>`` is the base class for any and all of RoR2EditorKit's editors, the package uses the word "Inspector" to refer to any ``UnityEditor.Editor`` for distinction purposes.
 
 Features:
+
 * Access to a EditorSettingCollection for the inspector for both Project and Preference settings
 * A way to both enable and disable said inspector, enabling and disabling inspectors is one of the key features of RoR2EditorKit. When an inspector is disabled it uses the default inspector.
 * Generic callbacks when the inspector is enabled or disabled
@@ -62,6 +63,7 @@ If youre going to inherit from the Inspector class, you'll need to implement a w
 The ``ScriptableObjectInspector<T>`` inherits from ``Inspector<T>`` and its used for creating an Inspector for a Scriptable Object.
 
 Features:
+
 * Implements a toggle for enabling and disabling the inspector, this toggle is placed on the Header of the inspector.
 
 You'll still need to implement your UI manually, or alternatively, inherit from either of the 2 following inspector types.
@@ -71,6 +73,7 @@ You'll still need to implement your UI manually, or alternatively, inherit from 
 The ``IMGUIScriptableObjectInspector<T>`` inherits from ``ScriptableObjectInspector<T>`` and its used for creating an Inspector for a ScriptableObject using IMGUI.
 
 Features:
+
 * Handles the creation of an IMGUIContainer which will be used to render your UI
 
 You can implement your IMGUI UI inside the ``DrawIMGUI()`` method.
@@ -80,6 +83,7 @@ You can implement your IMGUI UI inside the ``DrawIMGUI()`` method.
 The ``VisualElementScriptableObjectInspector<T>`` inherits from ``ScriptableObjectInspector<T>`` and its used for creating an Inspector for a ScriptableObject using Visual Elements.
 
 Features:
+
 * Automatically obtains an UXML instance based off the inspector's name, this UXML instance will be used as the actual UI, which then the inspector passes to an abstract method for initialization.
 * A method that you can override to validate if a specified path corresponds to your inspector.
 
@@ -88,6 +92,7 @@ Features:
 The ``ComponentInspector<T>`` inherits from ``Inspector<T>`` and its used for creating an Inspector for a Component or MonoBehaviour.
 
 Features:
+
 * Implements a toggle for enabling and disabling the inspector, this toggle is placed right at the beginning of the component's inspector UI
 
 You'll still need to implement your UI manually, or alternatively, inherit from either of the 2 following inspector types.
@@ -97,6 +102,7 @@ You'll still need to implement your UI manually, or alternatively, inherit from 
 The ``IMGUIComponentInspector<T>`` inherits from ``ComponentInspector<T>`` and its used for creating an Inspector for a Component or MonoBehaviour using IMGUI.
 
 Features:
+
 * Handles the creation of an IMGUIContainer which will be used to render your UI
 
 You can implement your IMGUI UI inside the ``DrawIMGUI()`` method.
@@ -106,6 +112,7 @@ You can implement your IMGUI UI inside the ``DrawIMGUI()`` method.
 The ``VisualElementComponentInspector<T>`` inherits from ``ComponentInspector<T>`` and its used for creating an Inspector for a Component or MonoBehaviour using Visual Elements.
 
 Features:
+
 * Automatically obtains an UXML instance based off the inspector's name, this UXML instance will be used as the actual UI, which then the inspector passes to an abstract method for initialization.
 * A method that you can override to validate if a specified path corresponds to your inspector.
 
@@ -120,6 +127,7 @@ The ``ExtendedPropertyDrawer<T>`` is the base class for any and all of RoR2Edito
 The TypeParam <T> can be used to specify what kind of value this PropertyDrawer is Drawing. For example, you can use <SkillDef.Variant> to specify that the Property drawer draws a Variant Skill Def. Or you can use <SomePropertyAttribute> to specify the PropertyDrawer is used for drawing a PropertyAttribute (IE: [Range])
 
 Features:
+
 * Access to a EditorSettingCollection for the PropertyDrawer for both Project and Preference settings
 * Easy access to the Data youre drawing by using the ``propertyDrawerData`` property.
 * Easy access for creating and setting Editor Settings.
@@ -129,6 +137,7 @@ Features:
 The ``IMGUIPropertyDrawer<T>`` inherits from ``ExtendedPropertyDrawer<T>``and its used for drawing Property Drawers using IMGUI.
 
 Features:
+
 * Utility methods for drawing properties using the non automatic layout GUI system
 
 Due to the nature of IMGUI in PropertyDrawers, you cannot use ``EditorGUILayout`` for drawing IMGUI, you'll need to use ``EditorGUI`` instead.
@@ -138,6 +147,7 @@ Due to the nature of IMGUI in PropertyDrawers, you cannot use ``EditorGUILayout`
 The ``VisualElementPropertyDrawer<T>`` inherits from ``ExtendedPropertyDrawer<T>`` and its used for creating a PropertyDrawer using Visual Elements
 
 Features:
+
 * Automatically obtains an UXML instance based off the PropertyDrawer's name, this UXML instance will be used as the actual UI, which then the PropertyDrawer passes to an abstract method for initialization.
 * A method that you can override to validate if a specified path corresponds to your PropertyDrawer.
 
@@ -150,6 +160,7 @@ RoR2EditorKit comes bundled with a total of 5 EditorWindow subclasses. These are
 The ``ExtendedEditorWindow`` is the base class for any and all of RoR2EditorKit's Editor Windows.
 
 Features:
+
 * Access to a EditorSettingCollection for the Window for both Project and Preference settings
 * Implementation of Serialized Object binding for ease of creation of UI
 * Generic callbacks for Serialized Object manipulation
@@ -172,6 +183,7 @@ Features:
 The ``IMGUIObjectEditingEditorWindow<T>`` inherits from ``ObjectEditingEditorWindow<T>`` and it's used for creating an Editor Window for editing a single object using IMGUI
 
 Features:
+
 * Allows the creation of the UI using only IMGUI
 
 #### VisualElementObjectEditingEditorWindow<T<T>> (T : UnityEngine.Object)
@@ -179,6 +191,7 @@ Features:
 The ``VisualElementObjectEditingEditorWindow<T>`` inherits from ``ObjectEditingEditorWindow<T>`` and it's used for creating an Editor Window for editing a single object using Visual Elements
 
 Features:
+
 * Automatically obtains an UXML instance based off the EditorWindow's name, this UXML instance will be used as the actual UI, which then the EditorWindow passes to an abstract method for initialization.
 * A method that you can override to validate if a specified path corresponds to your EditorWindow.
 
@@ -189,6 +202,7 @@ The ``EditorWizardWindow`` inherits from ``ExtendedEditorWindow`` and its used f
 Unlike ``ObjectEditingEditorWindow``s, an EditorWizardWindow works exclusively with Visual Elements, albeit IMGUI can still be used by using ``IMGUIContainers``
 
 Features:
+
 * A Header, Center and Footer pre-created by RoR2EditorKit that displays the wizard's name, your UI content, and buttons for closing and running the wizard
 * A Progress bar that can be used to accurately display the progress of the wizard
 * Automatically obtains an UXML instance based off the EditorWizardWindow's name, this UXML instance will be used as the actual UI, which then the EditorWizardWindow passes to an abstract method for initialization.
@@ -278,6 +292,7 @@ This part will cover how to implement your own EditorSettingProvider to the mana
     }
 
 Some things to note:
+
 * The InitializeOnLoad decorated attribute is used for initializing and adding the instance of the ScriptableSingleton to the EditorSettingManager. which is how you can expose your provider to the system.
 * For a ScriptableSingleton to work properly in the editor you need to decorate the class with a ``[FilePath]`` attribute, more information about this attribute can be found [here](https://docs.unity3d.com/2021.3/Documentation/ScriptReference/FilePathAttribute.html)
 
