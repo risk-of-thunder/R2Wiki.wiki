@@ -76,36 +76,46 @@ Now all you have to do is select all meshes and press Ctrl+J to merge them toget
 Done.
 NOTE: Don't forget to save your baked texture, because unless you have selected to save External Data you will lose it!
 
-![](https://cdn.discordapp.com/attachments/749076478146117733/815784113130438666/unknown.png)
+![image](https://github.com/user-attachments/assets/9d5c85f5-7311-4145-aa4f-5cae4408736a)
 
 ## Merging textures
+
 This one is simple and easy, just time consuming. 
+
 First thing we're gonna do is get all the textures loaded in Photoshop (or whatever other image editing software you have).
+
 We're gonna set them side by side or on top of eachother (preferably side by side to make it easier later).
 
-![](https://cdn.discordapp.com/attachments/749076478146117733/815785168786030643/unknown.png)
+![image](https://github.com/user-attachments/assets/d9d303b2-93b7-4d69-b8b5-e1c9f1baa789)
 
 Write down the canvas size, we're gonna need it later.
+
 Now in blender, make sure you have the separated meshes each with their own material.
+
 Select a mesh, and add the new texture (with all merged textures) to the texture node and link it to your shader.
 
-![](https://cdn.discordapp.com/attachments/749076478146117733/815785815249911839/unknown.png)
+![image](https://github.com/user-attachments/assets/7ff58531-34b1-4c7c-a575-1c669d61cc42)
 
 Go into Edit Mode and select all, and have a UV Editing window open. There we will rescale the UV to fit the new texture, also you'll notice the UV will get stretched.
+
 Shiva's face texture (by itself) has the size of 2048x2048, and since I merged the textures side by side I only have to rescale the X axis of the UV.
-I'll get the width of the original texture (2048) and divide by the width of the new merged texture which in my case is 5120. The result is 0.4, and that is what I will rescale the X axis of my UV by. 
+
+I'll get the width of the original texture (2048) and divide by the width of the new merged texture which in my case is 5120. The result is 0.4, and that is what I will rescale the X axis of my UV by.
+
 In the UV Editing tab have your entire UV selected and press S+X and input the value you got, then drag the UV by pressing G+X until it matches the texture.
 
-![](https://cdn.discordapp.com/attachments/749076478146117733/815790760930181130/unknown.png)
+![image](https://github.com/user-attachments/assets/e9872e23-fa30-4555-a1e5-3ceabb9e8082)
 
-![](https://cdn.discordapp.com/attachments/749076478146117733/815790909529915411/unknown.png)
+![image](https://github.com/user-attachments/assets/96b2a139-88b0-4bff-960e-90faa9b2e19f)
 
 Do that for every mesh, then merge them by pressing Ctrl+J and you're done.
-After you merged you texture, it will probably be above 2k if your model is a real well done HD model. So we can compress it a bit in unity, after importing. I recommend only reducing it's max size, no need for compression, unless your texture is like 15-30 MB.
 
-![](https://cdn.discordapp.com/attachments/749076478146117733/815794623791366154/unknown.png)
+After you merged you texture, it will probably be above 2k if your model is a real well done HD model.
 
-That's it, I hope this guide helped you get your mods going and you learned something new. 
+So we can compress it a bit in unity, after importing. I recommend only reducing it's max size, no need for compression, unless your texture is like 15-30 MB.
+
+![image](https://github.com/user-attachments/assets/bd93d9c5-291d-4e69-9fc3-e8e6c7caa529)
+
+That's it, I hope this guide helped you get your mods going and you learned something new.
+
 Any questions can be directed to breadguy#5000, knowledge about everything is known and no question will be unanswered. Thank you bb.
-
-
