@@ -2,6 +2,8 @@
 
 This tutorial outlines the basic steps of how to create an item, use 3d assets, and implement its behaviour.
 
+---
+
 Warning: Some parts of this tutorial are outdated:
 
 - The CustomItem C# project.
@@ -9,6 +11,8 @@ Warning: Some parts of this tutorial are outdated:
 - The way of loading assets, outdated embedded assets technique instead of just putting files next to your bepinex plugin dll.
 
 - The way the assetbundle is made should be done through the Unity Official AssetBundle Browser or by using ThunderKit
+
+---
 
 The [boilerplate mod](https://github.com/risk-of-thunder/r2boilerplate) implements a very simple item, so using it as a reference point is useful.
 
