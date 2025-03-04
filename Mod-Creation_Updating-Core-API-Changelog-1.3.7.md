@@ -70,6 +70,7 @@ Various entity states related to the boss fight make changes in fields and metho
 
 ## Damage Source Equipment
 - There is now a new ``DamageSource`` type called ``Equipment``. This is a flag that tracks damage done by an equipment.
+- This is not included in the already existing ``SkillMask``.
 
 ## Other API Changes
 - ``RoR2.CharacterBody.OnShardDestroyed`` changed its method signature.
