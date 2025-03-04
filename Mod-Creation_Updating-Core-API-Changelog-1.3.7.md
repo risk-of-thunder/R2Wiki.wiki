@@ -76,3 +76,6 @@ Various entity states related to the boss fight make changes in fields and metho
 - ``RoR2.Stage.FixedUpdate`` has been renamed to ``Update``.
 - ``RoR2.TeleportOnLowHealthBehavior`` removed ``timesAddedThisLevel``.
 - ``RoR2.UI.ChatBox.Show`` changed its method signature.
+
+## Credits
+- Writing: JaceCascade and Chinchi
