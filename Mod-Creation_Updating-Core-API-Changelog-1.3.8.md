@@ -27,6 +27,8 @@ Most, if not all EntityStates for each of the DLC2 characters were changed to so
   - Removed `CookingFlambe`
 - RoR2.SceneDef
   - Added `preventStageAdvanceCounter`. This seemingly just prevents a scene from bumping the stage counter. (Tooltip describing the field is wrong)
+- RoR2.CharacterBody
+  - Removed `damageFromRecalculateStats`
 
 
 ## Chef
