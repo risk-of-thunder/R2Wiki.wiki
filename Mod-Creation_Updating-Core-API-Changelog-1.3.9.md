@@ -117,6 +117,8 @@ An asset's UnloadType cannot be demoted. You cannot change an asset to go from `
 ## ItemDisplayRuleSet
 IDRS items can now be loaded on demand- however, they still use direct references at the present moment. ItemDisplayRuleSets can now also accept a direct or addressable reference for both Key Assets and Display Prefabs.
 
+Do note that if you choose to remain on old system of loading assets directly into followerPrefab via Addressables for base game items then set `followerPrefabAddress` to `new AssetReferenceGameObject("")` otherwise game will throw an error on item pickup and no display will be shown.
+
 ## NetworkPreloadManager
 A networked singleton that handles preload requests.
 - Survivors
