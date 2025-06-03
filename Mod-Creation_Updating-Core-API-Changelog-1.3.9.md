@@ -38,6 +38,8 @@ Characters **DO NOT** need to use the new ``SkinDef`` system to appear in game. 
 
 Avatars and RuntimeAnimatorControllers are now kept as Addressable References inside the ``ModelSkinController``
 
+Display Prefabs now contain ``ModelSkinController``s, Skins added to a survivor's body's ``ModelSkinController`` should be added to the Survivor's display's ``ModelSkinController`` and match the body's skin  order.
+
 ### Misc
 
 New ``CharacterMaster.PreloadAssets()``. Used to request a master to start preloading its assets.
