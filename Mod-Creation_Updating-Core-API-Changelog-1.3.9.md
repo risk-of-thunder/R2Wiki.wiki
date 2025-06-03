@@ -1,3 +1,5 @@
+# Core API Changelog 1.3.9 ‐ Memory Optimization Update
+
 # Memory Optimization
 
 ## Overview
