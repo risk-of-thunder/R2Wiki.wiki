@@ -73,7 +73,7 @@ There are multiple parts of a skill, the actual definition (SkillDef), the Skill
       ContentAddition.AddSkillDef(skillDef);
     }
 ```
-### Getter Hooks
+## Getter Hooks
 HookGen doesn't generate `On` or `IL` hooks for getters, so if you want to hook a getter for extra you'll have to create it yourself. This example uses the `cost` attribute in the `DirectorCard` class which you can check using a decompiler (dnspy/ilspy)
 ```
 // These go into your Awake function
