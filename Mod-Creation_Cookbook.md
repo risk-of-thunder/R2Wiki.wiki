@@ -96,3 +96,199 @@ This is assuming you already have the Unity editor installed as well as a projec
 - The bundle by default will be in `ProjectName -> Library -> com.unity.addressables -> aa -> Windows -> StandaloneWindows64` with a long name including "defaultlocalgroup", you can rename this bundle to use in your mod.
 
 For these steps along with example pictures, it's in the modding discord [here](https://discord.com/channels/562704639141740588/562704639569428506/1409744488762703983)
+
+## Releasing your mod
+
+_This is an aggregation of other content scattered around, with additional info_
+
+Some of this content also exists in Creating Asset Translation, but is more specific to language based mods.
+
+### Building Your Mod
+
+In Visual Studio, you can right click on your solution and hit `Build`, or use the shortcut `Ctrl+Shift+B`.
+
+This will generate a `.dll` file.
+
+### Testing Unpackaged Mod
+
+Right click your solution and click `Open Folder in File Explorer`.
+
+Go to the folder, `bin`, `Debug`, `netstandard2.0`, and your `.dll` file should appear.
+
+* To test it, in your mod manager, go to `Settings`, `Browse profile folder`, and navigate over to `BepInEx`, `plugins`. 
+* Copy your `.dll` file into the `plugins` folder, then launch the game.
+  * You should place your `.dll` in a directory within that plugins folder (see the other plugins and how they do it). 
+
+Once you are happy with your mod, we'll prepare it for uploading to [Thunderstore](https://thunderstore.io/)
+
+### Packaging your mod
+
+At a high level we need to place these things in a zip, but we will prepare them in a folder:
+
+* Thunderstore files
+* Your `dll` and dependencies`
+
+Here's the structure you should end up with, pre-zipping things:
+
+```
+ParentFolderWeWillNotZip/
+  icon.png
+  manifest.json
+  README.md
+  CHANGELOG.md
+  YourModName/
+    YourModName.dll
+    your_asset_bundle.bundle
+```
+
+* Select all of the files, your inner folder, and zip them. 
+* When you open your zip, those files should appear with the same structure. 
+  * If they are inside a folder, Thunderstore won't see them. 
+  * Then simply head on over to the Upload page, select the `.zip` file, fill out other data and submit.
+
+### ⚠️ Double check your package
+
+* I recommend making a new profile where you install your mod from the packaged version (zip) , this will help catch any snafus with
+placing things in the wrong directory (sound banks / asset bundles)
+
+Some helpful notes and caveats about the files below.
+
+### Thunderstore files
+
+* Refer to the [Thunderstore Guidelines](https://thunderstore.io/package/create/docs/) for specific files needed when uploading a mod
+  * :warning: These file names are sensitive
+
+#### manifest.json
+
+* Make sure you include your dependencies here
+* To find the dependency string for your mod, you can view that on that mod's page.
+  * Example for [LanguageAPI](https://thunderstore.io/package/RiskofThunder/R2API_Language/) would give us `RiskofThunder-R2API_Language-1.0.1` (at time of writing)
+
+#### Readme
+
+This is the up front documentation for your mod.
+
+1. Uses the **validator** to check your markdown
+2. Image links _must_ be external at the moment, you cannot refer to them within a directory in your mod
+
+#### icon.png
+
+This is the logo for your mod, remember how users will view what you place, often times humans will prefer a human generated icon (even if ugly) over whatever gemini gave you (especially if you leave the AI watermark.......)
+
+#### Changelog
+
+Captures changes to your mod, be a good steward and include this.
+
+### Your mod's logic and assets
+
+* Nest these under a directory with your mod's name
+* R2ModMan will also unpack any inner directories within that directory, so your asset bundle resolution may have to deal with the bundle existing as a sibling to the `.dll` rather than a child of the directory.
+
+## Updating the mod
+
+* In your project, it's important to increment the `PluginVersion` number.
+* Outside of that, you simply need to increment the version number in your `manifest.json` file, zip everything, and upload again.
+
+## Helpful Scripts
+
+Here's a couple of the scripts/build tools I've used to make all of this simpler.
+
+### Release build step
+
+In VisualStudio, I have a separate build target called `Release` that does the packaging and zipping for me.
+
+It requires a couple of things:
+
+1. Updating your property group to include your base name and a version
+```xml
+	<PropertyGroup>
+		<TargetFramework>netstandard2.1</TargetFramework>
+		<LangVersion>preview</LangVersion>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+		<!-- For thunderstore package setup -->
+		<Version>0.1.2</Version>
+		<PackageBaseName>YourCoolMod</PackageBaseName>
+	</PropertyGroup>
+```
+2. Your files for the Thunderstore parts need to exist in some directory, we will copy them to the final product
+```
+  ThunderstoreFiles/
+    icon.png
+    README.md
+    manifest.json
+    CHANGELOG.md
+```
+
+
+```xml
+	<Target Name="Release_Package" AfterTargets="Build" Condition="'$(Configuration)'=='Release'">
+		<PropertyGroup>
+			<!-- $(TargetDir) already points to bin\Release\netstandard2.1\ -->
+                        <!-- This creates the parent dir , the one we do not zip -->
+			<PackageDir>$(TargetDir)Package\</PackageDir>
+
+
+                        <!-- Where your thunderstore files live -->
+			<ThunderstoreMeta>$(ProjectDir)\ThunderstoreMeta\</ThunderstoreMeta>
+
+                        <!-- To create and place our dll in an inner folder -->
+			<InnerFolder>$(PackageBaseName)\</InnerFolder>
+			<InnerDest>$(PackageDir)$(InnerFolder)</InnerDest>
+
+			<!-- From MyMod_0.0.0 to MyMod_0_0_0 -->
+			<PackageName>$(PackageBaseName)_$([System.String]::Copy('$(Version)').Replace('.','_'))</PackageName>
+			<ZipPath>$(TargetDir)$(PackageName).zip</ZipPath>
+		</PropertyGroup>
+
+		<!-- Clean fresh -->
+		<RemoveDir Directories="$(PackageDir)" Condition="Exists('$(PackageDir)')" />
+		<MakeDir Directories="$(PackageDir)" />
+
+		<!-- DLL In inner folder -->
+		<ItemGroup>
+			<DllFiles Include="$(TargetPath)" />
+		</ItemGroup>
+		<Copy SourceFiles="@(DllFiles)" DestinationFolder="$(InnerDest)" SkipUnchangedFiles="true" />
+
+		<!-- Thunderstore Mod Extras -->
+		<ItemGroup>
+			<ThunderstoreFiles Include="$(ThunderstoreMeta)README.md" Condition="Exists('$(ThunderstoreMeta)README.md')" />
+			<ThunderstoreFiles Include="$(ThunderstoreMeta)manifest.json" Condition="Exists('$(ThunderstoreMeta)manifest.json')" />
+			<ThunderstoreFiles Include="$(ThunderstoreMeta)icon.png" Condition="Exists('$(ThunderstoreMeta)icon.png')" />
+			<ThunderstoreFiles Include="$(ThunderstoreMeta)CHANGELOG.md" Condition="Exists('$(ThunderstoreMeta)CHANGELOG.md')" />
+		</ItemGroup>
+
+		<!-- copy our files -->
+		<Copy SourceFiles="@(ThunderstoreFiles)" DestinationFolder="$(PackageDir)" SkipUnchangedFiles="true" />
+
+		<!-- Asset bundles -->
+		<ItemGroup>
+			<AssetBundles Include="$(ProjectDir)\assetbundles\mybundle.bundle" />
+		</ItemGroup>
+		<!-- Has to land next to dll -->
+		<Copy SourceFiles="@(AssetBundles)" DestinationFolder="$(InnerDest)" SkipUnchangedFiles="true" />
+
+		<!-- Zipadelphia -->
+		<Delete Files="$(ZipPath)" ContinueOnError="true" Condition="Exists('$(ZipPath)')" />
+		<ZipDirectory SourceDirectory="$(PackageDir)" DestinationFile="$(ZipPath)" Overwrite="true" />
+		<Message Text="Packaged $(ZipPath)" Importance="High" />
+	</Target>
+```
+
+This should result in the following structure in your `bin/Release/netstandard2.1` directory
+
+```
+Package/
+  CHANGELOG.md
+  icon.png
+  manifest.json
+  README.md
+  MyMod/
+   MyMod.dll
+   mybundle.bundle
+
+MyMod_0_0_0.zip
+```
+
+That zip file should be enough to upload to Thunderstore 🤞 
