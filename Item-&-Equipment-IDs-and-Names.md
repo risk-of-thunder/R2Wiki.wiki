@@ -1,5 +1,6 @@
 # Format
 [ Internal Code Name ]  [ Displayed Item Name ]
+
 # Items
 * AACannon  (ITEM_AACANNON_NAME)
 * AdaptiveArmor  (ITEM_ADAPTIVEARMOR_NAME)
