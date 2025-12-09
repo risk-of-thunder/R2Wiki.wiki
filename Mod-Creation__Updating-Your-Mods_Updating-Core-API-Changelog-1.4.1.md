@@ -50,9 +50,8 @@ Some enums have inserted new values in the middle of the list order, effectively
 - CharacterMaster
     - The logic for revival items has moved from `OnBodyDeath` to `TryReviveOnBodyDeath` so any hooks relevant to that may need updating.
 
-- CostTypeCatalog
+- CostTypeDef
     - Added back `results` that 1.4.0 had removed
-        - TODO check that this was there in 1.3.9
 
 - ItemDef
     - Changed the signature of `HandleDuplicator(ItemIndex, CharacterBody)` -> `HandleDuplicator(ItemIndex, CharacterBody, float)`
