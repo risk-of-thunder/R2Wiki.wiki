@@ -76,14 +76,14 @@ The script requires your assembly definition to have `Unity.Addressables` and `U
 
 <img width="550" height="363" alt="image" src="https://github.com/user-attachments/assets/99efbb2f-e7a4-4115-81c5-665f3858003c" />
 
-Add an empty object to your scene, either drag your script to it or add the script via `Add Component` button and you are basically done. Now press Play button at the top of your window. However your editor might crash. 
+Add an empty object to your scene, either drag your script to it or add the script via `Add Component` button and you are basically done. Now press the Play button at the top of your window. However your editor might crash. 
 
 ### Fixing Play Mode Crash
 This is a thing introduced with Alloyed Collective, Gearbox added `Unity.Burst` to RoR2 and obviously we import it together with the rest of the libraries. However, shipped `Burst` dlls are not compatible with Editor and causes crashes. To fix it, first go to `Packages\Risk of Rain 2`, find `Unity.Burst.dll` and `Unity.Burst.Unsafe.dll` and delete them. After that go to `Packages` folder of your project, open `manifest.json` and add the following line to your dependencies
 
 `"com.unity.burst": "1.8.21",`
 
-Save the file and go back to the project, it should reload and import Burst library from the package manager. With that you should have Play mode now working.
+Save the file and go back to the project, it should reload and import the Burst library from the package manager. With that you should have Play mode now working.
 
 ### Play Mode Material Editing
 We are now in Play mode. I would recommend instantly pressing Pause to not waste your PC's power since chances are you are not running any game's logic anyway. Do note that **nothing you do on the scene is saved in Play mode.** This is normal Unity behaviour and it plays to our advantage. Since nothing is saved, the fact that we load and replace shaders for each instance of material on the scene does not affect our assets and we have basically zero chance of our project bricking or losing references like it could happen if you were to actually try and reference game's assets via fields (this is a real thing but do not try this if you do not want your project to brick on restart). 
@@ -92,17 +92,17 @@ Here is an example of working Triplanar shader in editor with this method
 
 <img width="1606" height="1106" alt="image" src="https://github.com/user-attachments/assets/63cca0dd-c3c7-4727-9ecb-17b2e09932cc" />
 
-You can edit values and they will be reflected on your material in real time. However, as stated before, they will not be transfered to your existing asset material, both because no changes are saved in Play mode and because you are not actually editing the asset but separate instance of an asset that was created when we swapped shaders. To save our changes we need to move them to our material asset and doing it by hand it fairly tedious. So instead we are just gonna copy the values.
+You can edit values and they will be reflected on your material in real time. However, as stated before, they will not be transferred to your existing asset material, both because no changes are saved in Play mode and because you are not actually editing the asset but a separate instance of an asset that was created when we swapped shaders. To save our changes we need to move them to our material asset and doing it by hand is fairly tedious. So instead we are just gonna copy the values.
 
-First, right click on Inspector header, go to `Add Tab - Inspector`, this will add new Inspector window.
+First, right click on the Inspector header, go to `Add Tab - Inspector`, this will add a new Inspector window.
 
 <img width="500" height="462" alt="image" src="https://github.com/user-attachments/assets/91194fba-50c0-4183-921d-16d4b1f0788d" />
 
-With second Inspector window created move it so you have two Inspectors active at the same time.
+With a second Inspector window created, move it so you have two Inspectors active at the same time.
 
 <img width="987" height="647" alt="image" src="https://github.com/user-attachments/assets/f1c2ee64-7dd0-4ab9-8824-d0d890431eb0" />
 
-Select your asset material in your Project window and press Lock button on one of the Inspectors.
+Select your asset material in your Project window and press the Lock button on one of the Inspectors.
 
 <img width="435" height="155" alt="image" src="https://github.com/user-attachments/assets/915b0068-b023-45a4-9cf8-1fffe119c6eb" />
 
@@ -122,23 +122,23 @@ Now after existing Play mode you might encounter an issue where all your materia
 
 <img width="1606" height="1106" alt="image" src="https://github.com/user-attachments/assets/4de94012-0615-4cde-8546-88b128e6805f" />
 
-I am not 100% sure what causes this since it doesn't happen all the time, however the fix is simple. Find any script that you have (in this instance we are going to use our `ReplaceShaders` script) in Project window, right click it and select Reimport. This reloads the project and fixes the material issues. My guess that this is related to Thunderkit since Thunderkit has a funny habit of making all materials invisible sometimes on building the pipeline.
+I am not 100% sure what causes this since it doesn't happen all the time, however the fix is simple. Find any script that you have (in this instance we are going to use our `ReplaceShaders` script) in the Project window, right click it and select Reimport. This reloads the project and fixes the material issues. My guess is that this is related to Thunderkit since Thunderkit has a funny habit of making all materials invisible sometimes on building the pipeline.
 
 ### Decalicious
 
-Decalicious is a library RoR2 uses for making decals. We don't really have a full access to it, on top of it being depricated. There is a package for appropriate version of Decalicious for use in editor that floats around but you will have to find it yourself if you want to use the full library. In this tutorial we are just gonna use stubbed shaders. 
+Decalicious is a library RoR2 uses for making decals. We don't really have full access to it, on top of it being deprecated. There is a package for the appropriate version of Decalicious for use in editor that floats around but you will have to find it yourself if you want to use the full library. In this tutorial we are just gonna use stubbed shaders. 
 
-To create a decal, add `Decal` component to any object on your scene, this will all automatically add `Mesh Renderer` and `Mesh Filter`. Select Unity Cube as `Mesh Filter` and add your Decalicious material (usually `DecaliciousDeferredDecal`) to `Mesh Renderer` and `Decal` component. Start Play mode, you might notice there is no decal being rendered. That's because while your `Mesh Renderer` material has been replaced, `Decal` still uses stubbed material (note lack of `Instance` for `Decal` material).
+To create a decal, add a `Decal` component to any object on your scene, this will all automatically add `Mesh Renderer` and `Mesh Filter`. Select Unity Cube as `Mesh Filter` and add your Decalicious material (usually `DecaliciousDeferredDecal`) to the `Mesh Renderer` and `Decal` components. Start Play mode, you might notice there is no decal being rendered. That's because while your `Mesh Renderer` material has been replaced, `Decal` still uses stubbed material (note lack of `Instance` for `Decal` material).
 
 <img width="751" height="951" alt="image" src="https://github.com/user-attachments/assets/14538691-353c-46c1-a2d4-184cb74bbce3" />
 
-So to fix this we right click on `Mesh Renderer` material, select `Copy` and then right click on `Decal` material and select `Paste`. This will also fill `Render Mode` with appropriate value depending on material's shader (in this instance - Deferred). Now we have a working decal in Editor.
+So to fix this we right click on `Mesh Renderer` material, select `Copy` and then right click on `Decal` material and select `Paste`. This will also fill `Render Mode` with appropriate value depending on the material's shader (in this instance - Deferred). Now we have a working decal in Editor.
 
 <img width="1866" height="829" alt="image" src="https://github.com/user-attachments/assets/daa775e9-9373-439d-8c0b-28600f15b5be" />
 
 Remember, that any changes to scene objects in Play mode are not saved, I repeat this here because it is doubly important for decals, since unlike materials you will move it around to place the decal where you want it to be, doing this prior to having working shaders is problematic to say the least since all you have to work is a cube. To remedy this, you can click on 3 dots in your `Transform`, select `Copy - Component`, exit Play mode and then again click on 3 dots in your `Transform`, this time selecting `Paste - Component Values`.
 
-One thing I will note about Decalicious - game uses a special mesh called DecalCube for setting up decals, and if you have it in your project then it will be automatically added as a mesh in `Mesh Filter` when adding `Decal` component. I am not sure how important this is, since I don't see any visual differences between Unity Cube and DecalCube, but something to note. You can get DecalCube by exporting the game into Unity Project. 
+One thing I will note about Decalicious - the game uses a special mesh called DecalCube for setting up decals, and if you have it in your project then it will be automatically added as a mesh in `Mesh Filter` when adding the `Decal` component. I am not sure how important this is, since I don't see any visual differences between Unity Cube and DecalCube, but something to note. You can get DecalCube by exporting the game into Unity Project. 
 
 ## Credits
-* Groove_Salad for [ShaderSwapper](https://github.com/Priscillalala/ShaderSwapper) code that was use as basis for ReplaceShaders script
+* Groove_Salad for [ShaderSwapper](https://github.com/Priscillalala/ShaderSwapper) code that was used as basis for ReplaceShaders script
