@@ -380,8 +380,19 @@ Basically, this tells thunderkit to use the specified constant string (in this c
 ## Linux Issues
 Thunderkit on linux tends to run into some issues, but once setup works just as well as on Windows. 
 
+### No usable verison of libssl was found
+
+![Error in Unity](https://github.com/user-attachments/assets/f326a692-b516-4807-8070-61976efcf6a6)
+
+This is a general unity error that occurs *typically* due to libssl being too new (see [this Stack Overflow post for more details](https://stackoverflow.com/questions/72108697/when-i-open-unity-and-make-something-project-then-the-error-is-coming-that-no)). To fix this you need to install an older version of libssl, which should be fixed with the following (stolen from said Stack Overflow error):
+```
+sudo add-apt-repository ppa:rael-gc/rvm
+sudo apt-get update
+sudo apt install libssl1.0-dev
+``` 
+
 ### "Access Denied" errors
-These can happen from incorrectly setup permissions, try running ``chmod 770 (path to file`` on affected files to give them executable permissions.
+These can happen from incorrectly setup permissions, try running ``chmod 770 (path to file)`` on affected files to give them executable permissions.
 
 ### GetBitness isn't compatible with non-windows operating systems
 Simply uncheck ``Get Bitness`` from the ThunderKit Import Configuration window and the import process should work. 
@@ -405,6 +416,8 @@ done
 ${0}_real "${args[@]}"
 ```
 Your editor should now open the project successfully.
+
+If you end up with an error inside the editor similar to ``Internal build system error. Backend exited with code 255``, make sure your ``bee_backend`` file is the exact same as listed and the file is marked as executable.
 
 ### MMHook Generator not creating MMHOOK_RoR2.dll (Unable to access On.RoR2)
 This is typically due to MMHook silently failing from DOTNET_BUNDLE_EXTRACT_BASE_DIR being the regular linux user's cache, leading to an error similar to ``Failed to create directory [Assets\ThunderKitSettings\hookgen\/home/USER/.cache/dotnet_bundle_extract\] for extracting bundled files.``You can also verify if this happened by checking ``Project/Packages/mmhook-assemblies/`` and making sure ``MMHOOK_RoR2.dll`` exists.
