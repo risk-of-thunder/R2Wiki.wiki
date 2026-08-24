@@ -1,4 +1,0 @@
-{
-//-1 to disable, 0 for infinite range, 7.5 default, ? to copy generic item pickup range
-CoinDetectionRange = 7.5
-}
