@@ -37,9 +37,9 @@ Furthermore, `DamageTypeCombo` has removed `IsChefFireDamage` and its skill type
 
 ## Inventory equipment set array
 
-The structure that handles this data has been reworked. While various methods that pass the `slot` and `set` arguments explicitly, e.g., `Inventory.SetEquipmentIndexForSlot` still exist for backwards compatibility, prefer using the new methods utilising the `EquipmentLocation` struct. The main breaking change here is that `_equipmentSetState[][]` has been removed and replaced by `EquipmentStateSlots[]`, where the set count is the same for all slots.
+The structure that handles this data has been reworked. While various methods that pass the `slot` and `set` arguments explicitly, e.g., `Inventory.SetEquipmentIndexForSlot` still exist for backwards compatibility, prefer using the new methods utilising the `EquipmentLocation` struct. The main breaking change here is that `_equipmentSetState[][]` has been removed and replaced by `_equipmentSlots[]`, where the set count is the same for all slots.
 
-`activeEquipmentLocation` is a convenience method to construct the EquipmentLocation for the current slot/set, while for an arbitrary pair you construct it with
+`activeEquipmentLocation` is a convenience getter for the current slot/set EquipmentLocation, while for an arbitrary pair you can construct it with
 
 ```cs
 new EquipmentLocation
