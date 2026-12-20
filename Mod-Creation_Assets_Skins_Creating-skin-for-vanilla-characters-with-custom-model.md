@@ -1,3 +1,4 @@
+
 # Creating skin for vanilla characters with custom model
 
 This guide will go over the process for creating a mod that will add a skin with a custom model into `Risk of Rain 2`.
@@ -8,11 +9,11 @@ One will require little to no coding knowledge while the other will be the compl
 
 These are the tools you'll need to make a skin:
 
-* Blender (2.9 or 3.X work, I personally use 2.93)
+* Blender
 
 * [Unity](https://risk-of-thunder.github.io/R2Wiki/Mod-Creation/Unity-Version)
 
-* Asset Studio GUI (See Ripping Assets)
+* Asset Studio GUI (See [Ripping Assets](#Ripping-Assets))
 
 It is recommended that you be familiar with how to use Blender before attempting either method of creating skins. Unity Experience is also recommended, though not required.
 
@@ -40,7 +41,7 @@ Before making a skin mod it is recommended to backup your profile. There were so
 
 ## Ripping Assets
 
-First of all, you need to import a character asset from the game to Blender. You can read about how to do that [here](https://github.com/RuneFox237/RoR2SotVBlenderScripts/wiki/Ripping-Characters-for-skins-from-RoR2-Post-SotV).
+First of all, you need to import a character asset from the game to Blender. You can read about how to do that [here](https://github.com/RuneFox237/RoR2SotVBlenderScripts/wiki/Ripping-Characters-for-skins-from-RoR2-Post-SotV). Note that the .py scripts are outdated in the previous link, with [mwoi's fork](https://github.com/mwoiii/RoR2BlenderScripts/tree/main/RoR2%20Blender%20Scripts/Blender_v3.x-v5.x) having every survivor and should work on every blender version.
 
 ### Blender
 
